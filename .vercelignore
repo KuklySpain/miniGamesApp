@@ -1,0 +1,6 @@
+.sf
+dist
+dev-dist
+node_modules
+.env
+.env.*
