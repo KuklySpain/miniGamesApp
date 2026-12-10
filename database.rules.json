@@ -1,0 +1,56 @@
+{
+  "rules": {
+    // Nadie puede listar salas: solo se accede conociendo el código.
+    "salas": {
+      "$code": {
+        // Solo se lee una sala que existe y no ha caducado.
+        ".read": "auth != null && data.child('caduca').val() > now",
+        // Crear (si no existe o ya caducó), o borrarla: el anfitrión o, si caducó, cualquiera.
+        ".write": "auth != null && ((( !data.exists() || data.child('caduca').val() < now) && newData.child('anfitrion').val() == auth.uid) || (!newData.exists() && (data.child('anfitrion').val() == auth.uid || data.child('caduca').val() < now)))",
+        ".validate": "$code.matches(/^[A-HJ-NP-Z2-9]{6}$/) && newData.hasChildren(['juego', 'nombre', 'anfitrion', 'estado', 'maxJugadores', 'creada', 'caduca'])",
+
+        "juego": { ".validate": "newData.isString() && newData.val().length <= 40" },
+        "nombre": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 30" },
+        "anfitrion": { ".validate": "newData.isString()" },
+        "maxJugadores": { ".validate": "newData.isNumber() && newData.val() >= 2 && newData.val() <= 30" },
+        "creada": { ".validate": "newData.isNumber() && newData.val() <= now" },
+        // Máximo 12 horas de vida.
+        "caduca": { ".validate": "newData.isNumber() && newData.val() > now && newData.val() <= now + 43200000" },
+
+        // Estado de la partida: solo lo escribe el anfitrión.
+        "estado": {
+          ".write": "auth != null && root.child('salas/' + $code + '/anfitrion').val() == auth.uid",
+          ".validate": "newData.val() == 'esperando' || newData.val() == 'en_juego' || newData.val() == 'cerrada'"
+        },
+
+        "jugadores": {
+          "$uid": {
+            // Cada uno escribe su propia ficha; el anfitrión puede expulsar.
+            ".write": "auth != null && root.child('salas/' + $code + '/caduca').val() > now && ($uid == auth.uid || (!newData.exists() && root.child('salas/' + $code + '/anfitrion').val() == auth.uid))",
+            ".validate": "newData.hasChildren(['nombre', 'entrada'])",
+            "nombre": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 20" },
+            "entrada": { ".validate": "newData.isNumber() && newData.val() <= now" },
+            "conectado": { ".validate": "newData.isBoolean()" },
+            "$otro": { ".validate": false }
+          }
+        },
+
+        // Datos de partida por jugador (vidas, puntos…): solo el anfitrión, para evitar trampas.
+        "marcadores": {
+          ".write": "auth != null && root.child('salas/' + $code + '/anfitrion').val() == auth.uid"
+        },
+
+        "$otro": { ".validate": false }
+      }
+    },
+
+    // Índice de caducidad sin datos personales, para poder limpiar salas viejas.
+    "caducidad": {
+      ".indexOn": ".value",
+      ".read": "auth != null && query.orderByValue == true && query.endAt <= now && query.limitToFirst <= 50",
+      "$code": {
+        ".write": "auth != null && ((newData.isNumber() && newData.val() > now && newData.val() <= now + 43200000 && (!data.exists() || data.val() < now)) || (!newData.exists() && (data.val() < now || root.child('salas/' + $code + '/anfitrion').val() == auth.uid)))"
+      }
+    }
+  }
+}
