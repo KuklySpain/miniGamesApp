@@ -10,6 +10,8 @@ export type GameId =
 
 export interface GameMeta {
   id: GameId;
+  /** multijugador: se juega con varios móviles en una sala (QR). local: un solo móvil. */
+  modo: 'multijugador' | 'local';
   color: string;
   minPlayers: number;
   maxPlayers: number;
