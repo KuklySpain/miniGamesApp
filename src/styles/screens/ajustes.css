@@ -1,0 +1,69 @@
+.ajustes {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 560px;
+  margin: 0 auto;
+}
+.ajustes__title {
+  font-weight: 700;
+  font-size: 32px;
+  margin-bottom: -4px;
+}
+.ajustes__label {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-2);
+  margin: 0 0 10px 2px;
+}
+.ajustes__version {
+  margin: auto 0 0;
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+.segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 24px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+}
+.segmented button {
+  min-height: 48px;
+  border-radius: 20px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 16px;
+  transition: background-color 0.2s, color 0.2s;
+}
+.segmented button[aria-checked='true'] {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.list {
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  overflow: hidden;
+  transition: background-color var(--theme-t);
+}
+.list__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+  padding: 0 16px;
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.list__row + .list__row {
+  border-top: 1.5px solid var(--border);
+}
