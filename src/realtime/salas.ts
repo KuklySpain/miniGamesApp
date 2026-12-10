@@ -58,9 +58,16 @@ function randomCode(): string {
   return Array.from(bytes, (b) => ALPHABET[b % ALPHABET.length]).join('');
 }
 
-async function serverNow(): Promise<number> {
-  const snap = await get(ref(db(), '.info/serverTimeOffset'));
-  return Date.now() + (Number(snap.val()) || 0);
+/** Hora del servidor. Las rutas .info no admiten get(): se leen con una suscripción de una vez. */
+function serverNow(): Promise<number> {
+  return new Promise((resolve) => {
+    onValue(
+      ref(db(), '.info/serverTimeOffset'),
+      (snap) => resolve(Date.now() + (Number(snap.val()) || 0)),
+      () => resolve(Date.now()),
+      { onlyOnce: true },
+    );
+  });
 }
 
 function ensureOnline(): void {
