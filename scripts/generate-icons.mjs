@@ -17,7 +17,7 @@ async function icon(size, scale, out) {
   const logo = await img.toBuffer();
   await sharp({ create: { width: size, height: size, channels: 3, background: CREAM } })
     .composite([{ input: logo, blend: 'multiply', gravity: 'center' }])
-    .png({ compressionLevel: 9 })
+    .png({ compressionLevel: 9, palette: true, quality: 90 })
     .toFile(out);
 }
 

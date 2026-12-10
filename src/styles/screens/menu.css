@@ -1,0 +1,119 @@
+.menu {
+  position: absolute;
+  inset: 0;
+}
+
+.menu__track {
+  height: 100%;
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  outline: none;
+}
+.menu__track::-webkit-scrollbar {
+  display: none;
+}
+.menu__track.is-dragging {
+  scroll-snap-type: none;
+  cursor: grabbing;
+  user-select: none;
+}
+
+.slide {
+  flex: 0 0 100%;
+  height: 100%;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: flex;
+  flex-direction: column;
+  background: var(--game);
+}
+.slide__art {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  padding: calc(var(--safe-top) + 48px) var(--safe-right) 0 var(--safe-left);
+}
+.slide__art svg {
+  width: 100%;
+  height: 100%;
+  max-width: 520px;
+}
+
+.slide__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding:
+    24px
+    calc(var(--safe-right) + 20px)
+    calc(var(--safe-bottom) + 52px)
+    calc(var(--safe-left) + 20px);
+  margin-top: -4px;
+  background: var(--surface);
+  border-radius: var(--radius-panel) var(--radius-panel) 0 0;
+  transition: background-color var(--theme-t);
+}
+.slide__panel > * {
+  width: 100%;
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.slide__meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.slide__players {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.slide__name {
+  font-weight: 600;
+  font-size: 32px;
+}
+.slide__desc {
+  margin: 0 auto 6px;
+  color: var(--text-2);
+  font-size: 15px;
+}
+
+.menu__dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--safe-bottom) + 4px);
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.dot {
+  pointer-events: auto;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: var(--tap);
+}
+.dot::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--border);
+  transition: width 0.25s ease, background-color 0.25s;
+}
+.dot[aria-current='true'] {
+  width: 40px;
+}
+.dot[aria-current='true']::before {
+  width: 24px;
+  background: var(--accent);
+}
