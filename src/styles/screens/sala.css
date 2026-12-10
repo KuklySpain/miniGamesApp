@@ -237,3 +237,14 @@
   0%, 100% { opacity: 1; }
   50% { opacity: 0.45; }
 }
+
+/* En el lobby el botón principal queda siempre visible abajo */
+.sala__lobby .sala__actions {
+  position: sticky;
+  bottom: calc(-1 * (var(--safe-bottom) + 24px));
+  margin-left: -16px;
+  margin-right: -16px;
+  padding: 20px 16px calc(var(--safe-bottom) + 24px);
+  margin-bottom: calc(-1 * (var(--safe-bottom) + 24px));
+  background: linear-gradient(to bottom, transparent, var(--bg) 35%);
+}
