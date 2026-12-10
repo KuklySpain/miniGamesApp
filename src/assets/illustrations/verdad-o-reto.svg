@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 480" aria-hidden="true">
+<path fill="#fff" d="M46,95 Q48.4,107.6 61,110 Q48.4,112.4 46,125 Q43.6,112.4 31,110 Q43.6,107.6 46,95Z"/><path fill="#fff" d="M345,83 Q346.9,93.1 357,95 Q346.9,96.9 345,107 Q343.1,96.9 333,95 Q343.1,93.1 345,83Z"/><path fill="#fff" d="M350,394 Q352.6,407.4 366,410 Q352.6,412.6 350,426 Q347.4,412.6 334,410 Q347.4,407.4 350,394Z"/><path fill="#fff" d="M40,390 Q41.6,398.4 50,400 Q41.6,401.6 40,410 Q38.4,401.6 30,400 Q38.4,398.4 40,390Z"/>
+<g transform="rotate(14 272 290)">
+  <rect stroke="#4A2A0E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="#FFC247" x="197" y="185" width="150" height="210" rx="24"/>
+  <text font-family="Fredoka, system-ui, sans-serif" font-weight="700" fill="#4A2A0E" text-anchor="middle" x="272" y="312" font-size="110">!</text>
+  <text font-family="Fredoka, system-ui, sans-serif" font-weight="700" fill="#4A2A0E" text-anchor="middle" x="272" y="368" font-size="26">Reto</text>
+</g>
+<g transform="rotate(-12 125 265)">
+  <rect stroke="#4A2A0E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="#FFF6E2" x="50" y="160" width="150" height="210" rx="24"/>
+  <text font-family="Fredoka, system-ui, sans-serif" font-weight="700" fill="#4A2A0E" text-anchor="middle" x="125" y="287" font-size="110">?</text>
+  <text font-family="Fredoka, system-ui, sans-serif" font-weight="700" fill="#4A2A0E" text-anchor="middle" x="125" y="343" font-size="26">Verdad</text>
+</g>
+</svg>
