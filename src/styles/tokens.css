@@ -1,0 +1,45 @@
+:root {
+  --font-display: 'Fredoka', system-ui, sans-serif;
+  --font-body: 'Nunito', system-ui, sans-serif;
+
+  --radius-btn: 28px;
+  --radius-card: 20px;
+  --radius-panel: 32px;
+  --btn-h: 56px;
+  --tap: 44px;
+
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+
+  --ink: #4a2a0e;
+  --cream: #fff6e2;
+  --theme-t: 0.3s;
+}
+
+:root[data-theme='day'] {
+  color-scheme: light;
+  --bg: #fff3d6;
+  --surface: #ffffff;
+  --text: #3b2310;
+  --text-2: #7a5632;
+  --accent: #f5a623;
+  --on-accent: #3b2310;
+  --border: rgba(59, 35, 16, 0.14);
+  --chip: rgba(59, 35, 16, 0.08);
+  --shadow: 0 6px 20px rgba(59, 35, 16, 0.12);
+}
+
+:root[data-theme='night'] {
+  color-scheme: dark;
+  --bg: #150f31;
+  --surface: #221a4a;
+  --text: #fff1d6;
+  --text-2: #c9beea;
+  --accent: #ffc247;
+  --on-accent: #2a1a05;
+  --border: rgba(255, 241, 214, 0.16);
+  --chip: rgba(255, 241, 214, 0.12);
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+}

@@ -1,0 +1,150 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden; /* cada pantalla gestiona su propio scroll */
+  overscroll-behavior: none;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  transition: background-color var(--theme-t), color var(--theme-t);
+}
+
+#app {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  margin: 0;
+  line-height: 1.1;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Pantalla genérica con scroll vertical y safe areas */
+.screen {
+  position: absolute;
+  inset: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding:
+    calc(var(--safe-top) + 72px)
+    calc(var(--safe-right) + 16px)
+    calc(var(--safe-bottom) + 24px)
+    calc(var(--safe-left) + 16px);
+}
+
+/* Botón principal */
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: var(--btn-h);
+  padding: 0 24px;
+  border-radius: var(--radius-btn);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 18px;
+  transition: transform 0.12s ease, background-color var(--theme-t), filter 0.15s;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn--ghost {
+  background: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+}
+
+/* Cielo estrellado (solo noche) */
+.sky {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--theme-t);
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 28% 72%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 85% 10%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 52% 35%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 92% 58%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 8% 48%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 66% 88%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 40% 8%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 75% 42%, #fff 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 18% 92%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 58% 62%, #fff 50%, transparent 51%),
+    radial-gradient(1px 1px at 96% 84%, #fff 50%, transparent 51%);
+}
+.sky::before,
+.sky::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: #fff;
+  clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+  opacity: 0.9;
+}
+.sky::before { top: 19%; left: 76%; }
+.sky::after { top: 61%; left: 9%; width: 10px; height: 10px; }
+:root[data-theme='night'] .sky {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
