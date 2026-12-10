@@ -1,0 +1,17 @@
+{
+  "cartas": [
+    { "valor": "As", "nombre": "Cascada", "norma": "Todos beben a la vez. Nadie puede parar hasta que pare quien está a su izquierda." },
+    { "valor": "2", "nombre": "Para ti", "norma": "Elige a alguien: bebe." },
+    { "valor": "3", "nombre": "Para mí", "norma": "Te toca beber a ti." },
+    { "valor": "4", "nombre": "Al suelo", "norma": "Todos tocan el suelo. El último bebe." },
+    { "valor": "5", "nombre": "Chicos", "norma": "Beben todos los chicos." },
+    { "valor": "6", "nombre": "Chicas", "norma": "Beben todas las chicas." },
+    { "valor": "7", "nombre": "Al cielo", "norma": "Todos levantan la mano. El último bebe." },
+    { "valor": "8", "nombre": "Compañero", "norma": "Elige un compañero: cada vez que tú bebas, bebe contigo." },
+    { "valor": "9", "nombre": "Rima", "norma": "Di una palabra. Por turnos, cada uno dice otra que rime. Quien falle, bebe." },
+    { "valor": "10", "nombre": "Categorías", "norma": "Elige una categoría. Por turnos, nombrad cosas de ella. Quien se quede en blanco, bebe." },
+    { "valor": "J", "nombre": "Norma", "norma": "Inventa una norma que dura toda la partida. Quien la incumpla, bebe." },
+    { "valor": "Q", "nombre": "Preguntas", "norma": "Haz una pregunta a alguien. Debe responder con otra pregunta. Quien falle, bebe." },
+    { "valor": "K", "nombre": "Rey", "norma": "Echa un poco de tu bebida en la copa del centro. Quien saque el cuarto rey, se la bebe." }
+  ]
+}
