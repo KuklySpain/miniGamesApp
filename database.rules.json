@@ -44,13 +44,23 @@
       }
     },
 
-    // Índice de caducidad sin datos personales, para poder limpiar salas viejas.
+    // Índice de caducidad por tramos de una hora: caducidad/<fin del tramo>/<código> = true.
+    // Solo se pueden leer tramos ya vencidos, así que nunca revela códigos de salas activas.
     "caducidad": {
-      ".indexOn": ".value",
-      ".read": "auth != null && query.orderByValue == true && query.endAt <= now && query.limitToFirst <= 50",
-      "$code": {
-        ".write": "auth != null && ((newData.isNumber() && newData.val() > now && newData.val() <= now + 43200000 && (!data.exists() || data.val() < now)) || (!newData.exists() && (data.val() < now || root.child('salas/' + $code + '/anfitrion').val() == auth.uid)))"
+      "$fin": {
+        ".read": "auth != null && $fin.matches(/^[0-9]{13}$/) && $fin < '' + now",
+        "$code": {
+          // Alta: junto con la sala nueva y en un tramo que acabe después de que caduque.
+          // Baja: tramo vencido, o el anfitrión al cerrar su sala.
+          ".write": "auth != null && $fin.matches(/^[0-9]{13}$/) && ((newData.val() == true && !data.exists() && newData.parent().parent().parent().child('salas/' + $code + '/anfitrion').val() == auth.uid && $fin >= '' + newData.parent().parent().parent().child('salas/' + $code + '/caduca').val()) || (!newData.exists() && ($fin < '' + now || root.child('salas/' + $code + '/anfitrion').val() == auth.uid)))"
+        }
       }
+    },
+
+    // Hasta qué tramo se ha limpiado (un número, sin datos personales).
+    "limpieza": {
+      ".read": "auth != null",
+      ".write": "auth != null && newData.isNumber() && newData.val() <= now"
     }
   }
 }

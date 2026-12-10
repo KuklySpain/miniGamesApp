@@ -7,16 +7,19 @@ import {
   onValue,
   onDisconnect,
   serverTimestamp,
-  query,
-  orderByValue,
-  endAt,
-  limitToFirst,
 } from 'firebase/database';
 import { db, currentUser } from './firebase';
 
 import { CODE_ALPHABET as ALPHABET, CODE_LENGTH, CODE_RE, MAX_PLAYER_NAME, MAX_ROOM_NAME } from './limits';
 
 const TTL_MS = 6 * 60 * 60 * 1000; // las salas caducan solas a las 6 horas
+const HOUR = 60 * 60 * 1000;
+const MAX_BUCKETS_PER_SWEEP = 96;
+
+/** Tramo del índice de caducidad: fin de la hora en que caduca la sala (13 dígitos). */
+function bucketOf(caduca: number): number {
+  return Math.ceil(caduca / HOUR) * HOUR;
+}
 
 export type EstadoSala = 'esperando' | 'en_juego' | 'cerrada';
 
@@ -74,19 +77,36 @@ function ensureOnline(): void {
   if (!navigator.onLine) throw new SalaFallo('sin-conexion');
 }
 
-/** Borra algunas salas caducadas. Lo hace cada anfitrión al crear sala (no hay servidor propio). */
+/**
+ * Borra las salas caducadas. No hay servidor propio: lo hace cada anfitrión al crear sala.
+ * Recorre los tramos horarios vencidos desde la última limpieza (y siempre las últimas 48 h).
+ */
 async function sweepExpired(): Promise<void> {
   try {
-    const now = (await serverNow()) - 10_000;
-    const snap = await get(query(ref(db(), 'caducidad'), orderByValue(), endAt(now), limitToFirst(20)));
-    const patch: Record<string, null> = {};
-    snap.forEach((child) => {
-      patch[`salas/${child.key}`] = null;
-      patch[`caducidad/${child.key}`] = null;
-    });
-    if (Object.keys(patch).length) await update(ref(db()), patch);
-  } catch {
-    /* la limpieza es oportunista: si falla, no pasa nada */
+    const database = db();
+    const last = Math.floor(((await serverNow()) - 5_000) / HOUR) * HOUR; // último tramo ya vencido
+    const pointer = Number((await get(ref(database, 'limpieza'))).val()) || last - 48 * HOUR;
+    let from = Math.min(pointer, last - 48 * HOUR) + HOUR;
+    from = Math.max(from, last - (MAX_BUCKETS_PER_SWEEP - 1) * HOUR);
+
+    const buckets: number[] = [];
+    for (let fin = from; fin <= last; fin += HOUR) buckets.push(fin);
+    const snaps = await Promise.all(buckets.map((fin) => get(ref(database, `caducidad/${fin}`))));
+
+    const indexPatch: Record<string, null> = {};
+    const codes: string[] = [];
+    snaps.forEach((snap, i) =>
+      snap.forEach((child) => {
+        indexPatch[`caducidad/${buckets[i]}/${child.key}`] = null;
+        codes.push(child.key!);
+      }),
+    );
+    // Cada sala por separado: si un código se reutilizó y la sala nueva sigue activa, las reglas lo impiden.
+    await Promise.all(codes.map((c) => remove(ref(database, `salas/${c}`)).catch(() => {})));
+    if (codes.length) await update(ref(database), indexPatch);
+    await set(ref(database, 'limpieza'), last);
+  } catch (e) {
+    if (import.meta.env.DEV) console.warn('[salas] limpieza fallida', e); // es oportunista: no bloquea nada
   }
 }
 
@@ -101,7 +121,7 @@ export interface NuevaSala {
 export async function createRoom({ juego, nombreSala, nombreAnfitrion, maxJugadores }: NuevaSala): Promise<string> {
   ensureOnline();
   const user = await currentUser();
-  const caduca = (await serverNow()) + TTL_MS;
+  const caduca = Math.round((await serverNow()) + TTL_MS);
 
   for (let attempt = 0; attempt < 5; attempt++) {
     const codigo = randomCode();
@@ -120,7 +140,7 @@ export async function createRoom({ juego, nombreSala, nombreAnfitrion, maxJugado
             [user.uid]: { nombre: cleanText(nombreAnfitrion, MAX_PLAYER_NAME), entrada: serverTimestamp(), conectado: true },
           },
         },
-        [`caducidad/${codigo}`]: caduca,
+        [`caducidad/${bucketOf(caduca)}/${codigo}`]: true,
       });
       void sweepExpired();
       return codigo;
@@ -210,5 +230,7 @@ export async function kickPlayer(codigo: string, uid: string): Promise<void> {
 }
 
 export async function closeRoom(codigo: string): Promise<void> {
-  await update(ref(db()), { [`salas/${codigo}`]: null, [`caducidad/${codigo}`]: null });
+  const sala = await getRoom(codigo);
+  if (!sala) return;
+  await update(ref(db()), { [`salas/${codigo}`]: null, [`caducidad/${bucketOf(sala.caduca)}/${codigo}`]: null });
 }
