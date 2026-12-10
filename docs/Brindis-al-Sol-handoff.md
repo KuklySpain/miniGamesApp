@@ -29,7 +29,7 @@ Vite + TypeScript (React o vanilla, a tu criterio) + `vite-plugin-pwa`. Sin back
 - Cada juego ocupa **toda la pantalla**; se desliza horizontal con el dedo (`scroll-snap-type: x mandatory`, un juego por pantalla). En escritorio también se arrastra con el ratón.
 - Arriba, a pantalla completa: ilustración del juego sobre color sólido. Abajo: panel blanco/oscuro con esquinas superiores redondeadas (radio 32) que contiene: categoría (chip), nº de jugadores con icono, nombre (Fredoka 600, 32px), explicación y botón "Jugar".
 - Puntos indicadores abajo (el activo se alarga a 24px).
-- Los botones "Jugar" aún no hacen nada (las pantallas de cada juego vendrán después).
+- El botón "Jugar" abre la pantalla de **crear sala** (ver sección «Salas privadas y QR»). Las pantallas de cada juego en sí vendrán después.
 
 | Juego | Categoría | Jugadores* | Color | Explicación |
 |---|---|---|---|---|
@@ -51,6 +51,40 @@ Las ilustraciones de cada juego son SVG de 390×480 (viewBox) dentro del archivo
 
 **Barra superior (todas las pantallas)**: botón modo día/noche (luna en día, sol en noche) y botón ajustes (tuerca), 44×44, redondos. Flotan sobre el carrusel.
 
+## Salas privadas y QR (multijugador)
+
+Al pulsar "Jugar" en un juego, el jugador crea una **sala privada** y los demás se unen escaneando un **código QR**.
+
+### Pantalla «Crea tu sala privada»
+- Muestra el juego elegido (punto de color + nombre).
+- Dos campos obligatorios, cada uno con su `<label>`: **Nombre de jugador** (máx. 20 caracteres, placeholder "Ej. Marta") y **Nombre de la sala privada** (máx. 30, placeholder "Ej. Cumple de Pablo").
+- Si falta alguno, al pulsar "Crear sala" aparece el aviso (`role="alert"`): "Escribe tu nombre y el de la sala para continuar." No se avanza.
+- Botón "Crear sala" (56px, acento). Flecha de volver arriba a la izquierda → menú.
+
+### Pantalla de sala (lobby) del anfitrión
+- Chip con el juego, nombre de la sala como título y la etiqueta "Sala privada".
+- **QR grande (200px)** sobre tarjeta blanca (el QR siempre oscuro sobre blanco, también en modo noche), con el texto: "Pide a tus amigos que escaneen este código con la cámara del móvil para unirse."
+- Lista **Jugadores**: avatar redondo con la inicial (color del juego) + nombre + chip "Anfitrión". Debajo, "Esperando a más jugadores…" (parpadeo suave). Los jugadores que se unan deben aparecer **en tiempo real**.
+- Botón "Empezar partida" (aún sin acción).
+
+### Cómo funciona el QR (a implementar)
+1. Al crear la sala, el cliente pide al backend crear una sala con `{ juego, nombreSala, nombreAnfitrion }`. El backend devuelve un **código de sala corto, único y difícil de adivinar** (6–8 caracteres alfanuméricos, p. ej. `K7QX4M`), y un token de anfitrión que se guarda en el dispositivo del anfitrión.
+2. El **enlace de unión** es `https://<dominio-de-la-app>/sala/<CODIGO>`.
+3. El QR **codifica ese enlace** y se genera **en el cliente** (librería `qrcode` o `qrcode-generator`, salida SVG, corrección de errores "M"). No se usa ningún servicio externo.
+4. Quien escanea con la cámara del móvil abre ese enlace: si la PWA está instalada se abre en ella, si no, en el navegador. La ruta `/sala/:codigo` lleva a la **pantalla de unirse** (nombre de jugador + botón "Unirme"); al entrar, el jugador aparece en la lista del anfitrión.
+5. Si el código no existe o la sala está cerrada o caducada → mensaje claro ("Esta sala ya no existe") y botón para volver al inicio.
+
+### Backend / tiempo real (no existe aún)
+Hace falta un servicio de tiempo real; se deja la elección a Claude Code, proponiendo la opción más simple que sirva:
+- Opciones razonables: **Supabase Realtime**, **Firebase Realtime Database/Firestore**, o un **WebSocket propio** (p. ej. Cloudflare Durable Objects o Node + `ws`).
+- Modelo mínimo de sala: `{ codigo, juego, nombreSala, anfitrionId, jugadores: [{id, nombre}], estado: "esperando" | "en_juego" | "cerrada", creadaEn }`.
+- Reglas: sala privada = solo se entra con el código; caducar a las pocas horas; límite de jugadores según el juego; no guardar datos personales más allá del nombre elegido.
+- La PWA debe seguir cargando offline (portada, menú, ajustes), pero crear o unirse a una sala **requiere conexión**: mostrar un aviso si no hay red.
+- Atención al service worker: la ruta `/sala/:codigo` debe resolver al `index.html` de la app (SPA fallback) y no quedar cacheada con datos de la sala.
+
+### Aviso sobre el diseño de referencia
+En el prototipo, el QR es **un ejemplo fijo** (apunta a una dirección de muestra y no depende del nombre de la sala) y la lista de jugadores solo muestra al anfitrión. Es solo para ver el aspecto: hay que generarlo de verdad como se describe arriba.
+
 ## Diseño
 - Tipografías (Google Fonts): **Fredoka** (500/600/700) para títulos y botones, **Nunito** (500/600/700) para texto. Autoalojarlas para que funcione offline.
 - Día: fondo #FFF3D6, superficie #FFFFFF, texto #3B2310, texto secundario #7A5632, acento #F5A623 (texto sobre acento #3B2310), borde rgba(59,35,16,.14).
@@ -59,5 +93,6 @@ Las ilustraciones de cada juego son SVG de 390×480 (viewBox) dentro del archivo
 - Contraste mínimo 4.5:1 en texto.
 - Transición suave de 0.3s al cambiar de tema.
 
-## Siguiente fase (no hacer todavía)
-Pantallas de cada juego, empezando por "Yo nunca nunca".
+## Pendiente de diseñar (no hacer todavía)
+- Pantalla de **unirse a una sala** (la que ve quien escanea el QR).
+- Pantallas de cada juego, empezando por "Yo nunca nunca".
