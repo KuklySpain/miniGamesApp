@@ -1,0 +1,540 @@
+/* El Impostor: pantallas de la partida y de ajustes */
+
+.imp,
+.imp-ajustes {
+  display: flex;
+  flex-direction: column;
+}
+.imp-ajustes {
+  flex: 1;
+}
+
+.imp-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.imp-head__title,
+.imp-title {
+  font-weight: 700;
+  font-size: 28px;
+  line-height: 1.15;
+}
+.imp-title {
+  margin-top: 6px;
+}
+.imp-subtitle {
+  margin: 6px 0 16px;
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+.imp-card {
+  padding: 16px;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  margin-bottom: 20px;
+  transition: background-color var(--theme-t);
+}
+.imp-card__help {
+  margin: 12px 2px 0;
+  font-size: 14px;
+  color: var(--text-2);
+}
+.imp-card--hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 28px 18px;
+  text-align: center;
+  margin: 0;
+}
+
+.imp-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  min-height: 0;
+}
+
+.imp-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--chip);
+  color: var(--text);
+}
+.imp-icon svg {
+  width: 30px;
+  height: 30px;
+}
+.imp-icon--ok {
+  background: rgba(46, 125, 50, 0.16);
+  color: #2e7d32;
+}
+.imp-icon--imp {
+  background: rgba(216, 67, 67, 0.16);
+  color: #d84343;
+}
+:root[data-theme='night'] .imp-icon--ok {
+  color: #8fd694;
+}
+:root[data-theme='night'] .imp-icon--imp {
+  color: #ff8f8f;
+}
+
+.imp-hero__title {
+  font-weight: 700;
+  font-size: 26px;
+}
+.imp-hero__title--big {
+  font-size: 30px;
+}
+.imp-hero__text {
+  margin: 0;
+  color: var(--text-2);
+  font-size: 15px;
+}
+.imp-hero__small {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+/* Palabra secreta o IMPOSTOR */
+.imp-secret {
+  margin: 0;
+  font: 700 clamp(34px, 11vw, 52px) / 1.05 var(--font-display);
+  overflow-wrap: anywhere;
+}
+.imp-secret--impostor {
+  color: #e2574c;
+  letter-spacing: 1px;
+}
+:root[data-theme='night'] .imp-secret--impostor {
+  color: #ff8a80;
+}
+.imp-pista {
+  display: inline-flex;
+  gap: 6px;
+  align-items: baseline;
+  padding: 8px 14px;
+  border-radius: 18px;
+  background: var(--chip);
+  color: var(--text-2);
+}
+.imp-pista strong {
+  color: var(--text);
+}
+.imp-companeros {
+  align-self: stretch;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+  padding-top: 14px;
+  border-top: 1.5px solid var(--border);
+  text-align: left;
+}
+.imp-companeros__label {
+  font-size: 14px;
+  font-weight: 700;
+}
+.imp-companeros__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.imp-companero {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+}
+.avatar--sm {
+  width: 30px;
+  height: 30px;
+  font-size: 15px;
+}
+.imp-hint {
+  margin: 0;
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-2);
+}
+
+.imp-count {
+  margin: 0;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+.imp-wait {
+  margin: auto 0 0;
+  padding-top: 20px;
+  text-align: center;
+  font-weight: 600;
+  color: var(--text-2);
+  animation: soft-blink 2s ease-in-out infinite;
+}
+.imp-note {
+  margin: 12px 2px 0;
+  font-size: 13px;
+  color: var(--text-2);
+}
+.imp-aviso {
+  margin: 16px 0 0;
+  padding: 12px 14px;
+  border-radius: 16px;
+  background: var(--chip);
+  text-align: center;
+  font-weight: 700;
+}
+.imp-aviso--top {
+  margin: 0 0 16px;
+}
+
+/* Botones fijos abajo, como en el lobby */
+.imp-actions {
+  position: sticky;
+  bottom: calc(-1 * (var(--safe-bottom) + 24px));
+  margin: auto -16px calc(-1 * (var(--safe-bottom) + 24px));
+  padding: 20px 16px calc(var(--safe-bottom) + 24px);
+  background: linear-gradient(to bottom, transparent, var(--bg) 35%);
+}
+.btn--danger {
+  color: #b3261e;
+  border-color: currentColor;
+}
+:root[data-theme='night'] .btn--danger {
+  color: #ffb4a9;
+}
+.btn:disabled {
+  filter: grayscale(0.6);
+  opacity: 0.55;
+}
+
+.btn-small {
+  flex: none;
+  min-height: 36px;
+  padding: 0 14px;
+  border-radius: 18px;
+  font-weight: 700;
+  font-size: 14px;
+  border: 1.5px solid var(--border);
+}
+.btn-small--danger {
+  color: #b3261e;
+  border-color: currentColor;
+}
+:root[data-theme='night'] .btn-small--danger {
+  color: #ffb4a9;
+}
+
+/* Ronda */
+.imp-ronda {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-bottom: 8px;
+}
+.imp-ronda__empieza {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-2);
+}
+
+/* Votación */
+.imp-votos {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.imp-opcion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 60px;
+  padding: 8px 14px;
+  border-radius: 18px;
+  background: var(--surface);
+  border: 2px solid transparent;
+  box-shadow: 0 0 0 1.5px var(--border);
+  text-align: left;
+  transition: border-color 0.15s, background-color var(--theme-t);
+}
+.imp-opcion[aria-checked='true'] {
+  border-color: var(--accent);
+  box-shadow: none;
+}
+.imp-radio {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--text-2);
+  color: transparent;
+}
+.imp-radio svg {
+  width: 16px;
+  height: 16px;
+}
+.imp-opcion[aria-checked='true'] .imp-radio {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.imp-status {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 20px;
+  text-align: center;
+}
+.imp-votos-head {
+  display: flex;
+  justify-content: space-between;
+  margin: 0 2px 8px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.imp-progress {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--chip);
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.imp-card--hero .imp-progress {
+  align-self: stretch;
+  margin: 6px 0 0;
+}
+.imp-progress span {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--accent);
+  transition: width 0.4s ease;
+}
+.imp-voto {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-2);
+  opacity: 0.8;
+}
+.imp-voto--ok {
+  color: #2e7d32;
+  opacity: 1;
+}
+:root[data-theme='night'] .imp-voto--ok {
+  color: #8fd694;
+}
+.imp-voto svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* Resultado */
+.imp-result {
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+.imp-result__name {
+  font-weight: 700;
+  font-size: 32px;
+  overflow-wrap: anywhere;
+}
+.imp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 24px;
+  font: 700 19px var(--font-display);
+}
+.imp-badge--ok {
+  background: rgba(46, 125, 50, 0.16);
+  color: #2e7d32;
+}
+.imp-badge--no {
+  background: rgba(216, 67, 67, 0.14);
+  color: #c0392b;
+}
+:root[data-theme='night'] .imp-badge--ok {
+  color: #8fd694;
+}
+:root[data-theme='night'] .imp-badge--no {
+  color: #ff8f8f;
+}
+
+/* Final */
+.imp-chip-top {
+  align-self: flex-start;
+}
+.imp-palabra {
+  margin: 0 0 16px;
+}
+.imp-palabra__label {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-2);
+}
+.imp-palabra__word {
+  margin: 4px 0;
+  font: 700 30px / 1.15 var(--font-display);
+  overflow-wrap: anywhere;
+}
+.imp-palabra__pista {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-2);
+}
+.imp-label {
+  margin-top: 4px;
+}
+.imp-impostores {
+  list-style: none;
+  margin: 12px 0 16px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.imp-impostores .player {
+  border-radius: 18px;
+  background: rgba(216, 67, 67, 0.1);
+  border: 1.5px solid rgba(216, 67, 67, 0.25);
+}
+.imp-rol {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 13px;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--chip);
+}
+.imp-rol svg {
+  width: 16px;
+  height: 16px;
+}
+.imp-rol--impostor {
+  background: rgba(216, 67, 67, 0.14);
+  color: #c0392b;
+}
+:root[data-theme='night'] .imp-rol--impostor {
+  color: #ff8f8f;
+}
+.imp-lista {
+  margin-bottom: 8px;
+}
+
+/* Controles del anfitrión */
+.imp-menu {
+  margin-bottom: 12px;
+}
+.imp-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 16px;
+  text-align: left;
+}
+.imp-menu__item + .imp-menu__item {
+  border-top: 1.5px solid var(--border);
+}
+.imp-menu__item strong {
+  display: block;
+  font-size: 17px;
+}
+.imp-menu__item small {
+  display: block;
+  font-size: 13px;
+  color: var(--text-2);
+}
+.imp-menu__item:disabled {
+  opacity: 0.45;
+}
+.imp-menu__item--danger strong {
+  color: #b3261e;
+}
+:root[data-theme='night'] .imp-menu__item--danger strong {
+  color: #ffb4a9;
+}
+.imp-menu__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--chip);
+}
+
+/* Ajustes */
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  margin-top: 14px;
+}
+.stepper__btn {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--chip);
+}
+.stepper__btn:disabled {
+  opacity: 0.35;
+}
+.stepper__value {
+  min-width: 40px;
+  text-align: center;
+  font: 700 36px var(--font-display);
+}
+.imp-toggles {
+  margin-bottom: 8px;
+}
+.imp-toggle {
+  min-height: 72px;
+  padding: 10px 16px;
+  cursor: default;
+}
+.imp-toggle__title {
+  display: block;
+  font-weight: 700;
+}
+.imp-toggle__help {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-2);
+}

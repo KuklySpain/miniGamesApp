@@ -3,14 +3,23 @@ import { navigate, type Screen } from '../router';
 import { createTopbar } from '../components/topbar';
 import { esc } from '../components/escape';
 import { qrSvg } from '../components/qr';
+import { avatar } from '../components/avatar';
+import { icons } from '../components/icons';
 import { findGame } from '../games/registry';
-import type { GameMeta } from '../games/types';
+import type { GameMeta, GameModule, PartidaCtx } from '../games/types';
 import { feedback } from '../state/feedback';
 import { CODE_RE, MAX_PLAYER_NAME } from '../realtime/limits';
+import { accion } from '../realtime/api';
 import type { Sala } from '../realtime/salas';
 import { savedName, saveName, gameChip, salaErrorMessage } from './sala-shared';
 
 type Salas = typeof import('../realtime/salas');
+
+function errorAccion(err: unknown): string {
+  const code = err instanceof Error ? err.message : '';
+  const txt = t(`sala.error.${code}`);
+  return txt === `sala.error.${code}` ? t('sala.error.otro') : txt;
+}
 
 export const sala: Screen = (root, params) => {
   const codigo = (params.codigo ?? '').toUpperCase();
@@ -25,10 +34,89 @@ export const sala: Screen = (root, params) => {
   let destroyed = false;
   let wasInside = false;
   let lobbyCode = ''; // sala cuyo lobby está pintado (para no regenerar el QR)
+  let salaActual: Sala | null = null;
+  let yoActual = '';
+  const oyentes = new Set<(s: Sala) => void>();
+  let juego: GameModule | null = null;
+  /** Vista montada por el juego (ajustes o partida) y su limpieza. */
+  let montado: { tipo: 'ajustes' | 'partida'; limpiar: () => void } | null = null;
+  let montando = false;
+  let reclamarTimer = 0;
+  let eraAnfitrion: boolean | null = null;
+
+  const desmontar = () => {
+    montado?.limpiar();
+    montado = null;
+    topbar.setExtra(null);
+  };
+
+  const ctxDe = (meta: GameMeta): PartidaCtx => ({
+    meta,
+    codigo,
+    yo: yoActual,
+    sala: () => salaActual!,
+    onSala: (fn) => {
+      oyentes.add(fn);
+      return () => oyentes.delete(fn);
+    },
+    setHostButton: (onClick) =>
+      topbar.setExtra(onClick ? { icon: icons.crown, label: t('sala.controles'), onClick } : null),
+  });
+
+  const cargarJuego = async (meta: GameMeta) => (juego ??= await meta.load());
+
+  /** Monta la partida o los ajustes del juego dentro de la pantalla. */
+  const montar = async (tipo: 'ajustes' | 'partida', meta: GameMeta) => {
+    if (montado?.tipo === tipo || montando) return;
+    montando = true;
+    try {
+      const mod = await cargarJuego(meta);
+      if (destroyed) return;
+      desmontar();
+      lobbyCode = '';
+      el.style.setProperty('--game', meta.color);
+      el.innerHTML = '<div class="sala__juego"></div>';
+      el.scrollTo(0, 0);
+      const host = el.firstElementChild as HTMLElement;
+      const ctx = ctxDe(meta);
+      const limpiar =
+        tipo === 'ajustes'
+          ? mod.mountAjustes!(host, ctx, () => {
+              desmontar();
+              if (salaActual) onRoom(salaActual, yoActual);
+            })
+          : mod.mountPartida(host, ctx);
+      montado = { tipo, limpiar };
+    } catch (err) {
+      showError(err);
+    } finally {
+      montando = false;
+    }
+  };
+
+  /**
+   * Si el anfitrión lleva 30 s sin conexión (o ya no está), el primer jugador conectado
+   * pide al servidor quedarse con el control.
+   */
+  const vigilarAnfitrion = (s: Sala, yo: string) => {
+    clearTimeout(reclamarTimer);
+    const host = s.jugadores[s.anfitrion];
+    if (host && host.conectado !== false) return;
+    const candidato = Object.entries(s.jugadores)
+      .filter(([id, j]) => id !== s.anfitrion && j.conectado !== false)
+      .sort(([, a], [, b]) => a.entrada - b.entrada)[0]?.[0];
+    if (candidato !== yo) return;
+    const espera = host ? Math.max(0, (host.cambio ?? 0) + 31_000 - Date.now()) : 0;
+    reclamarTimer = window.setTimeout(() => {
+      accion('reclamar', { codigo }).catch(() => {});
+    }, espera);
+  };
 
   // ---------- Estados de la pantalla ----------
 
   const showMessage = (title: string, text: string, retry = false) => {
+    desmontar();
+    topbar.setLeft(null);
     lobbyCode = '';
     el.style.removeProperty('--game');
     el.innerHTML = `
@@ -103,7 +191,6 @@ export const sala: Screen = (root, params) => {
       } catch (err) {
         const code = err instanceof Error ? err.message : '';
         if (code === 'llena') return showMessage(t('sala.llenaTitulo'), t('sala.llenaTexto', { max: s.maxJugadores }));
-        if (code === 'en-juego') return showMessage(t('sala.enJuegoTitulo'), t('sala.enJuegoTexto'));
         if (code === 'no-existe') return showMessage(t('sala.noExisteTitulo'), t('sala.noExisteTexto'));
         alert.textContent = salaErrorMessage(err);
         submit.disabled = false;
@@ -115,14 +202,15 @@ export const sala: Screen = (root, params) => {
   /** Lobby: QR (anfitrión) y lista de jugadores en tiempo real. */
   const showLobby = (s: Sala, meta: GameMeta, yo: string) => {
     const host = s.anfitrion === yo;
-    if (lobbyCode !== s.codigo) {
+    if (montado) desmontar();
+    if (lobbyCode !== s.codigo || eraAnfitrion !== host) {
       lobbyCode = s.codigo;
+      eraAnfitrion = host;
       el.style.setProperty('--game', meta.color);
       const link = `${location.origin}/sala/${s.codigo}`;
       const hora = new Date(s.caduca).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
       el.innerHTML = `
         <div class="sala__lobby">
-          ${gameChip(meta)}
           <h1 class="sala__title sala__title--room">${esc(s.nombre)}</h1>
           <p class="sala__subtitle">${t('sala.privada')}</p>
           ${
@@ -140,7 +228,14 @@ export const sala: Screen = (root, params) => {
             <span class="sala__count"></span>
           </div>
           <ul class="players" aria-live="polite"></ul>
+          ${
+            host && meta.tieneAjustes
+              ? `<button class="btn btn--ghost sala__ajustes" data-act="ajustes">${icons.gear}${t('sala.ajustesPartida')}</button>
+                 <p class="sala__resumen"></p>`
+              : ''
+          }
           <p class="sala__expiry">${t('sala.caducaA', { hora })}</p>
+          ${host ? `<button class="link-btn sala__close" data-act="close">${t('sala.cerrarSala')}</button>` : ''}
           <p class="sala__alert" role="alert"></p>
           <div class="sala__actions">
             ${
@@ -150,6 +245,15 @@ export const sala: Screen = (root, params) => {
             }
           </div>
         </div>`;
+      if (host && meta.tieneAjustes) {
+        cargarJuego(meta)
+          .then((m) => m.resumenAjustes?.(s.codigo))
+          .then((txt) => {
+            const r = el.querySelector('.sala__resumen');
+            if (r && txt) r.textContent = txt;
+          })
+          .catch(() => {});
+      }
     }
 
     // Lista de jugadores (se repinta en cada cambio; texto escapado)
@@ -160,10 +264,15 @@ export const sala: Screen = (root, params) => {
         .map(([uid, j]) => {
           const off = j.conectado === false;
           return `<li class="player${off ? ' player--off' : ''}">
-            <span class="player__avatar" aria-hidden="true">${esc(j.nombre.charAt(0).toUpperCase())}</span>
+            ${avatar(uid, j.nombre)}
             <span class="player__name">${esc(j.nombre)}${uid === yo ? ` <span class="player__me">(${t('sala.tu')})</span>` : ''}
               ${off ? `<span class="player__status">${t('sala.sinConexionJugador')}</span>` : ''}</span>
             ${uid === s.anfitrion ? `<span class="chip">${t('sala.anfitrion')}</span>` : ''}
+            ${
+              host && uid !== yo
+                ? `<button class="icon-btn icon-btn--flat" data-kick="${uid}" aria-label="${t('sala.expulsar', { nombre: esc(j.nombre) })}">${icons.x}</button>`
+                : ''
+            }
           </li>`;
         })
         .join('') +
@@ -172,15 +281,25 @@ export const sala: Screen = (root, params) => {
       n: jugadores.length,
       max: s.maxJugadores,
     });
+    const startBtn = el.querySelector<HTMLButtonElement>('[data-act="start"]');
+    if (startBtn && !startBtn.dataset.busy) startBtn.disabled = jugadores.length < meta.minPlayers;
+    const alert = el.querySelector<HTMLElement>('.sala__alert');
+    if (alert && host && jugadores.length < meta.minPlayers) alert.textContent = t('sala.minimoJugadores', { n: meta.minPlayers });
+    else if (alert && alert.textContent === t('sala.minimoJugadores', { n: meta.minPlayers })) alert.textContent = '';
   };
 
   // ---------- Flujo ----------
 
   const onRoom = (s: Sala | null, yo: string) => {
     if (destroyed) return;
+    yoActual = yo;
     if (!s || s.caduca <= Date.now()) {
+      salaActual = null;
+      clearTimeout(reclamarTimer);
+      if (wasInside && s === null) return showMessage(t('sala.cerradaTitulo'), t('sala.cerradaTexto'));
       return showMessage(t('sala.noExisteTitulo'), t('sala.noExisteTexto'));
     }
+    salaActual = s;
     const meta = findGame(s.juego);
     if (!meta) return showMessage(t('sala.noExisteTitulo'), t('sala.noExisteTexto'));
 
@@ -189,11 +308,22 @@ export const sala: Screen = (root, params) => {
 
     if (s.jugadores[yo]) {
       wasInside = true;
-      showLobby(s, meta, yo);
+      topbar.setLeft(gameChip(meta, true));
+      vigilarAnfitrion(s, yo);
+      if (s.estado === 'en_juego') {
+        if (montado?.tipo !== 'partida') montar('partida', meta);
+      } else if (montado?.tipo !== 'ajustes' && !montando) {
+        showLobby(s, meta, yo);
+      }
+      if (montado?.tipo === 'ajustes' && s.anfitrion !== yo) {
+        desmontar();
+        showLobby(s, meta, yo);
+      }
+      oyentes.forEach((fn) => fn(s));
     } else if (wasInside) {
+      clearTimeout(reclamarTimer);
       showMessage(t('sala.noExisteTitulo'), t('sala.expulsado'));
     } else if (lobbyCode === '' && !el.querySelector('form')) {
-      if (s.estado === 'en_juego') return showMessage(t('sala.enJuegoTitulo'), t('sala.enJuegoTexto'));
       if (Object.keys(s.jugadores).length >= s.maxJugadores) {
         return showMessage(t('sala.llenaTitulo'), t('sala.llenaTexto', { max: s.maxJugadores }));
       }
@@ -218,15 +348,56 @@ export const sala: Screen = (root, params) => {
   };
 
   el.addEventListener('click', async (e) => {
+    if (montado) return; // el juego gestiona sus propios toques
+    const kick = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-kick]');
+    if (kick && !kick.disabled) {
+      const uid = kick.dataset.kick!;
+      const nombre = salaActual?.jugadores[uid]?.nombre ?? '';
+      if (!confirm(t('sala.expulsarConfirmar', { nombre }))) return;
+      kick.disabled = true;
+      feedback();
+      accion('expulsar', { codigo, jugador: uid }).catch((err) => {
+        kick.disabled = false;
+        const a = el.querySelector<HTMLElement>('.sala__alert');
+        if (a) a.textContent = errorAccion(err);
+      });
+      return;
+    }
     const btn = (e.target as HTMLElement).closest<HTMLElement>('[data-act]');
     if (!btn) return;
     const act = btn.dataset.act;
     const alert = el.querySelector<HTMLElement>('.sala__alert');
     if (act === 'home') navigate('/juegos', { replace: true });
     if (act === 'retry') start();
-    if (act === 'start') {
+    if (act === 'start' && btn instanceof HTMLButtonElement && !btn.disabled) {
       feedback();
-      if (alert) alert.textContent = t('sala.empezarPronto');
+      btn.disabled = true;
+      btn.dataset.busy = '1';
+      btn.textContent = t('sala.empezando');
+      if (alert) alert.textContent = '';
+      try {
+        await accion('iniciar', { codigo });
+        // watchRoom recibirá estado en_juego y montará la partida
+      } catch (err) {
+        if (alert) alert.textContent = errorAccion(err);
+        btn.disabled = false;
+        delete btn.dataset.busy;
+        btn.textContent = t('sala.empezar');
+      }
+    }
+    if (act === 'ajustes') {
+      feedback();
+      const meta = salaActual && findGame(salaActual.juego);
+      if (meta) montar('ajustes', meta);
+    }
+    if (act === 'close') {
+      if (!confirm(t('sala.cerrarConfirmar'))) return;
+      feedback();
+      try {
+        await accion('finalizar', { codigo });
+      } catch (err) {
+        if (alert) alert.textContent = errorAccion(err);
+      }
     }
     if (act === 'leave') {
       feedback();
@@ -259,6 +430,9 @@ export const sala: Screen = (root, params) => {
 
   return () => {
     destroyed = true;
+    desmontar();
+    oyentes.clear();
+    clearTimeout(reclamarTimer);
     clearTimeout(expiryTimer);
     stopWatching?.();
     window.removeEventListener('online', onOnline);

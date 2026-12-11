@@ -20,8 +20,8 @@ export function saveName(name: string): void {
   }
 }
 
-export function gameChip(meta: GameMeta): string {
-  return `<span class="chip chip--game"><span class="chip__dot" aria-hidden="true"></span>${t(`games.${meta.id}.name`)}</span>`;
+export function gameChip(meta: GameMeta, top = false): string {
+  return `<span class="chip chip--game${top ? ' chip--top' : ''}" style="--game:${meta.color}"><span class="chip__dot" aria-hidden="true"></span>${t(`games.${meta.id}.name`)}</span>`;
 }
 
 /** Traduce los códigos de error del módulo de salas (SalaFallo.message). */

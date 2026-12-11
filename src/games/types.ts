@@ -34,6 +34,8 @@ export interface PartidaCtx {
 export interface GameModule {
   /** Pantalla de ajustes del lobby (solo anfitrión). Devuelve la limpieza; onDone vuelve al lobby. */
   mountAjustes?: (root: HTMLElement, ctx: PartidaCtx, onDone: () => void) => Cleanup;
+  /** Resumen corto de los ajustes guardados, para el lobby. */
+  resumenAjustes?: (codigo: string) => Promise<string>;
   /** Partida en curso dentro de la sala. */
   mountPartida: (root: HTMLElement, ctx: PartidaCtx) => Cleanup;
 }

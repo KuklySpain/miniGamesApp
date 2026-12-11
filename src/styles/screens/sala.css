@@ -248,3 +248,67 @@
   margin-bottom: calc(-1 * (var(--safe-bottom) + 24px));
   background: linear-gradient(to bottom, transparent, var(--bg) 35%);
 }
+
+/* Etiqueta del juego en la barra superior */
+.chip--top {
+  height: var(--tap);
+  padding: 0 16px;
+  border-radius: 22px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow);
+  font-size: 14px;
+  transition: background-color var(--theme-t);
+}
+.icon-btn--flat {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: var(--text-2);
+}
+.icon-btn--flat:disabled {
+  opacity: 0.4;
+}
+.sala__title--room {
+  margin-top: 0;
+}
+.sala__resumen {
+  margin: -4px 0 4px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+.sala__resumen:empty {
+  display: none;
+}
+.sala__close {
+  align-self: center;
+  min-height: 36px;
+  font-size: 14px;
+  color: var(--text-2);
+}
+.sala__juego {
+  display: flex;
+  flex-direction: column;
+}
+.sala .btn svg {
+  flex: none;
+}
+.sala__ajustes {
+  margin-top: 16px;
+}
+.sala__resumen {
+  margin: 8px 0 0;
+}
+.sala__close {
+  display: block;
+  margin: 4px auto 0;
+}
+:root[data-theme='night'] .chip--top .chip__dot {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--text);
+}
