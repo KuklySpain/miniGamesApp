@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 480" aria-hidden="true">
+<path fill="#fff" d="M44,96 Q46.2,107.8 58,110 Q46.2,112.2 44,124 Q41.8,112.2 30,110 Q41.8,107.8 44,96Z"/><path fill="#fff" d="M348,292 Q350.6,305.4 364,308 Q350.6,310.6 348,324 Q345.4,310.6 332,308 Q345.4,305.4 348,292Z"/><path fill="#fff" d="M330,48 Q331.4,55.6 339,57 Q331.4,58.4 330,66 Q328.6,58.4 321,57 Q328.6,55.6 330,48Z"/>
+<g transform="rotate(-9 150 250)"><rect stroke="#4A2A0E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="#FFF6E2" x="70" y="120" width="170" height="236" rx="22"/>
+<rect fill="#D93A3A" x="70" y="120" width="170" height="14" rx="7"/></g>
+<g transform="rotate(7 230 250)"><rect stroke="#4A2A0E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="#FFF6E2" x="140" y="96" width="190" height="270" rx="24"/>
+<rect fill="none" stroke="#2E9D4F" stroke-width="6" x="152" y="108" width="166" height="246" rx="16"/>
+<text font-family="Fredoka, system-ui, sans-serif" font-weight="700" fill="#4A2A0E" text-anchor="middle" x="235" y="168" font-size="40">PLAYA</text>
+<path stroke="#D93A3A" stroke-width="5" stroke-linecap="round" d="M174,200 l14,14 m0,-14 l-14,14 M174,236 l14,14 m0,-14 l-14,14 M174,272 l14,14 m0,-14 l-14,14 M174,308 l14,14 m0,-14 l-14,14"/>
+<path stroke="#4A2A0E" stroke-width="9" stroke-linecap="round" opacity="0.35" d="M204,207 H276 M204,243 H262 M204,279 H284 M204,315 H254"/></g>
+<circle stroke="#4A2A0E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="#FFC247" cx="92" cy="400" r="50"/>
+<path stroke="#4A2A0E" stroke-width="6" stroke-linecap="round" fill="none" d="M92,370 V400 L112,412"/>
+<path stroke="#4A2A0E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="#F5A623" d="M70,340 h44 v14 h-44Z"/>
+<path stroke="#4A2A0E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="#FFF6E2" d="M196,400 Q196,376 220,376 H316 Q340,376 340,400 V416 Q340,440 316,440 H262 L240,464 L236,440 H220 Q196,440 196,416Z"/>
+<text font-family="Fredoka, system-ui, sans-serif" font-weight="700" fill="#D93A3A" text-anchor="middle" x="268" y="420" font-size="28">¡Prohibida!</text>
+</svg>

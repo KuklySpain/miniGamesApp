@@ -18,5 +18,10 @@ export const icons = {
   x: svg('<path d="M18 6 6 18M6 6l12 12"/>', 20),
   minus: svg('<path d="M5 12h14"/>'),
   plus: svg('<path d="M12 5v14M5 12h14"/>'),
+  grip: svg('<circle cx="9" cy="6" r="1"/><circle cx="15" cy="6" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="9" cy="18" r="1"/><circle cx="15" cy="18" r="1"/>', 20),
+  clock: svg('<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4"/>', 22),
+  arrowLeft: svg('<path d="M19 12H5M11 18l-6-6 6-6"/>', 20),
+  arrowRight: svg('<path d="M5 12h14M13 6l6 6-6 6"/>', 20),
+  swap: svg('<path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/>', 20),
   shuffle: svg('<path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>', 20),
 };

@@ -39,7 +39,8 @@ export const sala: Screen = (root, params) => {
   const oyentes = new Set<(s: Sala) => void>();
   let juego: GameModule | null = null;
   /** Vista montada por el juego (ajustes o partida) y su limpieza. */
-  let montado: { tipo: 'ajustes' | 'partida'; limpiar: () => void } | null = null;
+  type Vista = 'ajustes' | 'partida' | 'lobby';
+  let montado: { tipo: Vista; limpiar: () => void } | null = null;
   let montando = false;
   let reclamarTimer = 0;
   let eraAnfitrion: boolean | null = null;
@@ -59,6 +60,11 @@ export const sala: Screen = (root, params) => {
       oyentes.add(fn);
       return () => oyentes.delete(fn);
     },
+    salir: async () => {
+      wasInside = false;
+      await api?.leaveRoom(codigo).catch(() => {});
+      navigate('/juegos', { replace: true });
+    },
     setHostButton: (onClick) =>
       topbar.setExtra(onClick ? { icon: icons.crown, label: t('sala.controles'), onClick } : null),
   });
@@ -66,7 +72,7 @@ export const sala: Screen = (root, params) => {
   const cargarJuego = async (meta: GameMeta) => (juego ??= await meta.load());
 
   /** Monta la partida o los ajustes del juego dentro de la pantalla. */
-  const montar = async (tipo: 'ajustes' | 'partida', meta: GameMeta) => {
+  const montar = async (tipo: Vista, meta: GameMeta) => {
     if (montado?.tipo === tipo || montando) return;
     montando = true;
     try {
@@ -80,7 +86,9 @@ export const sala: Screen = (root, params) => {
       const host = el.firstElementChild as HTMLElement;
       const ctx = ctxDe(meta);
       const limpiar =
-        tipo === 'ajustes'
+        tipo === 'lobby'
+          ? mod.mountLobby!(host, ctx)
+          : tipo === 'ajustes'
           ? mod.mountAjustes!(host, ctx, () => {
               desmontar();
               if (salaActual) onRoom(salaActual, yoActual);
@@ -91,6 +99,11 @@ export const sala: Screen = (root, params) => {
       showError(err);
     } finally {
       montando = false;
+    }
+    // Si la sala cambió mientras se cargaba el juego, se vuelve a decidir qué vista toca
+    if (!destroyed && salaActual && montado?.tipo === tipo) {
+      const esperada = salaActual.estado === 'en_juego' ? 'partida' : meta.lobbyPropio ? 'lobby' : null;
+      if (esperada && esperada !== tipo && tipo !== 'ajustes') onRoom(salaActual, yoActual);
     }
   };
 
@@ -312,6 +325,8 @@ export const sala: Screen = (root, params) => {
       vigilarAnfitrion(s, yo);
       if (s.estado === 'en_juego') {
         if (montado?.tipo !== 'partida') montar('partida', meta);
+      } else if (meta.lobbyPropio) {
+        if (montado?.tipo !== 'lobby') montar('lobby', meta);
       } else if (montado?.tipo !== 'ajustes' && !montando) {
         showLobby(s, meta, yo);
       }

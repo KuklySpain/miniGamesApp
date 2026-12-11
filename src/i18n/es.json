@@ -36,6 +36,11 @@
       "name": "El impostor",
       "category": "Deducción",
       "description": "Todos reciben la palabra secreta menos los impostores. Da pistas, debate y vota desde tu móvil para descubrirlos antes de que sean mayoría."
+    },
+    "palabra": {
+      "name": "Palabra Prohibida",
+      "category": "Por equipos",
+      "description": "Describe la palabra a tu equipo sin decir ninguna de las prohibidas. El equipo rival ve tu carta y vigila cada palabra. ¡Contra el reloj!"
     }
   },
   "sala": {
@@ -102,7 +107,12 @@
       "fase-incorrecta": "La partida ha cambiado. Inténtalo de nuevo.",
       "conflicto": "Varios a la vez. Inténtalo de nuevo.",
       "sin-conexion": "Sin conexión. Comprueba internet e inténtalo de nuevo.",
-      "otro": "No se ha podido hacer. Inténtalo de nuevo."
+      "otro": "No se ha podido hacer. Inténtalo de nuevo.",
+      "equipos-incompletos": "Cada equipo necesita al menos 2 jugadores.",
+      "tiempo-agotado": "Se ha acabado el tiempo.",
+      "aun-no": "Todavía no: espera a la cuenta atrás.",
+      "no-es-tu-turno": "No es el turno de tu equipo.",
+      "no-eres-el-elegido": "No te han elegido a ti."
     },
     "expulsarConfirmar": "¿Expulsar a {nombre} de la sala?"
   },
@@ -221,6 +231,165 @@
       "expulsar": "Expulsar",
       "expulsarConfirmar": "¿Expulsar a {nombre}? Contará como eliminado.",
       "nadie": "No hay nadie más en la sala."
+    }
+  },
+  "palabra": {
+    "equipo": {
+      "rojo": "Equipo Rojo",
+      "azul": "Equipo Azul"
+    },
+    "lobby": {
+      "codigoSala": "Código de sala",
+      "qrTexto": "Escanea el QR o escribe el código para unirte.",
+      "jugadores": "{n} jugadores",
+      "unJugador": "1 jugador",
+      "esperandoJugador": "Esperando jugador…",
+      "asignando": "Asignando…",
+      "faltan": "Faltan jugadores: cada equipo necesita al menos 2 para empezar.",
+      "asignado": "Te hemos asignado al {equipo} porque tenía menos jugadores.",
+      "estasEn": "Estás en el {equipo}.",
+      "arrastra": "Arrastra a un jugador (o toca ⠿) para cambiarlo de equipo.",
+      "empezar": "Empezar partida",
+      "empezarMin": "Empezar partida (mínimo {n})",
+      "esperandoAnfitrion": "Esperando a que {nombre} empiece la partida…",
+      "mover": "Mover a {nombre} al otro equipo"
+    },
+    "ajustes": {
+      "titulo": "Ajustes de la partida",
+      "rondas": "Rondas",
+      "rondasAyuda": "Cada ronda es un turno por equipo. Cuando todos han descrito, vuelven a estar disponibles.",
+      "tiempo": "Tiempo por turno",
+      "dificultad": "Dificultad",
+      "facil": "Fácil",
+      "media": "Media",
+      "dificil": "Difícil",
+      "dificultadAyuda": "Tarjetas de nivel {nivel}, con {n} palabras prohibidas.",
+      "pasos": "Pases por turno",
+      "pasosAyuda": "Pasar sin pases disponibles resta 1 punto.",
+      "menos": "Menos",
+      "mas": "Más",
+      "guardar": "Guardar ajustes",
+      "guardando": "Guardando…",
+      "rondasN": "{n} rondas",
+      "unaRonda": "1 ronda",
+      "pasesN": "{n} pases",
+      "unPase": "1 pase"
+    },
+    "nivel": {
+      "facil": "fácil",
+      "media": "media",
+      "dificil": "difícil"
+    },
+    "dificultadChip": "Dificultad {nivel}",
+    "ronda": "Ronda {r} de {total}",
+    "eleccion": {
+      "titulo": "¿Quién describe?",
+      "ayuda": "Votad quién describe en este turno. Quien ya ha jugado no puede repetir.",
+      "yaJugo": "Ya ha jugado",
+      "votos": "{n} votos",
+      "unVoto": "1 voto",
+      "cuenta": "Votos: {n} de {m}",
+      "empate": "Si hay empate o se acaba el tiempo, se elige al azar entre los más votados.",
+      "confirmar": "Confirmar voto",
+      "enviado": "Voto enviado",
+      "rivalTitulo": "El {equipo} está eligiendo",
+      "rivalTexto": "Cuando elijan a su descriptor empezará el turno. Tu equipo juega después.",
+      "listos": "{n} de {m} listos",
+      "haVotado": "Ha votado",
+      "pensando": "Pensando…"
+    },
+    "listo": {
+      "titulo": "Has sido elegido",
+      "texto": "¿Estás listo para jugar? Describe las palabras a tu equipo sin decir ninguna de las prohibidas.",
+      "pases": "{n} pases",
+      "unPase": "1 pase",
+      "boton": "Listo",
+      "aviso": "Si no respondes en {tiempo}, tu equipo elegirá a otra persona.",
+      "otrosTitulo": "{nombre} va a describir",
+      "otrosTexto": "Esperando a que esté listo…"
+    },
+    "turno": {
+      "preparate": "¡Prepárate!",
+      "aparecen": "Las cartas aparecen cuando llegue a cero.",
+      "pases": "Pases",
+      "puntos": "Puntos",
+      "hazQue": "Haz que adivinen",
+      "prohibidas": "Palabras prohibidas",
+      "acierto": "Acierto",
+      "aciertoBtn": "Acierto +1",
+      "pasar": "Pasar",
+      "pasarMenos": "Pasar −1",
+      "sinPases": "Sin pases: pasar esta carta resta 1 punto.",
+      "enDirecto": "Carta en directo",
+      "vigila": "Si {nombre} dice una palabra prohibida, avisad en voz alta: tendrá que descartar la carta.",
+      "noVes": "No ves la carta",
+      "noVesTexto": "{nombre} te describe la palabra. Escucha y di en voz alta lo que creas que es.",
+      "describe": "Describe {nombre}",
+      "tiempo": "¡Tiempo!",
+      "siguiente": "Siguiente carta…"
+    },
+    "resumen": {
+      "turnoDe": "Turno de {nombre}",
+      "puntos": "puntos en este turno",
+      "punto": "punto en este turno",
+      "acierto": "Acierto",
+      "pase": "Pase",
+      "penal": "Pase sin pases",
+      "tiempo": "Tiempo agotado",
+      "nota": "La carta que estaba en pantalla al acabar el tiempo se descarta sin penalización.",
+      "desconexion": "El turno terminó porque {nombre} se desconectó. Los puntos se mantienen.",
+      "sinJugadores": "El {equipo} no tenía jugadores en la sala.",
+      "sinTarjetas": "No se jugó ninguna tarjeta.",
+      "continuar": "Continuar",
+      "esperando": "Esperando al anfitrión…"
+    },
+    "marcador": {
+      "titulo": "Marcador",
+      "siguienteTurno": "Siguiente turno",
+      "eligeDescriptor": "El {equipo} elige describidor",
+      "faltan": "{nombres} todavía no han jugado.",
+      "falta": "{nombres} todavía no ha jugado.",
+      "todos": "Todos pueden volver a describir.",
+      "boton": "Siguiente turno"
+    },
+    "fin": {
+      "gana": "Gana el {equipo}",
+      "empate": "¡Empate!",
+      "contra": "{a} a {b}. ¡Buena partida!",
+      "empateTexto": "{a} a {a}. ¡Qué igualdad!",
+      "rojo": "Rojo",
+      "azul": "Azul",
+      "total": "Total",
+      "rondaN": "Ronda {r}",
+      "negativo": "Se puede terminar en negativo: pasar sin pases resta 1 punto.",
+      "otraVez": "Jugar otra vez",
+      "salir": "Salir de la sala",
+      "cerrar": "Cerrar la sala",
+      "esperando": "El anfitrión decidirá si jugáis otra."
+    },
+    "espera": {
+      "titulo": "Partida en curso",
+      "texto": "Entrarás en un equipo cuando el anfitrión vuelva a la sala."
+    },
+    "controles": {
+      "titulo": "Controles del anfitrión",
+      "volver": "Volver",
+      "mover": "Mover jugadores",
+      "moverLobby": "Arrastra a los jugadores entre equipos en la sala.",
+      "moverCerrado": "Cerrado: los equipos no se pueden cambiar durante la partida.",
+      "ceder": "Pasar el control",
+      "cederAyuda": "Elige a otro jugador como anfitrión.",
+      "cederTitulo": "¿A quién pasas el control?",
+      "cederConfirmar": "¿Pasar el control a {nombre}? Dejarás de ser el anfitrión.",
+      "reiniciar": "Reiniciar partida",
+      "reiniciarAyuda": "Vuelve a la sala con los mismos jugadores.",
+      "reiniciarConfirmar": "¿Reiniciar? Se perderá la puntuación de esta partida.",
+      "cerrar": "Cerrar la sala",
+      "cerrarAyuda": "Termina la partida y saca a todos los jugadores.",
+      "expulsarTitulo": "Expulsar jugadores",
+      "expulsarConfirmar": "¿Expulsar a {nombre}?",
+      "expulsar": "Expulsar a {nombre}",
+      "sinConexion": "Sin conexión"
     }
   }
 }

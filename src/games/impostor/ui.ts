@@ -1,6 +1,6 @@
 // Pantallas de El Impostor (docs/juego-impostor.md). El móvil solo pinta lo que dice el servidor
 // y le envía acciones: roles, votos y recuentos se deciden en /api/accion.
-import './impostor.css';
+import '../partida.css';
 import { t } from '../../i18n';
 import { esc } from '../../components/escape';
 import { icons } from '../../components/icons';

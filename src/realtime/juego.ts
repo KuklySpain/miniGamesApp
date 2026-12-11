@@ -17,3 +17,17 @@ export async function leer<T>(ruta: string): Promise<T | null> {
   const snap = await get(ref(db(), `juegos/${ruta}`));
   return snap.exists() ? (snap.val() as T) : null;
 }
+
+let desfase = 0;
+let midiendo = false;
+
+/** Hora del servidor de Firebase (para que todos los móviles cuenten el mismo tiempo). */
+export function ahoraServidor(): number {
+  if (!midiendo) {
+    midiendo = true;
+    onValue(ref(db(), '.info/serverTimeOffset'), (snap) => {
+      desfase = Number(snap.val()) || 0;
+    });
+  }
+  return Date.now() + desfase;
+}
