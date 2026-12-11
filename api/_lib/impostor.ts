@@ -14,7 +14,7 @@ import {
   type Rol,
   type Ganador,
 } from '../../src/games/impostor/logica.js';
-import { db, Fallo, leerSala, renovar, rng, type SalaDb } from './admin.js';
+import { db, Fallo, leerSala, mutarJuego, presentes, renovar, rng, soloAnfitrion, type SalaDb } from './admin.js';
 
 const require = createRequire(import.meta.url);
 const PALABRAS: { palabra: string; pista: string }[] = require('../../src/data/impostor-palabras.json').palabras;
@@ -82,34 +82,8 @@ interface Juego {
 
 const claves = (m?: Marcas | null) => Object.keys(m ?? {});
 
-/**
- * Aplica un cambio a juegos/<código> dentro de una transacción.
- * Si la primera lectura llega vacía (caché), se reintenta con el dato real.
- */
-async function mutar(codigo: string, fn: (j: Juego) => Juego, permitirVacio = false): Promise<void> {
-  let error: unknown = null;
-  const res = await db()
-    .ref(`juegos/${codigo}`)
-    .transaction((actual: Juego | null) => {
-      error = null;
-      if (actual === null && !permitirVacio) return null;
-      try {
-        return fn(structuredClone(actual ?? {}));
-      } catch (e) {
-        error = e;
-        return undefined; // aborta
-      }
-    });
-  if (error) throw error;
-  if (!res.committed) throw new Fallo('conflicto', 409);
-  if (!permitirVacio && !res.snapshot.exists()) throw new Fallo('sin-partida', 404);
-}
-
-function soloAnfitrion(sala: SalaDb, uid: string) {
-  if (sala.anfitrion !== uid) throw new Fallo('solo-anfitrion', 403);
-}
-
-const presentes = (sala: SalaDb) => Object.keys(sala.jugadores ?? {});
+const mutar = (codigo: string, fn: (j: Juego) => Juego, permitirVacio = false) =>
+  mutarJuego<Juego>(codigo, fn, permitirVacio);
 
 /** Vivos que siguen en la sala: quien se va cuenta como eliminado. */
 const vivosPresentes = (p: Publico, sala: SalaDb, excluir?: string) =>
@@ -277,12 +251,8 @@ export async function votar(codigo: string, uid: string, objetivo: unknown) {
   });
 }
 
-/** Expulsar (anfitrión) o salir (uno mismo). Durante la partida cuenta como eliminado. */
-export async function sacar(codigo: string, uid: string, objetivo: string) {
-  const sala = await leerSala(codigo);
-  if (objetivo !== uid) soloAnfitrion(sala, uid);
-  if (objetivo === sala.anfitrion && objetivo !== uid) throw new Fallo('no-expulsar-anfitrion');
-  await db().ref(`salas/${codigo}/jugadores/${objetivo}`).remove();
+/** Alguien ha salido o ha sido expulsado (ya no está en la sala). Durante la partida cuenta como eliminado. */
+export async function alSalir(codigo: string, sala: SalaDb, objetivo: string) {
   if (sala.estado !== 'en_juego') return;
 
   await mutar(codigo, (j) => {

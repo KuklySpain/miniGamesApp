@@ -109,3 +109,33 @@ export async function borrarSala(codigo: string, caduca?: number): Promise<void>
 export function rng(): number {
   return crypto.getRandomValues(new Uint32Array(1))[0] / 2 ** 32;
 }
+
+/**
+ * Aplica un cambio a juegos/<código> dentro de una transacción.
+ * Si la primera lectura llega vacía (caché), se reintenta con el dato real.
+ * Lanzar un Fallo dentro de fn aborta el cambio.
+ */
+export async function mutarJuego<J>(codigo: string, fn: (j: J) => J, permitirVacio = false): Promise<void> {
+  let error: unknown = null;
+  const res = await db()
+    .ref(`juegos/${codigo}`)
+    .transaction((actual: J | null) => {
+      error = null;
+      if (actual === null && !permitirVacio) return null;
+      try {
+        return fn(structuredClone(actual ?? ({} as J)));
+      } catch (e) {
+        error = e;
+        return undefined; // aborta
+      }
+    });
+  if (error) throw error;
+  if (!res.committed) throw new Fallo('conflicto', 409);
+  if (!permitirVacio && !res.snapshot.exists()) throw new Fallo('sin-partida', 404);
+}
+
+export const presentes = (sala: SalaDb) => Object.keys(sala.jugadores ?? {});
+
+export function soloAnfitrion(sala: SalaDb, uid: string) {
+  if (sala.anfitrion !== uid) throw new Fallo('solo-anfitrion', 403);
+}
