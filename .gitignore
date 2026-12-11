@@ -8,3 +8,7 @@ dev-dist/
 .vercel/
 *.log
 .DS_Store
+
+# Clave de servidor de Firebase (secreta)
+firebase-admin*.json
+service-account*.json

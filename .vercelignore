@@ -4,3 +4,5 @@ dev-dist
 node_modules
 .env
 .env.*
+firebase-admin*.json
+service-account*.json
