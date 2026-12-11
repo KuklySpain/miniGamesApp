@@ -275,11 +275,10 @@
       "pasesN": "{n} pases",
       "unPase": "1 pase",
       "combinado": "Combinado",
-      "combinadoAyuda": "Tarjetas de todas las dificultades: fácil 1 punto, media 2 y difícil 3.",
+      "combinadoAyuda": "Mezcla tarjetas fáciles (1 punto), medias (2), difíciles (3) y de sonidos (2).",
       "sonidos": "Sonidos",
-      "sonidosAyuda": "Tarjetas con marco dorado: solo se describe con sonidos, sin decir ninguna palabra.",
-      "sonidosAyudaComb": "Se mezclan tarjetas de sonidos (marco dorado) que valen 2 puntos.",
-      "combinadoSonidos": "Combinado + sonidos",
+      "sonidosAyuda": "Solo tarjetas con marco dorado: se describen con sonidos, sin decir ninguna palabra. 1 punto cada una.",
+      "sonidosAyudaComb": "Ya incluidas en Combinado: valen 2 puntos.",
       "dificultadDesactivada": "Desactivada: con Combinado o Sonidos la dificultad no se usa."
     },
     "nivel": {
@@ -400,6 +399,12 @@
       "expulsarConfirmar": "¿Expulsar a {nombre}?",
       "expulsar": "Expulsar a {nombre}",
       "sinConexion": "Sin conexión"
+    },
+    "tipo": {
+      "facil": "Fácil",
+      "media": "Media",
+      "dificil": "Difícil",
+      "sonidos": "Sonidos"
     }
   }
 }

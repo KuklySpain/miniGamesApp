@@ -67,25 +67,28 @@ Se cambia en el lobby desde «Ajustes de la partida»: antes de la primera parti
 - **Combinado** o **Sonidos** desactivan la dificultad. En los ajustes aparece desactivada, con un aviso.
 
 ### 4.2 Combinado
-- Mezcla tarjetas de **las tres dificultades**, cada una con su reborde de color.
-- Cada acierto suma según la dificultad de la tarjeta: **fácil 1 punto, media 2 y difícil 3**.
+- Mezcla tarjetas de **las tres dificultades y de sonidos**.
+- Cada acierto suma según el tipo de tarjeta: **fácil 1 punto, media 2, difícil 3 y sonidos 2**.
 - La tarjeta muestra lo que vale («+1», «+2», «+3») y el botón de acierto también («Acierto +2»).
+- Con Combinado activado, el interruptor de Sonidos aparece encendido y bloqueado: los sonidos ya están incluidos.
 
 ### 4.3 Sonidos
 - Tarjetas con **marco dorado**. El descriptor **no puede decir ninguna palabra**: solo puede hacer sonidos para que su equipo adivine.
 - No tienen lista de prohibidas. En su lugar muestran «Solo sonidos».
 - El equipo rival vigila que no diga ninguna palabra. Si la dice, tiene que descartar la tarjeta (pasar).
 - **Solo Sonidos** (sin Combinado): todas las tarjetas son de sonidos y cada acierto vale **1 punto**.
-- **Sonidos y Combinado a la vez:** las tarjetas de sonidos se mezclan con las de las tres dificultades y cada acierto con ellas vale **2 puntos**.
 
 | Combinado | Sonidos | Tarjetas | Puntos por acierto |
 | --- | --- | --- | --- |
 | No | No | Las de la dificultad elegida | 1 |
-| Sí | No | Fácil, media y difícil mezcladas | 1, 2 y 3 |
 | No | Sí | Solo de sonidos | 1 |
-| Sí | Sí | Fácil, media, difícil y sonidos mezcladas | 1, 2, 3 y 2 (sonidos) |
+| Sí | (incluido) | Fácil, media, difícil y sonidos mezcladas | 1, 2, 3 y 2 (sonidos) |
 
-### 4.4 Pases por turno
+### 4.4 Aspecto de las tarjetas
+- Cada tarjeta tiene un **marco grueso y una banda superior del color de su tipo** con el nombre del tipo: **verde** (Fácil), **azul** (Media), **rojo** (Difícil) y **dorado brillante** (Sonidos, con icono de altavoz).
+- Con Combinado, la banda muestra también lo que vale la tarjeta.
+
+### 4.5 Pases por turno
 - De **0 a 5**, por defecto **1**.
 - Los pases se reinician al comienzo de cada turno.
 

@@ -15,9 +15,9 @@ export interface ConfigPalabra {
   tiempo: 30 | 60 | 90;
   dificultad: Dificultad;
   pasos: number;
-  /** Mezcla las tres dificultades (1, 2 y 3 puntos). Desactiva la dificultad. */
+  /** Mezcla las tres dificultades y los sonidos (1, 2, 3 y 2 puntos). Desactiva la dificultad y el ajuste de sonidos. */
   combinado: boolean;
-  /** Tarjetas de sonidos. Solas, o dentro del combinado valiendo 2 puntos. Desactiva la dificultad. */
+  /** Solo tarjetas de sonidos (1 punto). Desactiva la dificultad. Con combinado no se usa. */
   sonidos: boolean;
 }
 
@@ -124,7 +124,7 @@ export const usaDificultad = (c: ConfigPalabra) => !c.combinado && !c.sonidos;
 
 /** Tipos de tarjeta que entran en el mazo según los ajustes. */
 export function tiposEnJuego(c: ConfigPalabra): TipoCarta[] {
-  if (c.combinado) return c.sonidos ? ['facil', 'media', 'dificil', 'sonidos'] : ['facil', 'media', 'dificil'];
+  if (c.combinado) return ['facil', 'media', 'dificil', 'sonidos']; // el combinado siempre incluye sonidos
   return c.sonidos ? ['sonidos'] : [c.dificultad];
 }
 

@@ -112,7 +112,6 @@ const nivel = (d: Dificultad) => t(`palabra.nivel.${d}`);
 
 /** Nombre corto del tipo de tarjetas en juego: «Media», «Combinado», «Sonidos» o «Combinado + sonidos». */
 function modoCartas(c: ConfigPalabra): string {
-  if (c.combinado && c.sonidos) return t('palabra.ajustes.combinadoSonidos');
   if (c.combinado) return t('palabra.ajustes.combinado');
   if (c.sonidos) return t('palabra.ajustes.sonidos');
   return t(`palabra.ajustes.${c.dificultad}`);
@@ -430,10 +429,10 @@ function mountLobby(root: HTMLElement, ctx: PartidaCtx) {
               <span class="imp-toggle__help">${t('palabra.ajustes.combinadoAyuda')}</span></span>
             <button type="button" class="switch" role="switch" aria-checked="${cfg.combinado}" data-set="combinado" aria-labelledby="l-comb"></button>
           </div>
-          <div class="list__row imp-toggle">
+          <div class="list__row imp-toggle${cfg.combinado ? ' pp-desactivado' : ''}">
             <span><span id="l-son" class="imp-toggle__title">${icons.sound} ${t('palabra.ajustes.sonidos')}</span>
               <span class="imp-toggle__help">${t(cfg.combinado ? 'palabra.ajustes.sonidosAyudaComb' : 'palabra.ajustes.sonidosAyuda')}</span></span>
-            <button type="button" class="switch" role="switch" aria-checked="${cfg.sonidos}" data-set="sonidos" aria-labelledby="l-son"></button>
+            <button type="button" class="switch" role="switch" aria-checked="${cfg.sonidos || cfg.combinado}" data-set="sonidos" aria-labelledby="l-son" ${cfg.combinado ? 'disabled' : ''}></button>
           </div>
         </div>
         <h2 class="ajustes__label">${t('palabra.ajustes.pasos')}</h2>
@@ -791,9 +790,11 @@ function mountPartida(root: HTMLElement, ctx: PartidaCtx) {
   const htmlCarta = (c: Privado['carta'], cabeza: string, swipe: boolean) => `
     <div class="pp-carta pp-carta--${c.tipo}" ${swipe ? 'data-swipe' : ''}>
       ${swipe ? `<span class="pp-sello pp-sello--ok">${t('palabra.turno.acierto')}</span><span class="pp-sello pp-sello--pasar">${t('palabra.turno.pasar')}</span>` : ''}
-      <p class="pp-carta__cabeza">${cabeza}${
-        pub!.config.combinado ? `<span class="pp-valor pp-valor--${c.tipo}">+${c.puntos}</span>` : ''
-      }</p>
+      <div class="pp-carta__tipo">
+        <span>${c.tipo === 'sonidos' ? icons.sound : ''}${t(`palabra.tipo.${c.tipo}`)}</span>
+        ${pub!.config.combinado ? `<span class="pp-carta__valor">+${c.puntos}</span>` : ''}
+      </div>
+      <p class="pp-carta__cabeza">${cabeza}</p>
       <p class="pp-carta__palabra">${esc(c.palabra)}</p>
       ${
         c.tipo === 'sonidos'

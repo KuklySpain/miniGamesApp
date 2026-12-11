@@ -96,7 +96,8 @@ test('modos: combinado, sonidos y dificultad', () => {
   assert.deepEqual(tiposEnJuego(base), ['dificil']);
   assert.ok(usaDificultad(base));
   const comb = { ...base, combinado: true };
-  assert.deepEqual(tiposEnJuego(comb), ['facil', 'media', 'dificil']);
+  assert.deepEqual(tiposEnJuego(comb), ['facil', 'media', 'dificil', 'sonidos']);
+  assert.equal(puntosCarta(comb, 'sonidos'), 2);
   assert.ok(!usaDificultad(comb));
   assert.deepEqual(['facil', 'media', 'dificil'].map((t) => puntosCarta(comb, t as never)), [1, 2, 3]);
   const son = { ...base, sonidos: true };
