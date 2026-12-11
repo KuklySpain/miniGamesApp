@@ -168,11 +168,29 @@
   82% { opacity: 0; transform: scale(0.3) rotate(90deg); }
 }
 
+/* «Reducir movimiento» (muy común en iPhone): versión suave en vez de congelar el logo.
+   Sin entrada con rebote; solo pulsos, giro lento y flotación. Gana a la regla global de base.css. */
 @media (prefers-reduced-motion: reduce) {
-  .logo-anim *,
-  .logo-anim *::before,
-  .logo-anim *::after {
+  .logo-anim.go .logo-anim__enter,
+  .logo-anim.go .logo-anim__glint {
     animation: none !important;
-    transition: none !important;
+  }
+  .logo-anim.go .logo-anim__halo {
+    animation: la-pulse 4s ease-in-out infinite !important;
+  }
+  .logo-anim.go .logo-anim__rays {
+    animation: la-spin 80s linear infinite !important;
+  }
+  .logo-anim.go .logo-anim__shadow {
+    animation: la-shadow 4s ease-in-out infinite !important;
+  }
+  .logo-anim.go .logo-anim__float {
+    animation: la-bob 4s ease-in-out infinite !important;
+  }
+  .logo-anim.go .logo-anim__sp {
+    animation: la-twinkle var(--d, 2.4s) ease-in-out var(--t, 1s) infinite !important;
+  }
+  .logo-anim.go .logo-anim__bub {
+    animation: la-rise var(--d, 2s) ease-in var(--t, 1s) infinite !important;
   }
 }

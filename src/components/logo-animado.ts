@@ -243,8 +243,9 @@ export function createLogoAnimado(alt: string): { el: HTMLElement; destroy: () =
   const t0 = performance.now();
   const frame = (now: number) => {
     if (destroyed) return;
-    const t = reduce ? 0 : (now - t0) / 1000;
-    const { g, c } = cyc(t);
+    const t = (now - t0) / 1000;
+    /* con «reducir movimiento» solo queda lo suave: sin brindis ni salto de gotas */
+    const { g, c } = reduce ? { g: 0, c: -1 } : cyc(t);
     const k = stage.clientWidth / W;
     const jig = c > 0.45 && c < 1.2 ? 0.03 * Math.sin(c * 26) * (1 - (c - 0.45) / 0.75) : 0;
     const th = THETA * g + jig;
@@ -265,7 +266,7 @@ export function createLogoAnimado(alt: string): { el: HTMLElement; destroy: () =
       const u = (c - (0.36 + 0.045 * i)) / 0.9;
       const sn = c >= 0 && u >= 0 && u <= 1 ? Math.sin(Math.PI * u) : 0;
       const hop = (26 + ((i * 11) % 24)) * sn;
-      const bob = reduce ? 0 : 2.2 * Math.sin(t * 2.4 + i * 1.3);
+      const bob = 2.2 * Math.sin(t * 2.4 + i * 1.3);
       const ox = d.dx * 0.14 * sn;
       const rot = (i % 2 ? 1 : -1) * 0.5 * sn;
       d.e.style.transform = `translate(${(ox * k).toFixed(2)}px,${((bob - hop) * k).toFixed(2)}px) rotate(${rot.toFixed(3)}rad) scale(${(1 + 0.28 * sn).toFixed(3)})`;
@@ -291,7 +292,7 @@ export function createLogoAnimado(alt: string): { el: HTMLElement; destroy: () =
       l.style.transform = `translateX(${(7 * g * k).toFixed(2)}px)`;
     }
     star.style.transform = `scale(${(0.85 + 0.3 * Math.sin(t * 4)).toFixed(3)}) rotate(${(t * 0.8).toFixed(3)}rad)`;
-    if (!reduce) raf = requestAnimationFrame(frame);
+    raf = requestAnimationFrame(frame);
   };
   raf = requestAnimationFrame(frame);
 

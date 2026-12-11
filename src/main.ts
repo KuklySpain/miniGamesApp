@@ -34,4 +34,17 @@ notFound(() => navigate('/', { replace: true }));
 
 startRouter(document.getElementById('app')!);
 
-registerSW({ immediate: true });
+registerSW({
+  immediate: true,
+  // iOS apenas busca versiones nuevas en apps instaladas: comprobamos al volver a primer plano y cada hora
+  onRegisteredSW(_url, reg) {
+    if (!reg) return;
+    const revisar = () => {
+      if (navigator.onLine) reg.update().catch(() => {});
+    };
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') revisar();
+    });
+    setInterval(revisar, 60 * 60 * 1000);
+  },
+});
