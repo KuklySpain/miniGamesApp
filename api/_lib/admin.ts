@@ -1,7 +1,7 @@
 // Firebase Admin para las funciones de Vercel. Los archivos con «_» no son endpoints.
 import { readFileSync } from 'node:fs';
 import { initializeApp, cert, getApps, type ServiceAccount } from 'firebase-admin/app';
-import { getAuth } from 'firebase-admin/auth';
+import { createRemoteJWKSet, jwtVerify } from 'jose';
 import { getDatabase, type Database } from 'firebase-admin/database';
 
 function credencial(): ServiceAccount {
@@ -31,13 +31,27 @@ export class Fallo extends Error {
   }
 }
 
-/** Comprueba el token de Firebase y devuelve el uid de quien hace la petición. */
+// Claves públicas con las que Google firma los tokens de sesión de Firebase.
+const CLAVES_GOOGLE = createRemoteJWKSet(
+  new URL('https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com'),
+);
+
+/**
+ * Comprueba el token de sesión de Firebase (firma, emisor, proyecto y caducidad)
+ * y devuelve el uid de quien hace la petición.
+ */
 export async function quien(request: Request): Promise<string> {
   const token = request.headers.get('authorization')?.replace(/^Bearer /, '');
   if (!token) throw new Fallo('sin-sesion', 401);
-  db();
+  const proyecto = process.env.VITE_FIREBASE_PROJECT_ID;
   try {
-    return (await getAuth().verifyIdToken(token)).uid;
+    const { payload } = await jwtVerify(token, CLAVES_GOOGLE, {
+      issuer: `https://securetoken.google.com/${proyecto}`,
+      audience: proyecto,
+      algorithms: ['RS256'],
+    });
+    if (typeof payload.sub !== 'string' || !payload.sub) throw new Error('sin sub');
+    return payload.sub;
   } catch {
     throw new Fallo('sin-sesion', 401);
   }
