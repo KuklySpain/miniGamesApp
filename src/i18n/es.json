@@ -273,7 +273,14 @@
       "rondasN": "{n} rondas",
       "unaRonda": "1 ronda",
       "pasesN": "{n} pases",
-      "unPase": "1 pase"
+      "unPase": "1 pase",
+      "combinado": "Combinado",
+      "combinadoAyuda": "Tarjetas de todas las dificultades: fácil 1 punto, media 2 y difícil 3.",
+      "sonidos": "Sonidos",
+      "sonidosAyuda": "Tarjetas con marco dorado: solo se describe con sonidos, sin decir ninguna palabra.",
+      "sonidosAyudaComb": "Se mezclan tarjetas de sonidos (marco dorado) que valen 2 puntos.",
+      "combinadoSonidos": "Combinado + sonidos",
+      "dificultadDesactivada": "Desactivada: con Combinado o Sonidos la dificultad no se usa."
     },
     "nivel": {
       "facil": "fácil",
@@ -316,7 +323,7 @@
       "hazQue": "Haz que adivinen",
       "prohibidas": "Palabras prohibidas",
       "acierto": "Acierto",
-      "aciertoBtn": "Acierto +1",
+      "aciertoBtn": "Acierto +{n}",
       "pasar": "Pasar",
       "pasarMenos": "Pasar −1",
       "sinPases": "Sin pases: pasar esta carta resta 1 punto.",
@@ -326,7 +333,10 @@
       "noVesTexto": "{nombre} te describe la palabra. Escucha y di en voz alta lo que creas que es.",
       "describe": "Describe {nombre}",
       "tiempo": "¡Tiempo!",
-      "siguiente": "Siguiente carta…"
+      "siguiente": "Siguiente carta…",
+      "soloSonidos": "Solo sonidos",
+      "soloSonidosTexto": "No puedes decir ninguna palabra: haz sonidos para que adivinen.",
+      "soloSonidosRival": "Si dice cualquier palabra, avisad en voz alta: tendrá que descartar la carta."
     },
     "resumen": {
       "turnoDe": "Turno de {nombre}",

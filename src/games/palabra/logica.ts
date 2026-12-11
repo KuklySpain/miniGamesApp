@@ -3,6 +3,8 @@
 
 export type Equipo = 'rojo' | 'azul';
 export type Dificultad = 'facil' | 'media' | 'dificil';
+/** Tipo de tarjeta: una dificultad o «sonidos» (se describe solo con sonidos, marco dorado). */
+export type TipoCarta = Dificultad | 'sonidos';
 export type Rng = () => number; // [0, 1)
 
 export const EQUIPOS: readonly Equipo[] = ['rojo', 'azul'];
@@ -13,9 +15,20 @@ export interface ConfigPalabra {
   tiempo: 30 | 60 | 90;
   dificultad: Dificultad;
   pasos: number;
+  /** Mezcla las tres dificultades (1, 2 y 3 puntos). Desactiva la dificultad. */
+  combinado: boolean;
+  /** Tarjetas de sonidos. Solas, o dentro del combinado valiendo 2 puntos. Desactiva la dificultad. */
+  sonidos: boolean;
 }
 
-export const CONFIG_POR_DEFECTO: ConfigPalabra = { rondas: 3, tiempo: 60, dificultad: 'media', pasos: 1 };
+export const CONFIG_POR_DEFECTO: ConfigPalabra = {
+  rondas: 3,
+  tiempo: 60,
+  dificultad: 'media',
+  pasos: 1,
+  combinado: false,
+  sonidos: false,
+};
 
 export const MIN_JUGADORES = 4;
 export const MIN_POR_EQUIPO = 2;
@@ -42,6 +55,8 @@ export function normalizarConfig(raw: unknown): ConfigPalabra {
     tiempo: (TIEMPOS as readonly unknown[]).includes(c.tiempo) ? (c.tiempo as ConfigPalabra['tiempo']) : d.tiempo,
     dificultad: c.dificultad === 'facil' || c.dificultad === 'dificil' || c.dificultad === 'media' ? c.dificultad : d.dificultad,
     pasos: entre(c.pasos, 0, MAX_PASOS, d.pasos),
+    combinado: c.combinado === true,
+    sonidos: c.sonidos === true,
   };
 }
 
@@ -104,16 +119,34 @@ export function elegirDescriptor(votos: Record<string, string>, candidatos: read
   return empatados[Math.floor(rng() * empatados.length)];
 }
 
+/** ¿Se usa el ajuste de dificultad? Combinado y sonidos lo desactivan. */
+export const usaDificultad = (c: ConfigPalabra) => !c.combinado && !c.sonidos;
+
+/** Tipos de tarjeta que entran en el mazo según los ajustes. */
+export function tiposEnJuego(c: ConfigPalabra): TipoCarta[] {
+  if (c.combinado) return c.sonidos ? ['facil', 'media', 'dificil', 'sonidos'] : ['facil', 'media', 'dificil'];
+  return c.sonidos ? ['sonidos'] : [c.dificultad];
+}
+
+const PUNTOS_COMBINADO: Record<TipoCarta, number> = { facil: 1, media: 2, dificil: 3, sonidos: 2 };
+
+/** Puntos de un acierto: en combinado dependen del tipo; si no, siempre 1. */
+export const puntosCarta = (c: ConfigPalabra, tipo: TipoCarta) => (c.combinado ? PUNTOS_COMBINADO[tipo] : 1);
+
 export type Jugada = 'acierto' | 'pase' | 'penal' | 'tiempo';
 
-/** Acierto +1. Pasar con pasos: gasta un paso. Pasar sin pasos: −1 (se puede quedar en negativo). */
+/**
+ * Acierto: suma lo que vale la tarjeta. Pasar con pasos: gasta un paso.
+ * Pasar sin pasos: −1 (se puede quedar en negativo).
+ */
 export function aplicarCarta(
   estado: { puntos: number; pasos: number },
   accion: 'acierto' | 'pasar',
-): { puntos: number; pasos: number; jugada: Jugada } {
-  if (accion === 'acierto') return { puntos: estado.puntos + 1, pasos: estado.pasos, jugada: 'acierto' };
-  if (estado.pasos > 0) return { puntos: estado.puntos, pasos: estado.pasos - 1, jugada: 'pase' };
-  return { puntos: estado.puntos - 1, pasos: 0, jugada: 'penal' };
+  valor = 1,
+): { puntos: number; pasos: number; jugada: Jugada; valor: number } {
+  if (accion === 'acierto') return { puntos: estado.puntos + valor, pasos: estado.pasos, jugada: 'acierto', valor };
+  if (estado.pasos > 0) return { puntos: estado.puntos, pasos: estado.pasos - 1, jugada: 'pase', valor: 0 };
+  return { puntos: estado.puntos - 1, pasos: 0, jugada: 'penal', valor: -1 };
 }
 
 export const totalEquipo = (porRonda: Record<string, number> | undefined) =>
@@ -126,9 +159,12 @@ export function ganador(puntos: Partial<Record<Equipo, Record<string, number>>>)
 }
 
 /** Saca la siguiente carta del mazo; si se agota, se baraja de nuevo sin repetir la última. */
-export function siguienteCarta(mazo: readonly number[], total: number, ultima: number | null, rng: Rng) {
+export function siguienteCarta<T>(mazo: readonly T[], todas: readonly T[], ultima: T | null, rng: Rng) {
   let resto = [...mazo];
-  if (!resto.length) resto = barajar(Array.from({ length: total }, (_, i) => i).filter((i) => i !== ultima), rng);
+  if (!resto.length) {
+    resto = barajar(todas.filter((c) => c !== ultima), rng);
+    if (!resto.length) resto = [...todas];
+  }
   const carta = resto.pop()!;
   return { carta, mazo: resto };
 }

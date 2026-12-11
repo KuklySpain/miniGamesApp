@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   normalizarConfig, equipoParaNuevo, motivoNoEmpezar, turnoInfo, disponibles, elegirDescriptor,
-  aplicarCarta, ganador, siguienteCarta, CONFIG_POR_DEFECTO, type Equipo,
+  aplicarCarta, ganador, siguienteCarta, tiposEnJuego, puntosCarta, usaDificultad, CONFIG_POR_DEFECTO, type Equipo,
 } from '../src/games/palabra/logica.ts';
 
 const semilla = (s: number) => () => ((s = (s * 1664525 + 1013904223) % 2 ** 32) / 2 ** 32);
@@ -10,10 +10,10 @@ const semilla = (s: number) => () => ((s = (s * 1664525 + 1013904223) % 2 ** 32)
 test('config: valores por defecto y límites', () => {
   assert.deepEqual(normalizarConfig(null), CONFIG_POR_DEFECTO);
   assert.deepEqual(normalizarConfig({ rondas: 99, tiempo: 45, dificultad: 'x', pasos: -3, otro: 1 }), {
-    rondas: 10, tiempo: 60, dificultad: 'media', pasos: 0,
+    rondas: 10, tiempo: 60, dificultad: 'media', pasos: 0, combinado: false, sonidos: false,
   });
-  assert.deepEqual(normalizarConfig({ rondas: 1, tiempo: 90, dificultad: 'dificil', pasos: 5 }), {
-    rondas: 1, tiempo: 90, dificultad: 'dificil', pasos: 5,
+  assert.deepEqual(normalizarConfig({ rondas: 1, tiempo: 90, dificultad: 'dificil', pasos: 5, combinado: true, sonidos: 'sí' }), {
+    rondas: 1, tiempo: 90, dificultad: 'dificil', pasos: 5, combinado: true, sonidos: false,
   });
 });
 
@@ -62,9 +62,10 @@ test('elección: gana el más votado; empate o sin votos, al azar entre ellos', 
 test('puntuación: pasos gratis y luego −1, puede ser negativa', () => {
   let e = { puntos: 0, pasos: 1 };
   const r1 = aplicarCarta(e, 'pasar');
-  assert.deepEqual(r1, { puntos: 0, pasos: 0, jugada: 'pase' });
+  assert.deepEqual(r1, { puntos: 0, pasos: 0, jugada: 'pase', valor: 0 });
   const r2 = aplicarCarta(r1, 'pasar');
-  assert.deepEqual(r2, { puntos: -1, pasos: 0, jugada: 'penal' });
+  assert.deepEqual(r2, { puntos: -1, pasos: 0, jugada: 'penal', valor: -1 });
+  assert.equal(aplicarCarta(r2, 'acierto', 3).puntos, 2);
   e = aplicarCarta(r2, 'acierto');
   assert.equal(e.puntos, 0);
 });
@@ -77,15 +78,32 @@ test('ganador y empate', () => {
 
 test('mazo: no repite y al agotarse vuelve a barajar', () => {
   const rng = semilla(5);
-  let mazo = [0, 1, 2];
+  let mazo: number[] = [0, 1, 2];
   const vistas: number[] = [];
   for (let i = 0; i < 3; i++) {
-    const s = siguienteCarta(mazo, 3, null, rng);
+    const s = siguienteCarta(mazo, [0, 1, 2], null, rng);
     vistas.push(s.carta);
     mazo = s.mazo;
   }
   assert.deepEqual([...vistas].sort(), [0, 1, 2]);
-  const s = siguienteCarta([], 3, 2, rng);
+  const s = siguienteCarta<number>([], [0, 1, 2], 2, rng);
   assert.notEqual(s.carta, 2);
   assert.equal(s.mazo.length, 1);
+});
+
+test('modos: combinado, sonidos y dificultad', () => {
+  const base = { ...CONFIG_POR_DEFECTO, dificultad: 'dificil' as const };
+  assert.deepEqual(tiposEnJuego(base), ['dificil']);
+  assert.ok(usaDificultad(base));
+  const comb = { ...base, combinado: true };
+  assert.deepEqual(tiposEnJuego(comb), ['facil', 'media', 'dificil']);
+  assert.ok(!usaDificultad(comb));
+  assert.deepEqual(['facil', 'media', 'dificil'].map((t) => puntosCarta(comb, t as never)), [1, 2, 3]);
+  const son = { ...base, sonidos: true };
+  assert.deepEqual(tiposEnJuego(son), ['sonidos']);
+  assert.equal(puntosCarta(son, 'sonidos'), 1);
+  const ambos = { ...base, combinado: true, sonidos: true };
+  assert.deepEqual(tiposEnJuego(ambos), ['facil', 'media', 'dificil', 'sonidos']);
+  assert.equal(puntosCarta(ambos, 'sonidos'), 2);
+  assert.equal(puntosCarta(base, 'dificil'), 1);
 });

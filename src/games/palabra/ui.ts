@@ -23,10 +23,12 @@ import {
   TIEMPOS,
   normalizarConfig,
   rival,
+  usaDificultad,
   totalEquipo,
   turnoInfo,
   type ConfigPalabra,
   type Dificultad,
+  type TipoCarta,
   type Equipo,
   type Jugada,
 } from './logica';
@@ -57,15 +59,17 @@ interface Publico {
     equipo: Equipo;
     ronda: number;
     puntos: number;
-    jugadas?: { palabra: string; jugada: Jugada }[];
+    jugadas?: Anotada[];
     motivo: 'tiempo' | 'desconexion' | 'sin-jugadores';
   } | null;
   puntos?: Partial<Record<Equipo, Record<string, number>>>;
   ganador?: Equipo | 'empate' | null;
 }
 
+type Anotada = { palabra: string; jugada: Jugada; valor?: number; tipo?: TipoCarta };
+
 interface Privado {
-  carta: { palabra: string; prohibidas: string[]; dificultad: Dificultad };
+  carta: { palabra: string; prohibidas?: string[]; tipo: TipoCarta; puntos: number };
 }
 
 // ---------- Utilidades ----------
@@ -106,11 +110,19 @@ const orden = (sala: Sala) => (a: string, b: string) =>
 
 const nivel = (d: Dificultad) => t(`palabra.nivel.${d}`);
 
+/** Nombre corto del tipo de tarjetas en juego: «Media», «Combinado», «Sonidos» o «Combinado + sonidos». */
+function modoCartas(c: ConfigPalabra): string {
+  if (c.combinado && c.sonidos) return t('palabra.ajustes.combinadoSonidos');
+  if (c.combinado) return t('palabra.ajustes.combinado');
+  if (c.sonidos) return t('palabra.ajustes.sonidos');
+  return t(`palabra.ajustes.${c.dificultad}`);
+}
+
 function resumenConfig(c: ConfigPalabra): string {
   return [
     c.rondas === 1 ? t('palabra.ajustes.unaRonda') : t('palabra.ajustes.rondasN', { n: c.rondas }),
     `${c.tiempo} s`,
-    t(`palabra.ajustes.${c.dificultad}`),
+    modoCartas(c),
     c.pasos === 1 ? t('palabra.ajustes.unPase') : t('palabra.ajustes.pasesN', { n: c.pasos }),
   ].join(' · ');
 }
@@ -377,10 +389,10 @@ function mountLobby(root: HTMLElement, ctx: PartidaCtx) {
   };
 
   const htmlAjustes = () => {
-    const seg = (clave: string, opciones: [string, string][], actual: string) => `
+    const seg = (clave: string, opciones: [string, string][], actual: string, apagado = false) => `
       <div class="segmented segmented--${opciones.length}" role="radiogroup">
         ${opciones
-          .map(([v, txt]) => `<button type="button" role="radio" aria-checked="${v === actual}" data-set="${clave}" data-val="${v}">${txt}</button>`)
+          .map(([v, txt]) => `<button type="button" role="radio" aria-checked="${v === actual && !apagado}" data-set="${clave}" data-val="${v}" ${apagado ? 'disabled' : ''}>${txt}</button>`)
           .join('')}
       </div>`;
     const stepper = (clave: string, valor: number, min: number, max: number) => `
@@ -401,12 +413,29 @@ function mountLobby(root: HTMLElement, ctx: PartidaCtx) {
         <h2 class="ajustes__label">${t('palabra.ajustes.tiempo')}</h2>
         <div class="imp-card">${seg('tiempo', TIEMPOS.map((s) => [String(s), `${s} s`]), String(cfg.tiempo))}</div>
         <h2 class="ajustes__label">${t('palabra.ajustes.dificultad')}</h2>
-        <div class="imp-card">${seg(
+        <div class="imp-card${usaDificultad(cfg) ? '' : ' pp-desactivado'}">${seg(
           'dificultad',
           (['facil', 'media', 'dificil'] as const).map((d) => [d, t(`palabra.ajustes.${d}`)]),
           cfg.dificultad,
+          !usaDificultad(cfg),
         )}
-          <p class="imp-card__help">${t('palabra.ajustes.dificultadAyuda', { nivel: nivel(cfg.dificultad), n: PROHIBIDAS[cfg.dificultad] })}</p></div>
+          <p class="imp-card__help">${
+            usaDificultad(cfg)
+              ? t('palabra.ajustes.dificultadAyuda', { nivel: nivel(cfg.dificultad), n: PROHIBIDAS[cfg.dificultad] })
+              : t('palabra.ajustes.dificultadDesactivada')
+          }</p></div>
+        <div class="list imp-toggles">
+          <div class="list__row imp-toggle">
+            <span><span id="l-comb" class="imp-toggle__title">${t('palabra.ajustes.combinado')}</span>
+              <span class="imp-toggle__help">${t('palabra.ajustes.combinadoAyuda')}</span></span>
+            <button type="button" class="switch" role="switch" aria-checked="${cfg.combinado}" data-set="combinado" aria-labelledby="l-comb"></button>
+          </div>
+          <div class="list__row imp-toggle">
+            <span><span id="l-son" class="imp-toggle__title">${icons.sound} ${t('palabra.ajustes.sonidos')}</span>
+              <span class="imp-toggle__help">${t(cfg.combinado ? 'palabra.ajustes.sonidosAyudaComb' : 'palabra.ajustes.sonidosAyuda')}</span></span>
+            <button type="button" class="switch" role="switch" aria-checked="${cfg.sonidos}" data-set="sonidos" aria-labelledby="l-son"></button>
+          </div>
+        </div>
         <h2 class="ajustes__label">${t('palabra.ajustes.pasos')}</h2>
         <div class="imp-card">${stepper('pasos', cfg.pasos, 0, MAX_PASOS)}
           <p class="imp-card__help">${t('palabra.ajustes.pasosAyuda')}</p></div>
@@ -533,6 +562,8 @@ function mountLobby(root: HTMLElement, ctx: PartidaCtx) {
       feedback();
       if (set.dataset.set === 'tiempo') cfg.tiempo = Number(set.dataset.val) as ConfigPalabra['tiempo'];
       if (set.dataset.set === 'dificultad') cfg.dificultad = set.dataset.val as Dificultad;
+      if (set.dataset.set === 'combinado') cfg.combinado = !cfg.combinado;
+      if (set.dataset.set === 'sonidos') cfg.sonidos = !cfg.sonidos;
       return pintar();
     }
     const step = target.closest<HTMLButtonElement>('[data-step]');
@@ -737,7 +768,7 @@ function mountPartida(root: HTMLElement, ctx: PartidaCtx) {
         <div class="pp-chips">
           <span class="chip">${c.tiempo} s</span>
           <span class="chip">${c.pasos === 1 ? t('palabra.listo.unPase') : t('palabra.listo.pases', { n: c.pasos })}</span>
-          <span class="chip">${t('palabra.dificultadChip', { nivel: nivel(c.dificultad) })}</span>
+          <span class="chip">${usaDificultad(c) ? t('palabra.dificultadChip', { nivel: nivel(c.dificultad) }) : modoCartas(c)}</span>
         </div>
       </div>
       ${alerta}
@@ -758,12 +789,19 @@ function mountPartida(root: HTMLElement, ctx: PartidaCtx) {
     `<div class="pp-caja ${clase}"><span>${titulo}</span><strong>${valor}</strong></div>`;
 
   const htmlCarta = (c: Privado['carta'], cabeza: string, swipe: boolean) => `
-    <div class="pp-carta pp-carta--${c.dificultad}" ${swipe ? 'data-swipe' : ''}>
+    <div class="pp-carta pp-carta--${c.tipo}" ${swipe ? 'data-swipe' : ''}>
       ${swipe ? `<span class="pp-sello pp-sello--ok">${t('palabra.turno.acierto')}</span><span class="pp-sello pp-sello--pasar">${t('palabra.turno.pasar')}</span>` : ''}
-      <p class="pp-carta__cabeza">${cabeza}</p>
+      <p class="pp-carta__cabeza">${cabeza}${
+        pub!.config.combinado ? `<span class="pp-valor pp-valor--${c.tipo}">+${c.puntos}</span>` : ''
+      }</p>
       <p class="pp-carta__palabra">${esc(c.palabra)}</p>
-      <p class="pp-carta__label">${t('palabra.turno.prohibidas')}</p>
-      <ul class="pp-carta__lista">${c.prohibidas.map((x) => `<li>${icons.x}${esc(x)}</li>`).join('')}</ul>
+      ${
+        c.tipo === 'sonidos'
+          ? `<div class="pp-sonidos">${icons.sound}<strong>${t('palabra.turno.soloSonidos')}</strong>
+              <span>${t(swipe ? 'palabra.turno.soloSonidosTexto' : 'palabra.turno.soloSonidosRival')}</span></div>`
+          : `<p class="pp-carta__label">${t('palabra.turno.prohibidas')}</p>
+             <ul class="pp-carta__lista">${(c.prohibidas ?? []).map((x) => `<li>${icons.x}${esc(x)}</li>`).join('')}</ul>`
+      }
     </div>`;
 
   const htmlTurno = () => {
@@ -797,7 +835,7 @@ function mountPartida(root: HTMLElement, ctx: PartidaCtx) {
         <div class="pp-pistas"><span>${icons.arrowLeft}${t('palabra.turno.acierto')}</span><span>${t('palabra.turno.pasar')}${icons.arrowRight}</span></div>
         ${alerta}
         <div class="sala__actions imp-actions pp-botones">
-          <button class="btn pp-btn-ok" data-carta="acierto" ${acabado ? 'disabled' : ''}>${icons.arrowLeft}${t('palabra.turno.aciertoBtn')}</button>
+          <button class="btn pp-btn-ok" data-carta="acierto" ${acabado ? 'disabled' : ''}>${icons.arrowLeft}${t('palabra.turno.aciertoBtn', { n: carta?.puntos ?? 1 })}</button>
           <button class="btn btn--ghost ${sinPases ? 'btn--danger' : ''}" data-carta="pasar" ${acabado ? 'disabled' : ''}>${
             sinPases ? t('palabra.turno.pasarMenos') : t('palabra.turno.pasar')
           }${icons.arrowRight}</button>
@@ -827,10 +865,13 @@ function mountPartida(root: HTMLElement, ctx: PartidaCtx) {
     const r = pub!.resumen!;
     const jugadas = r.jugadas ?? [];
     const signo = (n: number) => (n > 0 ? `+${n}` : String(n));
-    const fila = (j: { palabra: string; jugada: Jugada }) => {
-      const valor = j.jugada === 'acierto' ? '+1' : j.jugada === 'penal' ? '−1' : '0';
+    const fila = (j: Anotada) => {
+      const v = j.valor ?? (j.jugada === 'acierto' ? 1 : j.jugada === 'penal' ? -1 : 0);
+      const valor = v > 0 ? `+${v}` : v < 0 ? `−${-v}` : '0';
       const ic = j.jugada === 'acierto' ? icons.check : j.jugada === 'tiempo' ? icons.clock : j.jugada === 'penal' ? icons.minus : icons.arrowRight;
-      return `<li class="pp-jugada pp-jugada--${j.jugada}"><span class="pp-jugada__palabra">${esc(j.palabra)}</span>
+      return `<li class="pp-jugada pp-jugada--${j.jugada}"><span class="pp-jugada__palabra">${
+        j.tipo && !usaDificultad(pub!.config) ? `<span class="pp-punto pp-punto--${j.tipo}" aria-hidden="true"></span>` : ''
+      }${esc(j.palabra)}</span>
         <span class="pp-jugada__tipo">${ic}${t(`palabra.resumen.${j.jugada}`)}</span><span class="pp-jugada__valor">${valor}</span></li>`;
     };
     const motivo =

@@ -1,6 +1,6 @@
 # Tarjetas de Palabra Prohibida (originales de esta app).
 # Formato: Palabra: prohibida1, prohibida2, ...
-# Fácil: 4 prohibidas. Media: 5. Difícil: 6.
+# Fácil: 4 prohibidas. Media: 5. Difícil: 6. Sonidos: solo la palabra.
 # Se convierte a src/data/palabra-cartas.json con: node scripts/cartas-palabra.mjs
 
 [facil]
@@ -308,3 +308,106 @@ Reflejo: Espejo, Agua, Imagen, Luz, Rebotar, Rápido
 Coartada: Crimen, Excusa, Lugar, Sospechoso, Demostrar, Inocente
 Metrónomo: Ritmo, Música, Tic tac, Tempo, Piano, Péndulo
 Camaleón: Color, Cambiar, Lagarto, Lengua, Camuflaje, Reptil
+
+# Sonidos (marco dorado): solo el nombre. Quien describe solo puede hacer sonidos, sin palabras.
+[sonidos]
+Tren
+Vaca
+Perro
+Gato
+Gallo
+Ambulancia
+Moto
+Avión
+Helicóptero
+Trueno
+Lluvia
+Viento
+Reloj de cuco
+Despertador
+Teléfono
+Timbre de casa
+Campanas
+Tambor
+Trompeta
+Piano
+Violín
+Guitarra eléctrica
+Oveja
+Cerdo
+Caballo
+Pato
+Rana
+Serpiente
+León
+Lobo
+Búho
+Mono
+Elefante
+Abeja
+Mosquito
+Pollito
+Burro
+Delfín
+Ballena
+Grillo
+Paloma
+Coche de carreras
+Bocina
+Sirena de policía
+Barco
+Cohete
+Fuegos artificiales
+Globo que explota
+Palomitas
+Freír un huevo
+Lavadora
+Aspiradora
+Secador de pelo
+Batidora
+Cafetera
+Microondas
+Puerta que chirría
+Llamar a la puerta
+Grifo que gotea
+Cisterna
+Ducha
+Cremallera
+Tijeras
+Máquina de escribir
+Taladro
+Martillo
+Motosierra
+Ronquido
+Estornudo
+Hipo
+Tos
+Bostezo
+Beso
+Aplausos
+Silbido
+Risa malvada
+Bebé llorando
+Fantasma
+Zombi
+Robot
+Dinosaurio
+Dragón
+Pirata
+Vaquero
+Superhéroe volando
+Partido de tenis
+Balón botando
+Gol en el estadio
+Pitido del árbitro
+Ping-pong
+Bolera
+Montaña rusa
+Tobogán
+Monopatín
+Videojuego antiguo
+Caja registradora
+Ascensor
+Alarma de coche
+Cascada
+Olas del mar

@@ -13,23 +13,36 @@ import {
   miembros,
   motivoNoEmpezar,
   normalizarConfig,
+  puntosCarta,
   rival,
   siguienteCarta,
+  tiposEnJuego,
   totalTurnos,
   turnoInfo,
   type ConfigPalabra,
-  type Dificultad,
   type Equipo,
   type Jugada,
+  type TipoCarta,
 } from '../../src/games/palabra/logica.js';
 import { db, Fallo, leerSala, mutarJuego, presentes, renovar, rng, soloAnfitrion, type SalaDb } from './admin.js';
 
 interface Carta {
   palabra: string;
-  prohibidas: string[];
+  prohibidas?: string[]; // las de sonidos no tienen: no se puede decir ninguna palabra
 }
 const require = createRequire(import.meta.url);
-const CARTAS: Record<Dificultad, Carta[]> = require('../../src/data/palabra-cartas.json');
+const CARTAS: Record<TipoCarta, Carta[]> = require('../../src/data/palabra-cartas.json');
+
+/** Referencia a una tarjeta: «tipo:índice», p. ej. «media:42». */
+type RefCarta = string;
+const TODAS: Record<TipoCarta, RefCarta[]> = Object.fromEntries(
+  (['facil', 'media', 'dificil', 'sonidos'] as const).map((tipo) => [tipo, CARTAS[tipo].map((_, i) => `${tipo}:${i}`)]),
+) as Record<TipoCarta, RefCarta[]>;
+function leerRef(ref: RefCarta): { tipo: TipoCarta; carta: Carta } {
+  const [tipo, i] = ref.split(':') as [TipoCarta, string];
+  return { tipo, carta: CARTAS[tipo][Number(i)] };
+}
+type Anotada = { palabra: string; jugada: Jugada; valor: number; tipo: TipoCarta };
 
 /** Margen para la latencia: un toque justo al acabar el tiempo todavía cuenta. */
 const MARGEN = 800;
@@ -52,7 +65,7 @@ export interface Resumen {
   equipo: Equipo;
   ronda: number;
   puntos: number;
-  jugadas?: { palabra: string; jugada: Jugada }[];
+  jugadas?: Anotada[];
   motivo: 'tiempo' | 'desconexion' | 'sin-jugadores';
 }
 
@@ -79,14 +92,15 @@ export interface Publico {
 
 /** La tarjeta en juego: solo para el descriptor y el equipo rival. */
 interface Privado {
-  carta: Carta & { dificultad: Dificultad };
+  carta: { palabra: string; prohibidas: string[]; tipo: TipoCarta; puntos: number };
 }
 
 interface Secreto {
-  mazos?: Partial<Record<Dificultad, number[]>>;
-  ultima?: number | null;
-  carta?: number | null;
-  jugadas?: { palabra: string; jugada: Jugada }[];
+  /** Un mazo por combinación de tipos en juego (p. ej. «media» o «facil+media+dificil»). */
+  mazos?: Record<string, RefCarta[]>;
+  ultima?: RefCarta | null;
+  carta?: RefCarta | null;
+  jugadas?: Anotada[];
 }
 
 interface Juego {
@@ -111,24 +125,33 @@ function asignarPendientes(p: Publico, quienes: readonly string[]) {
   }
 }
 
-function cartaActual(j: Juego): Carta | null {
-  const s = j.secreto;
-  const dif = j.publico!.config.dificultad;
-  return s?.carta == null ? null : CARTAS[dif][s.carta];
+function cartaActual(j: Juego): { tipo: TipoCarta; carta: Carta } | null {
+  const ref = j.secreto?.carta;
+  return typeof ref === 'string' ? leerRef(ref) : null;
 }
 
 /** Saca carta nueva y se la envía solo al descriptor y al equipo rival. */
 function repartirCarta(j: Juego, enSala: readonly string[]) {
   const p = j.publico!;
-  const dif = p.config.dificultad;
+  const tipos = tiposEnJuego(p.config);
+  const clave = tipos.join('+');
   j.secreto ??= {};
   const s = j.secreto;
   s.mazos ??= {};
-  const { carta, mazo } = siguienteCarta(s.mazos[dif] ?? [], CARTAS[dif].length, s.ultima ?? null, rng);
-  s.mazos[dif] = mazo;
-  s.carta = carta;
-  s.ultima = carta;
-  const datos: Privado = { carta: { ...CARTAS[dif][carta], dificultad: dif } };
+  const todas = tipos.flatMap((tipo) => TODAS[tipo]);
+  const { carta: ref, mazo } = siguienteCarta(
+    (s.mazos[clave] ?? []).filter((x) => typeof x === 'string'), // descarta mazos de versiones anteriores
+    todas,
+    s.ultima ?? null,
+    rng,
+  );
+  s.mazos[clave] = mazo;
+  s.carta = ref;
+  s.ultima = ref;
+  const { tipo, carta } = leerRef(ref);
+  const datos: Privado = {
+    carta: { palabra: carta.palabra, prohibidas: carta.prohibidas ?? [], tipo, puntos: puntosCarta(p.config, tipo) },
+  };
   const ven = [p.elegido!, ...miembros(p.equipos ?? {}, rival(p.equipo!), enSala)];
   j.privado = Object.fromEntries(ven.map((uid) => [uid, datos]));
 }
@@ -139,7 +162,7 @@ function cerrarTurno(j: Juego, motivo: Resumen['motivo']) {
   const s = (j.secreto ??= {});
   const jugadas = [...(s.jugadas ?? [])];
   const enPantalla = cartaActual(j);
-  if (enPantalla) jugadas.push({ palabra: enPantalla.palabra, jugada: 'tiempo' });
+  if (enPantalla) jugadas.push({ palabra: enPantalla.carta.palabra, jugada: 'tiempo', valor: 0, tipo: enPantalla.tipo });
   const puntos = p.turno?.puntos ?? 0;
   const ronda = p.ronda!;
   const equipo = p.equipo!;
@@ -360,11 +383,12 @@ export async function carta(codigo: string, uid: string, accion: unknown) {
     if (ahora > t.fin + MARGEN) throw new Fallo('tiempo-agotado', 409);
     const actual = cartaActual(j);
     if (!actual) throw new Fallo('sin-carta', 409);
-    const r = aplicarCarta(t, accion);
+    const r = aplicarCarta(t, accion, puntosCarta(p.config, actual.tipo));
     t.puntos = r.puntos;
     t.pasos = r.pasos;
     t.cartas += 1;
-    j.secreto!.jugadas = [...(j.secreto!.jugadas ?? []), { palabra: actual.palabra, jugada: r.jugada }];
+    const anotada: Anotada = { palabra: actual.carta.palabra, jugada: r.jugada, valor: r.valor, tipo: actual.tipo };
+    j.secreto!.jugadas = [...(j.secreto!.jugadas ?? []), anotada];
     repartirCarta(j, enSala);
     return j;
   });

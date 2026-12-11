@@ -1,170 +1,207 @@
-# Palabra Prohibida: diseño del juego (versión 2)
+# Palabra Prohibida: diseño del juego (versión 3)
 
-Documento de referencia para construir el juego. Las capturas de diseño están en `docs/referencia/palabraProhibidaGame/`. Las propuestas de la versión 1 ya están resueltas en la sección 12.
+Documento de referencia del juego. Las capturas de diseño están en `docs/referencia/palabraProhibidaGame/`.
+
+Todo lo de este documento está **decidido** y construido.
 
 > **Cartas propias:** todas las tarjetas están escritas para esta app. No se copian cartas de ningún juego comercial.
 
 ## 1. Resumen
 
-Juego de palabras por equipos. Los jugadores se conectan a una sala desde su móvil, se reparten en equipos y juegan por turnos. En cada turno, un jugador (el **descriptor**) ve una palabra objetivo y una lista de **palabras prohibidas**. Tiene un tiempo limitado para que su equipo adivine la palabra **sin decir ninguna de las prohibidas**. Se pasan las tarjetas deslizándolas. Gana el equipo con más puntos al terminar las rondas.
+Juego de palabras por equipos para **4 a 20 jugadores**. Los jugadores se conectan a una sala desde su móvil y se reparten en **dos equipos (Rojo y Azul)**. Juegan por turnos.
+
+En cada turno, un jugador (el **descriptor**) ve una palabra objetivo y una lista de **palabras prohibidas**. Tiene un tiempo limitado para que su equipo adivine el máximo de palabras **sin decir ninguna de las prohibidas**. Las tarjetas de **sonidos** se describen solo con sonidos, sin decir ninguna palabra.
+
+Las tarjetas se resuelven deslizándolas o con botones. Gana el equipo con más puntos al terminar las rondas.
 
 ## 2. Decisiones fijadas
 
-1. Es un **juego por equipos**.
-2. Al entrar por QR, **el jugador se asigna a un equipo de forma repartida**: no puede haber un equipo con 3 jugadores y otro con 1.
-3. Antes de empezar, **el admin puede mover a un jugador de un equipo a otro arrastrando**.
-4. Configuración de la partida: número de rondas, tiempo de ronda, dificultad y número de pasos por ronda.
-5. Las tarjetas se **deslizan**: a la derecha, **pasar**; a la izquierda, **acierto**.
-6. Mientras queden pasos, pasar no resta puntos. Cuando se agotan, cada pase resta 1 punto.
-7. **El equipo rival ve en directo la tarjeta** que tiene el descriptor, para poder comprobar si se equivoca.
-8. Entre rondas, **cada equipo decide quién juega a continuación**, y **un jugador que ya jugó no puede repetir**.
-9. El jugador elegido recibe un aviso en su móvil y debe confirmar que está **listo**. Al confirmarlo, ven aparecer las tarjetas.
-10. Gana el equipo con **más puntos acumulados** entre todas las rondas.
+1. Es un **juego por equipos**: Equipo Rojo y Equipo Azul.
+2. **Reparto equilibrado al entrar:** quien entra por el QR va al equipo con menos jugadores. Si hay empate, se elige equipo al azar. La diferencia nunca supera 1 con el reparto automático.
+3. **El anfitrión mueve jugadores** entre equipos antes de empezar, arrastrándolos. También puede tocar ⠿ para pasar a un jugador al otro equipo.
+4. **Ajustes de la partida:** rondas, tiempo por turno, dificultad, pases por turno, **Combinado** y **Sonidos** (sección 4).
+5. Las tarjetas se **deslizan**: a la izquierda, **acierto**; a la derecha, **pasar**. Además hay botones «Acierto +N» y «Pasar».
+6. Mientras queden pases, pasar no resta puntos. Cuando se agotan, cada pase resta 1 punto.
+7. **El equipo rival ve en directo la tarjeta** del descriptor, para vigilar que no se equivoque.
+8. **Cada equipo vota quién describe** en su turno. Quien ya ha jugado no repite hasta que hayan jugado todos los de su equipo.
+9. El elegido recibe un aviso y pulsa **«Listo»**. Hay una cuenta atrás de 3 segundos y luego aparecen las tarjetas.
+10. Gana el equipo con **más puntos acumulados**. Si empatan, se muestra «¡Empate!».
 11. **La puntuación puede ser negativa.**
-12 Una vez hayan jugado todos los jugadores y siga habiendo rondas se podra elegir nuevamente a todos los jugadores disponibles.
-
+12. Cuando todos los jugadores de un equipo han descrito y siguen quedando rondas, **todos vuelven a estar disponibles**.
 
 ## 3. Equipos
 
 ### 3.1 Asignación automática
-- Al unirse por QR, el sistema asigna al jugador al equipo con **menos integrantes**.
+- Al unirse, el servidor asigna al jugador al equipo con **menos integrantes** presentes.
 - La diferencia de tamaño entre equipos nunca supera **1** con la asignación automática.
 - Si hay empate de tamaños, se asigna al azar.
+- El invitado ve el aviso «Te hemos asignado al Equipo X porque tenía menos jugadores».
 
-### 3.2 Cambios manuales (solo el admin)
-- Antes de empezar, el admin puede **pinchar y arrastrar** a un jugador de un equipo a otro.
+### 3.2 Cambios manuales (solo el anfitrión)
+- Antes de empezar, el anfitrión puede **arrastrar** a un jugador de un equipo a otro, o **tocar ⠿** para cambiarlo de equipo.
 - Los demás jugadores ven los cambios en directo.
 - Una vez empezada la partida, los equipos quedan cerrados.
 
-### 3.3 Número de equipos
-Se plantea con **2 equipos** (propuesta, ver preguntas abiertas). Mínimo **4 jugadores** (2 por equipo).
+### 3.3 Tamaño
+- **2 equipos**.
+- Mínimo **4 jugadores**, con al menos 2 por equipo. Si falta gente, el lobby muestra el aviso «Faltan jugadores» y el botón de empezar queda desactivado.
+- Máximo **20 jugadores**.
 
-## 4. Configuración de la partida (solo el admin)
+## 4. Configuración de la partida (solo el anfitrión)
+
+Se cambia en el lobby desde «Ajustes de la partida»: antes de la primera partida o al volver al lobby con «Reiniciar».
 
 | Ajuste | Valores | Por defecto |
 | --- | --- | --- |
-| Número de rondas | Entero. Limitado por el tamaño del equipo más pequeño (ver sección 6.1) | Por defecto 3 rondas |
-| Tiempo de cada ronda | 30, 60 o 90 segundos | Por defecto 60 seg |
-| Dificultad | Fácil, media, difícil | Media |
-| Pasos por ronda | De 0 en adelante | **1** |
+| Rondas | De 1 a 10 | 3 |
+| Tiempo por turno | 30, 60 o 90 segundos | 60 s |
+| Dificultad | Fácil, media o difícil | Media |
+| Pases por turno | De 0 a 5 | 1 |
+| Combinado | Activado o desactivado | Desactivado |
+| Sonidos | Activado o desactivado | Desactivado |
 
 ### 4.1 Dificultad
-Condiciona el nivel de las palabras objetivo y de las palabras prohibidas que las acompañan. Propuesta: a mayor dificultad, palabras objetivo menos comunes y listas de prohibidas más largas o más obvias de evitar.
+- **Fácil:** palabras muy comunes, con 4 prohibidas. Tarjeta con **reborde verde**.
+- **Media:** palabras algo menos comunes, con 5 prohibidas. Tarjeta con **reborde azul**.
+- **Difícil:** palabras menos comunes o abstractas, con 6 prohibidas. Tarjeta con **reborde rojo**.
+- **Combinado** o **Sonidos** desactivan la dificultad. En los ajustes aparece desactivada, con un aviso.
 
-### 4.2 Pasos por ronda
-- El mínimo es **0** y el valor por defecto es **1**.
-- Los pasos se reinician al comienzo de cada ronda.
+### 4.2 Combinado
+- Mezcla tarjetas de **las tres dificultades**, cada una con su reborde de color.
+- Cada acierto suma según la dificultad de la tarjeta: **fácil 1 punto, media 2 y difícil 3**.
+- La tarjeta muestra lo que vale («+1», «+2», «+3») y el botón de acierto también («Acierto +2»).
+
+### 4.3 Sonidos
+- Tarjetas con **marco dorado**. El descriptor **no puede decir ninguna palabra**: solo puede hacer sonidos para que su equipo adivine.
+- No tienen lista de prohibidas. En su lugar muestran «Solo sonidos».
+- El equipo rival vigila que no diga ninguna palabra. Si la dice, tiene que descartar la tarjeta (pasar).
+- **Solo Sonidos** (sin Combinado): todas las tarjetas son de sonidos y cada acierto vale **1 punto**.
+- **Sonidos y Combinado a la vez:** las tarjetas de sonidos se mezclan con las de las tres dificultades y cada acierto con ellas vale **2 puntos**.
+
+| Combinado | Sonidos | Tarjetas | Puntos por acierto |
+| --- | --- | --- | --- |
+| No | No | Las de la dificultad elegida | 1 |
+| Sí | No | Fácil, media y difícil mezcladas | 1, 2 y 3 |
+| No | Sí | Solo de sonidos | 1 |
+| Sí | Sí | Fácil, media, difícil y sonidos mezcladas | 1, 2, 3 y 2 (sonidos) |
+
+### 4.4 Pases por turno
+- De **0 a 5**, por defecto **1**.
+- Los pases se reinician al comienzo de cada turno.
 
 ## 5. Tarjetas
 
-- Cada tarjeta muestra una **palabra objetivo** y sus **palabras prohibidas** (entre 4 y 6).
-- No se repiten tarjetas dentro de una misma partida.
-- Se organizan en packs por dificultad y, más adelante, por temática.
+- **400 tarjetas propias:** 100 fáciles, 100 medias, 100 difíciles y 100 de sonidos.
+- Las de dificultad muestran una **palabra objetivo** y sus **palabras prohibidas** (4, 5 o 6). Las de sonidos solo muestran la palabra.
+- No se repiten tarjetas en la misma sala hasta agotar el mazo. Al agotarse, se vuelve a barajar.
+- Se editan en `scripts/cartas-palabra.txt`, una por línea (`Palabra: prohibida1, prohibida2, ...`; las de sonidos, solo la palabra). Después se genera el JSON con `node scripts/cartas-palabra.mjs`, que comprueba el número de prohibidas, que no haya repetidas y que ninguna prohibida contenga la palabra.
 
 ### 5.1 Deslizar la tarjeta
-No hay botones. Se resuelve con un gesto sobre la tarjeta, como un intercambio de tarjetas:
 
-| Gesto | Acción | Efecto |
+| Gesto o botón | Acción | Efecto |
 | --- | --- | --- |
-| Deslizar a la **izquierda** | **Acierto** | +1 punto para el equipo |
-| Deslizar a la **derecha** | **Pasar** | Ver sección 7 |
+| Deslizar a la **izquierda** o «Acierto +N» | **Acierto** | Suma lo que vale la tarjeta (sección 7) |
+| Deslizar a la **derecha** o «Pasar» | **Pasar** | Gasta un pase o resta 1 punto (sección 7) |
 
-Tras cada gesto aparece la tarjeta siguiente.
+Al arrastrar, la tarjeta se inclina y aparece el sello «Acierto» o «Pasar». Tras cada gesto aparece la tarjeta siguiente. Cuando no quedan pases, el botón dice «Pasar −1» y se avisa encima de la tarjeta.
 
 ## 6. Rondas y turnos
 
 ### 6.1 Qué es una ronda
-Propuesta: una **ronda** consiste en un turno de cada equipo, uno detrás de otro.
+- Una **ronda** es un turno de cada equipo: primero el Equipo Rojo y luego el Azul.
+- Las rondas van de **1 a 10** y no dependen del tamaño de los equipos. Cuando todos los jugadores de un equipo han descrito, vuelven a estar todos disponibles.
 
-Las rondas van de **1 a 10** y no dependen del tamaño de los equipos: cuando todos los jugadores de un equipo han descrito, todos vuelven a estar disponibles (regla 12).
-
-### 6.2 Elección del siguiente jugador
-- Entre rondas, **cada equipo decide quién será su descriptor**.
-- Solo se pueden elegir jugadores que **todavía no hayan jugado**. Los que ya jugaron aparecen marcados y bloqueados.
-- Propuesta de mecanismo: los jugadores del equipo votan entre los disponibles, gana la mayoría, y si hay empate o se acaba el tiempo se elige al azar entre los disponibles.
+### 6.2 Elección del descriptor
+- Antes de cada turno, el equipo que juega **vota** quién describe. Hay **20 segundos**.
+- Solo se puede elegir a quien **todavía no ha jugado** en el ciclo. Los que ya jugaron aparecen marcados como «Ya ha jugado» y bloqueados.
+- Se ven los votos de cada candidato, cuántos han votado y el tiempo que queda.
+- Gana el más votado. Si hay empate, o se acaba el tiempo, se elige al azar entre los más votados. Si nadie ha votado, se elige al azar entre todos los disponibles.
+- Si solo hay un candidato, se le elige directamente.
+- El equipo rival ve «El Equipo X está eligiendo» y quién ha votado ya.
 
 ### 6.3 Aviso al jugador elegido
-1. En el móvil del jugador elegido aparece un mensaje: **"Has sido elegido. ¿Estás listo para jugar?"**
-2. Al pulsar **"Listo"**, habra una cuenta atras de 3 segundos y luego aparecen las tarjetas y **arranca el temporizador**.
-3. El resto del equipo y el equipo rival ven un aviso de que el turno está a punto de comenzar.
+1. En su móvil aparece **«Has sido elegido»**, con el tiempo, los pases y la dificultad o el modo de tarjetas.
+2. Tiene **15 segundos** para pulsar **«Listo»**. Si no responde, su equipo vuelve a votar sin él.
+3. Al pulsar «Listo» hay una **cuenta atrás de 3 segundos** en todos los móviles y después arranca el temporizador.
 
 ### 6.4 Durante el turno
-- **Descriptor:** ve la tarjeta, el tiempo restante, los pasos que le quedan y la puntuación.
-- **Compañeros del descriptor (adivinadores):** ven el temporizador y la puntuación, **pero no la tarjeta**. Adivinan en voz alta.
-- **Equipo rival:** ve **en directo la misma tarjeta** que el descriptor, el temporizador y la puntuación. Su función es vigilar que no diga palabras prohibidas.
-- Si se dice una palabra prohibida tendra que descartarla gastando haciendo deslizando a la derecha gastando un paso si es que tiene alguno o restandole un punto si no tiene.
+- **Descriptor:** ve la tarjeta, el tiempo, los pases que le quedan y los puntos del turno.
+- **Compañeros del descriptor:** ven el tiempo y los puntos, **pero no la tarjeta** («No ves la carta»). Adivinan en voz alta.
+- **Equipo rival:** ve **en directo la misma tarjeta** («Carta en directo»), el tiempo y los puntos. Vigila que el descriptor no diga palabras prohibidas, ni ninguna palabra en las tarjetas de sonidos.
+- Si el descriptor dice una palabra prohibida, tiene que descartar la tarjeta pasándola: gasta un pase si le queda, o resta un punto si no.
 
 ### 6.5 Fin del turno
-El turno termina cuando se agota el tiempo. La tarjeta que estuviera en pantalla se descarta sin puntos ni penalización (propuesta). Se muestra el resumen del turno y se pasa al otro equipo o a la siguiente ronda.
+- El turno termina cuando se agota el tiempo. La tarjeta que estuviera en pantalla se descarta **sin puntos ni penalización** y aparece en el resumen como «Tiempo agotado».
+- Todos ven el **resumen del turno**: cada tarjeta con su resultado y su valor, y el total del turno. Con Combinado o Sonidos, cada tarjeta lleva un punto del color de su tipo.
+- El anfitrión pulsa **«Continuar»** y se ve el **marcador**, con el total de cada equipo, el desglose por ronda y quién juega después.
+- El anfitrión pulsa **«Siguiente turno»** y empieza la elección del siguiente equipo.
 
 ## 7. Puntuación
 
-- **Acierto:** +1 punto para el equipo.
-- **Pasar con pasos disponibles:** no resta puntos y consume un paso.
-- **Pasar sin pasos disponibles:** resta **1 punto**.
-- **La puntuación puede ser negativa.** Un equipo que empieza en 0 y agota los pasos puede quedar por debajo de 0.
+- **Acierto:** suma lo que vale la tarjeta. Sin Combinado vale 1. Con Combinado: fácil 1, media 2, difícil 3 y sonidos 2.
+- **Pasar con pases disponibles:** no resta puntos y gasta un pase.
+- **Pasar sin pases disponibles:** resta **1 punto**, sea cual sea la tarjeta.
+- **La puntuación puede ser negativa.**
 
 | Situación | Resultado |
 | --- | --- |
-| Quedan 1 paso, el descriptor pasa | 0 puntos, quedan 0 pasos |
-| Quedan 0 pasos, el descriptor pasa | −1 punto |
-| El descriptor acierta | +1 punto |
+| Queda 1 pase y el descriptor pasa | 0 puntos, quedan 0 pases |
+| Quedan 0 pases y el descriptor pasa | −1 punto |
+| Acierto (sin Combinado) | +1 punto |
+| Acierto con Combinado | +1 fácil, +2 media, +3 difícil, +2 sonidos |
+| Se acaba el tiempo con una tarjeta en pantalla | 0 puntos |
 
 ## 8. Final de la partida
 
-- Al terminar la última ronda, se suman los puntos de todas las rondas.
-- **Gana el equipo con más puntos.**
-- Se muestra una pantalla final con la puntuación de cada equipo y el desglose por ronda.
-- Si hay empate, ver preguntas abiertas.
-- El admin puede reiniciar la partida con la misma sala y los mismos jugadores.
+- Al terminar el último turno de la última ronda, se suman los puntos de todas las rondas.
+- **Gana el equipo con más puntos.** Si empatan, se muestra **«¡Empate!»**.
+- La pantalla final muestra la puntuación de cada equipo con el desglose por ronda. Si alguna ronda acabó en negativo, se recuerda que pasar sin pases resta 1 punto.
+- El anfitrión ve «Jugar otra vez» y «Cerrar la sala». Los demás ven «Salir de la sala».
+- **Jugar otra vez (reiniciar):** vuelve al lobby de la misma sala, con los mismos equipos y ajustes. Allí el anfitrión puede mover jugadores y cambiar los ajustes antes de empezar otra partida.
 
-## 9. Permisos
+## 9. Controles del anfitrión
+
+Se abren con la corona de la barra superior, que **solo ve el anfitrión**, en el lobby y durante la partida.
+
+- **Mover jugadores:** en el lobby, vuelve a la sala para arrastrar jugadores. Durante la partida está cerrado.
+- **Pasar el control:** elige a otro jugador como anfitrión.
+- **Reiniciar partida:** vuelve al lobby con los mismos jugadores. Se pierde la puntuación de la partida en curso.
+- **Cerrar la sala:** termina la partida y saca a todos.
+- **Expulsar jugadores:** en cualquier momento.
+
+## 10. Permisos
 
 | Acción | Quién puede |
 | --- | --- |
 | Crear la sala | Cualquiera |
-| Entrar con el código o el QR | Cualquiera |
-| Mover jugadores entre equipos (arrastrar) | Solo el admin, antes de empezar |
-| Cambiar la configuración | Solo el admin |
-| Empezar la partida | Solo el admin |
-| Elegir al siguiente descriptor | Los jugadores del equipo que va a jugar |
-| Pulsar "Listo" | Solo el jugador elegido |
+| Entrar con el código o el QR | Cualquiera (con la partida en curso queda en espera) |
+| Mover jugadores entre equipos | Solo el anfitrión, en el lobby |
+| Cambiar los ajustes | Solo el anfitrión, en el lobby |
+| Empezar la partida | Solo el anfitrión |
+| Votar al descriptor | Los jugadores del equipo que va a jugar |
+| Pulsar «Listo» | Solo el jugador elegido |
 | Ver la tarjeta | El descriptor y el equipo rival |
-| Deslizar la tarjeta (acierto o pasar) | Solo el descriptor |
-| Reiniciar la partida | Solo el admin |
-| Expulsar a un jugador | Solo el admin |
+| Deslizar la tarjeta (acierto o pasar) | Solo el descriptor, dentro de su tiempo |
+| Continuar y Siguiente turno | Solo el anfitrión |
+| Reiniciar, cerrar la sala, pasar el control | Solo el anfitrión |
+| Expulsar a un jugador | Solo el anfitrión |
 
-## 10. Seguridad de la información
+## 11. Seguridad de la información
 
-- **La tarjeta solo se envía al descriptor y al equipo rival.** Los compañeros del descriptor no la reciben bajo ningún concepto, ni oculta, porque se podría ver con herramientas del navegador.
-- Las tarjetas, los puntos, los pasos y el temporizador se calculan **en el servidor**. El móvil solo envía acciones (acierto, pasar).
-- El servidor comprueba que quien desliza la tarjeta es el descriptor del turno actual.
-- Las acciones restringidas (configurar, empezar, mover jugadores, reiniciar, expulsar) se validan comprobando que quien las envía es el admin.
-- El código de sala debe ser corto pero difícil de adivinar.
+- **La tarjeta solo se envía al descriptor y al equipo rival.** Los compañeros del descriptor no la reciben bajo ningún concepto, ni oculta.
+- Las tarjetas, los puntos, los pases y el tiempo se calculan **en el servidor**. El móvil solo envía acciones (votar, listo, acierto, pasar).
+- El servidor comprueba que quien desliza es el descriptor del turno y que el tiempo no se ha acabado, con un margen de menos de un segundo para la latencia.
+- Las acciones del anfitrión se validan comprobando que quien las envía es el anfitrión.
+- Todos los móviles cuentan el tiempo con la hora del servidor, aunque el reloj del móvil vaya adelantado o atrasado.
+- El código de sala es corto pero difícil de adivinar (6 caracteres).
 
-## 11. Casos límite
+## 12. Casos límite
 
-- **El admin se desconecta:** el control pasa automáticamente a otro jugador.
-- **Un jugador pierde la conexión o recarga:** vuelve con el mismo nombre, equipo y estado mediante un identificador guardado en el navegador.
-- **El descriptor se desconecta durante su turno:** propuesta: el turno se interrumpe, los puntos conseguidos se mantienen y el equipo elige a otro jugador que no haya jugado.
-- **El jugador elegido no responde:** propuesta: tras un tiempo sin pulsar "Listo", el equipo elige a otro.
-- **Entrada con la partida en curso:** el jugador queda en espera hasta la siguiente partida (propuesta).
-- **Jugadores mínimos:** no se puede empezar con menos de 4, ni con equipos de menos de 2.
-- **Caducidad:** las salas se eliminan solas tras un tiempo de inactividad.
+- **El anfitrión se desconecta:** tras 30 segundos sin conexión, el control pasa al jugador conectado que lleva más tiempo en la sala.
+- **Un jugador pierde la conexión o recarga:** vuelve con el mismo nombre, equipo y estado.
+- **El descriptor se desconecta o sale durante su turno:** tras 10 segundos sin conexión (o al salir), el turno termina, se mantienen los puntos conseguidos y se pasa al siguiente.
+- **El elegido no pulsa «Listo» en 15 segundos:** su equipo vuelve a votar sin él.
+- **Un equipo se queda sin jugadores en la sala:** su turno se salta con 0 puntos.
+- **Entrada con la partida en curso:** el jugador espera y entra en un equipo cuando el anfitrión vuelve al lobby.
+- **Caducidad:** la sala se elimina sola tras 6 horas sin actividad (cada turno renueva el plazo).
 - **Datos:** solo se guarda el nombre elegido y lo necesario para la partida.
-
-## 12. Decisiones de la versión 2
-
-1. **Rondas:** de 1 a 10 (3 por defecto). Una ronda es un turno de cada equipo; empieza el Equipo Rojo. Cuando todos los jugadores de un equipo han descrito, vuelven a estar todos disponibles.
-2. **Empate final:** se muestra «¡Empate!» con el marcador y el desglose por rondas.
-3. **Elección del descriptor:** vota el equipo entre los disponibles durante **20 segundos**. Gana el más votado; si hay empate o nadie vota, se elige al azar entre los más votados (o entre todos los disponibles).
-4. **Listo:** el elegido tiene **15 segundos** para pulsar «Listo». Si no responde, su equipo vuelve a votar sin él.
-5. **Continuar y Siguiente turno:** solo los pulsa el anfitrión.
-6. **Descriptor desconectado durante su turno:** el turno termina, se mantienen los puntos conseguidos y se pasa al siguiente.
-7. **Jugadores:** mínimo 4 (2 por equipo) y máximo 20.
-8. **Reiniciar:** vuelve al lobby de la misma sala con los mismos equipos. Ahí el anfitrión puede mover jugadores y cambiar los ajustes antes de empezar otra partida.
-9. **Tarjetas:** 300 propias, 100 por dificultad. Fácil: 4 prohibidas y **reborde verde**. Media: 5 prohibidas y **reborde azul**. Difícil: 6 prohibidas y **reborde rojo**.
-10. **Gestos y botones:** la tarjeta se desliza (izquierda acierto, derecha pasar) y además tiene los botones «Acierto +1» y «Pasar», como en las capturas.
-11. **Tiempo:** lo controla el servidor. Antes de las tarjetas hay una cuenta atrás de 3 segundos. Al acabar el tiempo, la tarjeta en pantalla se descarta sin puntos.
-12. **Entrada con la partida en curso:** el jugador espera y entra en un equipo al volver al lobby.
-13. **Pasos por turno:** de 0 a 5 (1 por defecto).
