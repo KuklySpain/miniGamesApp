@@ -8,6 +8,7 @@ import '@fontsource/nunito/latin-700.css';
 import './styles/tokens.css';
 import './styles/base.css';
 import './styles/components.css';
+import './styles/logo-animado.css';
 import './styles/screens/portada.css';
 import './styles/screens/menu.css';
 import './styles/screens/ajustes.css';
