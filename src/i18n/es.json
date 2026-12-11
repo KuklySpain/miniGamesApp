@@ -31,50 +31,11 @@
     "selected": "seleccionado",
     "version": "Versión {v}"
   },
-  "game": {
-    "next": "Siguiente",
-    "shuffle": "Barajar de nuevo",
-    "finished": "¡Se acabaron las cartas!",
-    "finishedText": "Habéis pasado por todas. ¿Otra ronda?",
-    "counter": "Carta {n} de {total}",
-    "hint": "Toca la carta o desliza para pasar",
-    "responsible": "Bebe con cabeza: también vale con agua.",
-    "soonTitle": "Muy pronto",
-    "soonText": "Estamos preparando este juego. Mientras tanto, prueba «Yo nunca nunca».",
-    "backToMenu": "Volver al menú",
-    "notFound": "Ese juego no existe."
-  },
   "games": {
-    "yo-nunca": {
-      "name": "Yo nunca nunca",
-      "category": "Confesiones",
-      "description": "Alguien dice algo que nunca ha hecho. Quien sí lo ha hecho, bebe. Cuanto más atrevido, mejor.",
-      "prefix": "Yo nunca nunca…"
-    },
-    "verdad-o-reto": {
-      "name": "Verdad o reto",
-      "category": "Retos",
-      "description": "Elige entre contestar una pregunta sin mentir o cumplir el reto que te toque. Negarse tiene castigo."
-    },
-    "cultura-chupistica": {
-      "name": "Cultura chupística",
-      "category": "Preguntas",
-      "description": "Preguntas de cultura general contra reloj. Quien falla, bebe; quien acierta, reparte."
-    },
-    "quien-es-mas-probable": {
-      "name": "¿Quién es más probable?",
-      "category": "Votación",
-      "description": "Se lee una frase y todos señalan a quien mejor encaja. El más votado bebe."
-    },
-    "rey-de-copas": {
-      "name": "El rey de copas",
-      "category": "Cartas",
-      "description": "Cada carta trae una norma distinta. Quien saque el último rey se bebe la copa del centro."
-    },
-    "ruleta-del-brindis": {
-      "name": "Ruleta del brindis",
-      "category": "Azar",
-      "description": "Gira la ruleta y deja que el azar decida quién brinda, quién reparte y quién se libra."
+    "impostor": {
+      "name": "El impostor",
+      "category": "Deducción",
+      "description": "Todos reciben la palabra secreta menos los impostores. Da pistas, debate y vota desde tu móvil para descubrirlos antes de que sean mayoría."
     }
   },
   "sala": {

@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 480" aria-hidden="true">
-<path fill="#fff" d="M38,78 Q40.2,89.8 52,92 Q40.2,94.2 38,106 Q35.8,94.2 24,92 Q35.8,89.8 38,78Z"/><path fill="#fff" d="M352,103 Q354.7,117.3 369,120 Q354.7,122.7 352,137 Q349.3,122.7 335,120 Q349.3,117.3 352,103Z"/><path fill="#fff" d="M42,406 Q44.2,417.8 56,420 Q44.2,422.2 42,434 Q39.8,422.2 28,420 Q39.8,417.8 42,406Z"/><path fill="#fff" d="M310,61 Q311.4,68.6 319,70 Q311.4,71.4 310,79 Q308.6,71.4 301,70 Q308.6,68.6 310,61Z"/>
-<path stroke="#4A2A0E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="#FFF6E2" d="M60,130 H250 Q290,130 290,170 V265 Q290,305 250,305 H125 L62,360 L78,305 H60 Q20,305 20,265 V170 Q20,130 60,130Z"/>
-<text font-family="Fredoka, system-ui, sans-serif" font-weight="700" fill="#4A2A0E" text-anchor="middle" x="155" y="208" font-size="52">Yo nunca</text>
-<text font-family="Fredoka, system-ui, sans-serif" font-weight="700" fill="#4A2A0E" text-anchor="middle" x="155" y="270" font-size="52">he…</text>
-<path stroke="#4A2A0E" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" fill="#FFC247" d="M192,340 H298 L350,288 L338,340 H340 Q370,340 370,370 V402 Q370,432 340,432 H192 Q162,432 162,402 V370 Q162,340 192,340Z"/>
-<text font-family="Fredoka, system-ui, sans-serif" font-weight="700" fill="#4A2A0E" text-anchor="middle" x="266" y="401" font-size="40">¡Bebo!</text>
-</svg>

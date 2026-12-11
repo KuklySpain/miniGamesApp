@@ -1,0 +1,605 @@
+{
+ "version": 1,
+ "palabras": [
+  {
+   "palabra": "Papá Noel",
+   "pista": "Navidad"
+  },
+  {
+   "palabra": "Turrón",
+   "pista": "Navidad"
+  },
+  {
+   "palabra": "Reyes Magos",
+   "pista": "Navidad"
+  },
+  {
+   "palabra": "Paella",
+   "pista": "Cocina"
+  },
+  {
+   "palabra": "Tortilla de patatas",
+   "pista": "Cocina"
+  },
+  {
+   "palabra": "Gazpacho",
+   "pista": "Verano"
+  },
+  {
+   "palabra": "Churros",
+   "pista": "Desayuno"
+  },
+  {
+   "palabra": "Croquetas",
+   "pista": "Tapas"
+  },
+  {
+   "palabra": "Jamón",
+   "pista": "Tapas"
+  },
+  {
+   "palabra": "Pizza",
+   "pista": "Italia"
+  },
+  {
+   "palabra": "Sushi",
+   "pista": "Japón"
+  },
+  {
+   "palabra": "Hamburguesa",
+   "pista": "Comida rápida"
+  },
+  {
+   "palabra": "Palomitas",
+   "pista": "Cine"
+  },
+  {
+   "palabra": "Helado",
+   "pista": "Postre"
+  },
+  {
+   "palabra": "Chocolate",
+   "pista": "Dulce"
+  },
+  {
+   "palabra": "Tarta de cumpleaños",
+   "pista": "Fiesta"
+  },
+  {
+   "palabra": "Ensalada",
+   "pista": "Verdura"
+  },
+  {
+   "palabra": "Sandía",
+   "pista": "Fruta"
+  },
+  {
+   "palabra": "Plátano",
+   "pista": "Fruta"
+  },
+  {
+   "palabra": "Fresa",
+   "pista": "Fruta"
+  },
+  {
+   "palabra": "Aguacate",
+   "pista": "Verde"
+  },
+  {
+   "palabra": "Queso",
+   "pista": "Lácteo"
+  },
+  {
+   "palabra": "Pan",
+   "pista": "Panadería"
+  },
+  {
+   "palabra": "Café",
+   "pista": "Mañana"
+  },
+  {
+   "palabra": "Cerveza",
+   "pista": "Bar"
+  },
+  {
+   "palabra": "Vino",
+   "pista": "Uva"
+  },
+  {
+   "palabra": "Sangría",
+   "pista": "Verano"
+  },
+  {
+   "palabra": "Perro",
+   "pista": "Mascota"
+  },
+  {
+   "palabra": "Gato",
+   "pista": "Mascota"
+  },
+  {
+   "palabra": "Elefante",
+   "pista": "Safari"
+  },
+  {
+   "palabra": "León",
+   "pista": "Safari"
+  },
+  {
+   "palabra": "Jirafa",
+   "pista": "Safari"
+  },
+  {
+   "palabra": "Pingüino",
+   "pista": "Frío"
+  },
+  {
+   "palabra": "Tiburón",
+   "pista": "Mar"
+  },
+  {
+   "palabra": "Delfín",
+   "pista": "Mar"
+  },
+  {
+   "palabra": "Pulpo",
+   "pista": "Mar"
+  },
+  {
+   "palabra": "Abeja",
+   "pista": "Miel"
+  },
+  {
+   "palabra": "Tortuga",
+   "pista": "Reptil"
+  },
+  {
+   "palabra": "Serpiente",
+   "pista": "Reptil"
+  },
+  {
+   "palabra": "Murciélago",
+   "pista": "Noche"
+  },
+  {
+   "palabra": "Búho",
+   "pista": "Noche"
+  },
+  {
+   "palabra": "Gallina",
+   "pista": "Granja"
+  },
+  {
+   "palabra": "Vaca",
+   "pista": "Granja"
+  },
+  {
+   "palabra": "Caballo",
+   "pista": "Granja"
+  },
+  {
+   "palabra": "Canguro",
+   "pista": "Australia"
+  },
+  {
+   "palabra": "Oso panda",
+   "pista": "China"
+  },
+  {
+   "palabra": "Mono",
+   "pista": "Zoo"
+  },
+  {
+   "palabra": "Loro",
+   "pista": "Pájaro"
+  },
+  {
+   "palabra": "Playa",
+   "pista": "Vacaciones"
+  },
+  {
+   "palabra": "Montaña",
+   "pista": "Naturaleza"
+  },
+  {
+   "palabra": "Desierto",
+   "pista": "Calor"
+  },
+  {
+   "palabra": "Polo Norte",
+   "pista": "Frío"
+  },
+  {
+   "palabra": "Hospital",
+   "pista": "Salud"
+  },
+  {
+   "palabra": "Colegio",
+   "pista": "Infancia"
+  },
+  {
+   "palabra": "Biblioteca",
+   "pista": "Silencio"
+  },
+  {
+   "palabra": "Aeropuerto",
+   "pista": "Viaje"
+  },
+  {
+   "palabra": "Estación de tren",
+   "pista": "Viaje"
+  },
+  {
+   "palabra": "Cine",
+   "pista": "Ocio"
+  },
+  {
+   "palabra": "Discoteca",
+   "pista": "Noche"
+  },
+  {
+   "palabra": "Gimnasio",
+   "pista": "Ejercicio"
+  },
+  {
+   "palabra": "Supermercado",
+   "pista": "Compras"
+  },
+  {
+   "palabra": "Iglesia",
+   "pista": "Boda"
+  },
+  {
+   "palabra": "Castillo",
+   "pista": "Rey"
+  },
+  {
+   "palabra": "Cárcel",
+   "pista": "Ley"
+  },
+  {
+   "palabra": "Circo",
+   "pista": "Espectáculo"
+  },
+  {
+   "palabra": "Parque de atracciones",
+   "pista": "Diversión"
+  },
+  {
+   "palabra": "Piscina",
+   "pista": "Verano"
+  },
+  {
+   "palabra": "Camping",
+   "pista": "Vacaciones"
+  },
+  {
+   "palabra": "París",
+   "pista": "Europa"
+  },
+  {
+   "palabra": "Nueva York",
+   "pista": "Estados Unidos"
+  },
+  {
+   "palabra": "Egipto",
+   "pista": "Antigüedad"
+  },
+  {
+   "palabra": "Venecia",
+   "pista": "Italia"
+  },
+  {
+   "palabra": "Bombero",
+   "pista": "Emergencia"
+  },
+  {
+   "palabra": "Policía",
+   "pista": "Ley"
+  },
+  {
+   "palabra": "Médico",
+   "pista": "Salud"
+  },
+  {
+   "palabra": "Dentista",
+   "pista": "Salud"
+  },
+  {
+   "palabra": "Profesor",
+   "pista": "Colegio"
+  },
+  {
+   "palabra": "Cocinero",
+   "pista": "Restaurante"
+  },
+  {
+   "palabra": "Camarero",
+   "pista": "Restaurante"
+  },
+  {
+   "palabra": "Peluquero",
+   "pista": "Belleza"
+  },
+  {
+   "palabra": "Astronauta",
+   "pista": "Espacio"
+  },
+  {
+   "palabra": "Piloto",
+   "pista": "Viaje"
+  },
+  {
+   "palabra": "Payaso",
+   "pista": "Circo"
+  },
+  {
+   "palabra": "Mago",
+   "pista": "Espectáculo"
+  },
+  {
+   "palabra": "Pirata",
+   "pista": "Barco"
+  },
+  {
+   "palabra": "Detective",
+   "pista": "Misterio"
+  },
+  {
+   "palabra": "Fontanero",
+   "pista": "Casa"
+  },
+  {
+   "palabra": "Granjero",
+   "pista": "Campo"
+  },
+  {
+   "palabra": "Futbolista",
+   "pista": "Deporte"
+  },
+  {
+   "palabra": "DJ",
+   "pista": "Música"
+  },
+  {
+   "palabra": "Youtuber",
+   "pista": "Internet"
+  },
+  {
+   "palabra": "Socorrista",
+   "pista": "Playa"
+  },
+  {
+   "palabra": "Paraguas",
+   "pista": "Lluvia"
+  },
+  {
+   "palabra": "Gafas de sol",
+   "pista": "Verano"
+  },
+  {
+   "palabra": "Móvil",
+   "pista": "Tecnología"
+  },
+  {
+   "palabra": "Ordenador",
+   "pista": "Tecnología"
+  },
+  {
+   "palabra": "Televisión",
+   "pista": "Salón"
+  },
+  {
+   "palabra": "Cepillo de dientes",
+   "pista": "Baño"
+  },
+  {
+   "palabra": "Reloj",
+   "pista": "Tiempo"
+  },
+  {
+   "palabra": "Mochila",
+   "pista": "Colegio"
+  },
+  {
+   "palabra": "Maleta",
+   "pista": "Viaje"
+  },
+  {
+   "palabra": "Nevera",
+   "pista": "Cocina"
+  },
+  {
+   "palabra": "Bicicleta",
+   "pista": "Transporte"
+  },
+  {
+   "palabra": "Avión",
+   "pista": "Transporte"
+  },
+  {
+   "palabra": "Globo",
+   "pista": "Fiesta"
+  },
+  {
+   "palabra": "Martillo",
+   "pista": "Herramienta"
+  },
+  {
+   "palabra": "Guitarra",
+   "pista": "Música"
+  },
+  {
+   "palabra": "Piano",
+   "pista": "Música"
+  },
+  {
+   "palabra": "Cámara de fotos",
+   "pista": "Recuerdos"
+  },
+  {
+   "palabra": "Corona",
+   "pista": "Rey"
+  },
+  {
+   "palabra": "Espada",
+   "pista": "Caballero"
+  },
+  {
+   "palabra": "Brújula",
+   "pista": "Orientación"
+  },
+  {
+   "palabra": "Mapa del tesoro",
+   "pista": "Pirata"
+  },
+  {
+   "palabra": "Fútbol",
+   "pista": "Deporte"
+  },
+  {
+   "palabra": "Baloncesto",
+   "pista": "Deporte"
+  },
+  {
+   "palabra": "Natación",
+   "pista": "Agua"
+  },
+  {
+   "palabra": "Esquí",
+   "pista": "Nieve"
+  },
+  {
+   "palabra": "Surf",
+   "pista": "Olas"
+  },
+  {
+   "palabra": "Boxeo",
+   "pista": "Lucha"
+  },
+  {
+   "palabra": "Ajedrez",
+   "pista": "Juego de mesa"
+  },
+  {
+   "palabra": "Karaoke",
+   "pista": "Música"
+  },
+  {
+   "palabra": "Videojuegos",
+   "pista": "Consola"
+  },
+  {
+   "palabra": "Yoga",
+   "pista": "Relajación"
+  },
+  {
+   "palabra": "Halloween",
+   "pista": "Otoño"
+  },
+  {
+   "palabra": "Carnaval",
+   "pista": "Disfraz"
+  },
+  {
+   "palabra": "Boda",
+   "pista": "Amor"
+  },
+  {
+   "palabra": "Nochevieja",
+   "pista": "Año nuevo"
+  },
+  {
+   "palabra": "San Fermín",
+   "pista": "Fiesta"
+  },
+  {
+   "palabra": "Fallas",
+   "pista": "Fuego"
+  },
+  {
+   "palabra": "Despedida de soltero",
+   "pista": "Boda"
+  },
+  {
+   "palabra": "Vampiro",
+   "pista": "Halloween"
+  },
+  {
+   "palabra": "Fantasma",
+   "pista": "Miedo"
+  },
+  {
+   "palabra": "Zombi",
+   "pista": "Miedo"
+  },
+  {
+   "palabra": "Bruja",
+   "pista": "Halloween"
+  },
+  {
+   "palabra": "Sirena",
+   "pista": "Mar"
+  },
+  {
+   "palabra": "Dragón",
+   "pista": "Fantasía"
+  },
+  {
+   "palabra": "Unicornio",
+   "pista": "Fantasía"
+  },
+  {
+   "palabra": "Superhéroe",
+   "pista": "Cómic"
+  },
+  {
+   "palabra": "Robot",
+   "pista": "Futuro"
+  },
+  {
+   "palabra": "Extraterrestre",
+   "pista": "Espacio"
+  },
+  {
+   "palabra": "Dinosaurio",
+   "pista": "Prehistoria"
+  },
+  {
+   "palabra": "Ninja",
+   "pista": "Japón"
+  },
+  {
+   "palabra": "Vikingo",
+   "pista": "Norte"
+  },
+  {
+   "palabra": "Princesa",
+   "pista": "Cuento"
+  },
+  {
+   "palabra": "Volcán",
+   "pista": "Montaña"
+  },
+  {
+   "palabra": "Arcoíris",
+   "pista": "Lluvia"
+  },
+  {
+   "palabra": "Tormenta",
+   "pista": "Tiempo"
+  },
+  {
+   "palabra": "Luna",
+   "pista": "Noche"
+  },
+  {
+   "palabra": "Cactus",
+   "pista": "Desierto"
+  },
+  {
+   "palabra": "Isla desierta",
+   "pista": "Mar"
+  }
+ ]
+}

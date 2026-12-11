@@ -107,8 +107,7 @@ export const menu: Screen = (root) => {
     const play = target.closest<HTMLElement>('[data-play]')?.dataset.play;
     if (play) {
       feedback();
-      const game = games.find((g) => g.id === play)!;
-      navigate(game.modo === 'multijugador' ? `/crear/${play}` : `/juego/${play}`);
+      navigate(`/crear/${play}`);
       return;
     }
     const dot = target.closest<HTMLElement>('[data-dot]')?.dataset.dot;
