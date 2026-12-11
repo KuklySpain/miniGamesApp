@@ -9,6 +9,7 @@ import {
   serverTimestamp,
 } from 'firebase/database';
 import { db, currentUser } from './firebase';
+import { accion } from './api';
 
 import { CODE_ALPHABET as ALPHABET, CODE_LENGTH, CODE_RE, MAX_PLAYER_NAME, MAX_ROOM_NAME } from './limits';
 
@@ -27,6 +28,7 @@ export interface Jugador {
   nombre: string;
   entrada: number;
   conectado?: boolean;
+  cambio?: number;
 }
 
 export interface Sala {
@@ -44,7 +46,7 @@ export interface Sala {
 }
 
 /** Códigos de error que las pantallas traducen a mensajes. */
-export type SalaError = 'no-existe' | 'llena' | 'en-juego' | 'sin-conexion' | 'desconocido';
+export type SalaError = 'no-existe' | 'llena' | 'sin-conexion' | 'desconocido';
 
 export class SalaFallo extends Error {
   constructor(public code: SalaError) {
@@ -165,31 +167,38 @@ export async function getRoom(codigo: string): Promise<Sala | null> {
   }
 }
 
+/** Entrar en la sala. Con la partida en curso se entra en espera hasta la siguiente. */
 export async function joinRoom(codigo: string, nombre: string): Promise<void> {
   const sala = await getRoom(codigo);
   if (!sala || sala.estado === 'cerrada') throw new SalaFallo('no-existe');
   const user = await currentUser();
-  if (!sala.jugadores[user.uid]) {
-    if (sala.estado === 'en_juego') throw new SalaFallo('en-juego');
-    if (Object.keys(sala.jugadores).length >= sala.maxJugadores) throw new SalaFallo('llena');
+  if (!sala.jugadores[user.uid] && Object.keys(sala.jugadores).length >= sala.maxJugadores) {
+    throw new SalaFallo('llena');
   }
   await set(ref(db(), `salas/${codigo}/jugadores/${user.uid}`), {
     nombre: cleanText(nombre, MAX_PLAYER_NAME),
     entrada: sala.jugadores[user.uid]?.entrada ?? serverTimestamp(),
     conectado: true,
+    cambio: serverTimestamp(),
   });
 }
 
 /**
  * Escucha la sala en tiempo real y mantiene la presencia del jugador:
- * si se cierra el móvil o se pierde la red, «conectado» pasa a false solo.
+ * si se cierra el móvil o se pierde la red, «conectado» pasa a false solo
+ * (y se guarda cuándo, para pasar el control si el anfitrión no vuelve).
  */
 export async function watchRoom(codigo: string, onChange: (sala: Sala | null, yo: string) => void): Promise<() => void> {
   const user = await currentUser();
   const yo = user.uid;
   const database = db();
-  const conectadoRef = ref(database, `salas/${codigo}/jugadores/${yo}/conectado`);
+  const fichaRef = ref(database, `salas/${codigo}/jugadores/${yo}`);
   let dentro = false;
+
+  const marcarPresencia = () => {
+    onDisconnect(fichaRef).update({ conectado: false, cambio: serverTimestamp() }).catch(() => {});
+    update(fichaRef, { conectado: true, cambio: serverTimestamp() }).catch(() => {});
+  };
 
   const offRoom = onValue(
     ref(database, `salas/${codigo}`),
@@ -199,18 +208,14 @@ export async function watchRoom(codigo: string, onChange: (sala: Sala | null, yo
       const sala: Sala = { codigo, jugadores: {}, ...val };
       const antes = dentro;
       dentro = Boolean(sala.jugadores[yo]);
-      if (dentro && !antes) {
-        onDisconnect(conectadoRef).set(false).catch(() => {});
-      }
+      if (dentro && !antes) marcarPresencia();
       onChange(sala, yo);
     },
     () => onChange(null, yo), // sin permiso: sala cerrada o caducada
   );
 
   const offConn = onValue(ref(database, '.info/connected'), (snap) => {
-    if (snap.val() !== true || !dentro) return;
-    onDisconnect(conectadoRef).set(false).catch(() => {});
-    set(conectadoRef, true).catch(() => {});
+    if (snap.val() === true && dentro) marcarPresencia();
   });
 
   return () => {
@@ -219,18 +224,9 @@ export async function watchRoom(codigo: string, onChange: (sala: Sala | null, yo
   };
 }
 
+/** Salir de la sala (el servidor lo cuenta como eliminado si hay partida). */
 export async function leaveRoom(codigo: string): Promise<void> {
   const user = await currentUser();
-  await onDisconnect(ref(db(), `salas/${codigo}/jugadores/${user.uid}/conectado`)).cancel();
-  await remove(ref(db(), `salas/${codigo}/jugadores/${user.uid}`));
-}
-
-export async function kickPlayer(codigo: string, uid: string): Promise<void> {
-  await remove(ref(db(), `salas/${codigo}/jugadores/${uid}`));
-}
-
-export async function closeRoom(codigo: string): Promise<void> {
-  const sala = await getRoom(codigo);
-  if (!sala) return;
-  await update(ref(db()), { [`salas/${codigo}`]: null, [`caducidad/${bucketOf(sala.caduca)}/${codigo}`]: null });
+  await onDisconnect(ref(db(), `salas/${codigo}/jugadores/${user.uid}`)).cancel();
+  await accion('salir', { codigo });
 }

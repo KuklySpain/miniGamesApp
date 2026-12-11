@@ -31,6 +31,8 @@
             "nombre": { ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 20" },
             "entrada": { ".validate": "newData.isNumber() && newData.val() <= now" },
             "conectado": { ".validate": "newData.isBoolean()" },
+            // Momento del último cambio de conexión (para pasar el control si el anfitrión se va).
+            "cambio": { ".validate": "newData.isNumber() && newData.val() <= now" },
             "$otro": { ".validate": false }
           }
         },
@@ -41,6 +43,22 @@
         },
 
         "$otro": { ".validate": false }
+      }
+    },
+
+    // Partidas. Solo escribe el servidor (Firebase Admin), así que no hay reglas de escritura.
+    "juegos": {
+      "$code": {
+        // Fase, ronda, quién ha votado y resultados: lo ven los jugadores de la sala.
+        "publico": {
+          ".read": "auth != null && root.child('salas/' + $code + '/jugadores/' + auth.uid).exists()"
+        },
+        // El rol de cada jugador: solo su dueño. «secreto» (palabra, roles, votos) no lo lee nadie.
+        "privado": {
+          "$uid": {
+            ".read": "auth != null && auth.uid == $uid"
+          }
+        }
       }
     },
 

@@ -1,3 +1,9 @@
 {
-  "rewrites": [{ "source": "/((?!assets/|icons/|sw.js|workbox-|manifest.webmanifest|favicon).*)", "destination": "/index.html" }]
+  "rewrites": [
+    {
+      "source": "/((?!api/|assets/|icons/|sw.js|workbox-|manifest.webmanifest|favicon).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "crons": [{ "path": "/api/limpieza", "schedule": "0 5 * * *" }]
 }
