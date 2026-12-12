@@ -19,7 +19,11 @@ export const menu: Screen = (root) => {
           (g, i) => `
         <section class="slide" style="--game:${g.color}" aria-roledescription="diapositiva"
           aria-label="${t('menu.slide', { n: i + 1, total: games.length })}">
-          <div class="slide__art">${g.illustration}</div>
+          ${
+            g.portada
+              ? `<div class="slide__art slide__art--foto"><img src="${g.portada}" alt="" draggable="false" decoding="async" /></div>`
+              : `<div class="slide__art">${g.illustration ?? ''}</div>`
+          }
           <div class="slide__panel">
             <div class="slide__meta">
               <span class="chip">${t(`games.${g.id}.category`)}</span>

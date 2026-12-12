@@ -43,6 +43,22 @@
   height: 100%;
   max-width: 520px;
 }
+/* Portada con imagen: ocupa toda la zona de arriba, por debajo de la barra superior */
+.slide__art--foto {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+}
+.slide__art--foto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 8%;
+  user-select: none;
+  -webkit-user-drag: none;
+}
 
 .slide__panel {
   display: flex;

@@ -36,6 +36,15 @@ export default defineConfig(({ mode }) => {
         },
         workbox: {
           globPatterns: ['**/*.{js,css,html,svg,png,webp,woff2,json}'],
+          // Las ilustraciones de El Camino (~1 MB) no se instalan con la app: se guardan al jugar
+          globIgnores: ['**/cb-*.webp'],
+          runtimeCaching: [
+            {
+              urlPattern: ({ url }) => /\/assets\/cb-[^/]+\.webp$/.test(url.pathname),
+              handler: 'CacheFirst',
+              options: { cacheName: 'camino-imagenes', expiration: { maxEntries: 30 } },
+            },
+          ],
           navigateFallback: '/index.html',
           navigateFallbackDenylist: [/^\/api\//],
         },

@@ -41,6 +41,11 @@
       "name": "Palabra Prohibida",
       "category": "Por equipos",
       "description": "Describe la palabra a tu equipo sin decir ninguna de las prohibidas. El equipo rival ve tu carta y vigila cada palabra. ¡Contra el reloj!"
+    },
+    "camino": {
+      "name": "El Camino del Borracho",
+      "category": "Por equipos · Bebida",
+      "description": "Dos equipos cruzan un mapa oculto eligiendo cartas a ciegas. Unas te hacen avanzar, otras te hacen beber. ¡Gana el primero que llegue a FIN!"
     }
   },
   "sala": {
@@ -112,7 +117,9 @@
       "tiempo-agotado": "Se ha acabado el tiempo.",
       "aun-no": "Todavía no: espera a la cuenta atrás.",
       "no-es-tu-turno": "No es el turno de tu equipo.",
-      "no-eres-el-elegido": "No te han elegido a ti."
+      "no-eres-el-elegido": "No te han elegido a ti.",
+      "voto-invalido": "Esa opción ya no está disponible.",
+      "equipo-invalido": "Ese equipo no existe."
     },
     "expulsarConfirmar": "¿Expulsar a {nombre} de la sala?"
   },
@@ -405,6 +412,214 @@
       "media": "Media",
       "dificil": "Difícil",
       "sonidos": "Sonidos"
+    }
+  },
+  "camino": {
+    "equipo": {
+      "naranja": "Equipo Naranja",
+      "verde": "Equipo Verde"
+    },
+    "trago": "trago",
+    "tragosUnidad": "tragos",
+    "unTrago": "1 trago",
+    "tragos": "{n} tragos",
+    "sinTragos": "Sin tragos",
+    "paso": "Paso {p} de {n}",
+    "tuTurno": "Tu turno",
+    "turnoDe": "Turno del {equipo}",
+    "lobby": {
+      "faltan": "Hace falta al menos un jugador en cada equipo para empezar.",
+      "arrastra": "Los jugadores entran solos al equipo con menos gente. Arrastra a uno (o toca ⠿) para pasarlo al otro equipo."
+    },
+    "ajustes": {
+      "titulo": "Ajustes de la partida",
+      "niveles": "Niveles del mapa",
+      "filas": "Filas",
+      "pasos": "Pasos",
+      "casillas": "Casillas",
+      "nivelesAyuda": "Cada equipo tiene su propio mapa, generado al azar. Gana el primero que llegue a FIN.",
+      "votacion": "Votación de 15 segundos",
+      "votacionAyuda": "Dura siempre el tiempo completo. Es fija.",
+      "tragos": "Tragos",
+      "normas": "Normas",
+      "normasN": "Normas ({n})",
+      "guardar": "Guardar ajustes",
+      "guardando": "Guardando…",
+      "menos": "Menos",
+      "mas": "Más",
+      "unNivel": "1 nivel",
+      "nivelesN": "{n} niveles",
+      "pasosN": "{n} pasos",
+      "unaNorma": "1 norma",
+      "normasResumen": "{n} normas",
+      "previa": "Vista previa del mapa"
+    },
+    "tragosAjuste": {
+      "titulo": "Tragos por casilla",
+      "intro": "Ya vienen con valores por defecto. Cámbialos antes de empezar si queréis una partida más suave o más dura.",
+      "seguras": "Casillas seguras · bebe el rival",
+      "malas": "Casillas malas · bebe tu equipo",
+      "guardar": "Guardar tragos",
+      "restablecer": "Restablecer valores por defecto"
+    },
+    "normasAjuste": {
+      "titulo": "Lista de normas",
+      "intro": "La app saca una al azar cuando un equipo pisa una casilla Norma. Cada incumplimiento cuesta {tragos}.",
+      "placeholder": "Escribe una norma nueva",
+      "anadir": "Añadir norma",
+      "borrar": "Borrar «{norma}»",
+      "guardar": "Guardar lista",
+      "vacia": "La lista está vacía: se usarán las normas de ejemplo.",
+      "restablecer": "Restablecer normas de ejemplo",
+      "repetida": "Esa norma ya está en la lista.",
+      "llena": "Como mucho {n} normas."
+    },
+    "tipo": {
+      "segura": "Segura",
+      "fuerte": "Segura fuerte",
+      "brindis": "Brindis",
+      "norma": "Norma",
+      "tropiezo": "Tropiezo",
+      "resbalon": "Resbalón",
+      "caida": "Caída",
+      "siesta": "Siesta",
+      "ronda": "Ronda general",
+      "jefe": "Trago del jefe"
+    },
+    "efecto": {
+      "segura": "Avanzas y el rival bebe",
+      "fuerte": "Avanzas y el rival bebe más",
+      "brindis": "Avanzas y beben los dos equipos (cada uno)",
+      "norma": "Por cada incumplimiento del rival",
+      "tropiezo": "Te quedas donde estás",
+      "resbalon": "Retrocedes 1 casilla",
+      "caida": "Vuelves a Inicio",
+      "siesta": "Te quedas y pierdes el siguiente turno",
+      "ronda": "Te quedas y beben los dos equipos",
+      "jefe": "El rival elige a uno de tu equipo: bebe ahora y desde entonces doble"
+    },
+    "propio": {
+      "segura": "Avanzas una casilla y el {rival} bebe.",
+      "fuerte": "Avanzas una casilla y el {rival} bebe más.",
+      "brindis": "Avanzas una casilla y beben los dos equipos.",
+      "norma": "Avanzas una casilla y el {rival} recibe una norma hasta el final de la partida.",
+      "tropiezo": "Te quedas donde estás y tu equipo bebe.",
+      "resbalon": "Retrocedes 1 casilla, a la que venías, y tu equipo bebe.",
+      "caida": "Vuelves a Inicio y tu equipo bebe.",
+      "siesta": "Te quedas, tu equipo bebe y pierdes el siguiente turno.",
+      "ronda": "Te quedas donde estás y beben los dos equipos.",
+      "jefe": "Te quedas. El {rival} elige a uno de vosotros: bebe ahora y doble hasta el final."
+    },
+    "ajeno": {
+      "segura": "El {equipo} avanza una casilla.",
+      "fuerte": "El {equipo} avanza una casilla.",
+      "brindis": "El {equipo} avanza una casilla. ¡Brindis para todos!",
+      "norma": "Vosotros recibís una norma. Si la incumplís, el {equipo} os avisa y bebéis {tragos}.",
+      "tropiezo": "El {equipo} tropieza y se queda donde estaba.",
+      "resbalon": "El {equipo} resbala y retrocede una casilla.",
+      "caida": "El {equipo} se cae y vuelve a Inicio.",
+      "siesta": "El {equipo} se queda y perderá su siguiente turno.",
+      "ronda": "El {equipo} se queda donde estaba. ¡Ronda para todos!",
+      "jefe": "El {equipo} se queda. Vosotros elegís a quién de ellos le toca beber doble."
+    },
+    "votacion": {
+      "titulo": "¿Izquierda o derecha?",
+      "etiqueta": "Votación",
+      "izq": "Izquierda",
+      "der": "Derecha",
+      "unVoto": "1 voto",
+      "votos": "{n} votos",
+      "nota": "La votación dura 15 s aunque ya hayáis votado todos. Con empate o sin votos, se elige al azar.",
+      "enviar": "Enviar voto",
+      "elige": "Elige una carta",
+      "enviado": "Voto enviado",
+      "rivalTitulo": "Turno del {equipo}",
+      "rivalTexto": "Están eligiendo entre estas dos cartas. Las veréis revelarse a la vez.",
+      "auto": "Avance automático",
+      "autoTexto": "Solo hay un camino desde aquí: la carta se revela sola.",
+      "verMapa": "Ver mapa",
+      "cartaOculta": "Carta {lado}, boca abajo",
+      "seRevela": "Se revela en"
+    },
+    "mapa": {
+      "titulo": "Tu mapa",
+      "ayuda": "Los tipos de casilla están ocultos hasta pisarlos. La app no marca las seguras: recordadlas.",
+      "verCartas": "Ver las cartas",
+      "inicio": "Inicio",
+      "fin": "FIN",
+      "tu": "Tú",
+      "alt": "Mapa en rombo: estás en el paso {p} de {n}.",
+      "esperaRival": "Ahora juega el {equipo}. Cuando os toque, aparecerán vuestras cartas.",
+      "vuestras": "Vuestras normas ({n})",
+      "vigilais": "Normas del {equipo} · las vigiláis vosotros",
+      "dobles": "Beben doble"
+    },
+    "revelada": {
+      "hasPisado": "Has pisado",
+      "hanPisado": "El {equipo} ha pisado",
+      "chipRevelada": "Carta revelada",
+      "chipHanPisado": "Han pisado",
+      "azar": "Empate o sin votos: la carta se eligió al azar.",
+      "automatico": "Avance automático: solo había un camino.",
+      "bebe": "¡Bebe el {equipo}!",
+      "bebeis": "¡Bebéis vosotros!",
+      "bebenAmbos": "¡Beben los dos equipos!",
+      "doble": "{nombre} bebe doble: {tragos}",
+      "chipRival": "Rival: {tragos}",
+      "chipPropio": "Tu equipo: {tragos}",
+      "chipAmbos": "Cada equipo: {tragos}",
+      "sigues": "Sigues jugando",
+      "sigue": "Sigue jugando",
+      "pasaTurno": "Pasa el turno",
+      "seguir": "Seguir: siguientes cartas",
+      "sigueEspera": "El {equipo} sigue jugando…",
+      "esperaPasar": "Cuando hayáis bebido, {nombre} pasará el turno al {equipo}.",
+      "pasarBoton": "Pasar el turno"
+    },
+    "norma": {
+      "nueva": "Vuestra norma nueva · hasta el final",
+      "cuesta": "Cada incumplimiento, {tragos}.",
+      "activas": "Vuestras normas activas ({n})",
+      "entendido": "Entendido",
+      "puesta": "Norma para el {equipo} · hasta el final",
+      "vigilad": "Vigilad: si la incumplen, avisadles y beben {tragos}."
+    },
+    "jefe": {
+      "elegir": "Elegid quién bebe doble",
+      "elegirTexto": "Toca a un jugador del {equipo}. Bebe {tragos} ahora y doble hasta el final.",
+      "eligiendo": "El {equipo} está eligiendo a quién de vosotros le toca…",
+      "elegido": "{nombre} bebe {tragos} y desde ahora bebe doble.",
+      "azar": "Nadie eligió a tiempo: ha tocado al azar.",
+      "nadie": "No quedaba nadie a quien elegir."
+    },
+    "pasar": {
+      "titulo": "Pasa el turno",
+      "texto": "El {equipo} ha pisado una casilla mala. Cuando los tragos estén cumplidos, pasa el turno al {siguiente}.",
+      "textoSiesta": "El {equipo} pierde este turno por la siesta. Devuelve el turno al {siguiente}.",
+      "actual": "Turno actual",
+      "siguiente": "Siguiente",
+      "aviso": "Si un equipo tiene una Siesta pendiente, perderá su siguiente turno y volverá a jugar el rival.",
+      "boton": "Pasar turno al {equipo}",
+      "volver": "Volver a la carta"
+    },
+    "siesta": {
+      "titulo": "¡Siesta!",
+      "texto": "El {equipo} está durmiendo la siesta y pierde este turno.",
+      "espera": "{nombre} devolverá el turno al {equipo}."
+    },
+    "fin": {
+      "titulo": "¡Ha llegado a FIN!",
+      "texto": "El {ganador} gana la partida. El {perdedor} se había quedado en el paso {p} de {n}.",
+      "ganador": "Ganador",
+      "normas": "Normas activas",
+      "otra": "Jugar otra vez",
+      "salir": "Salir de la sala",
+      "esperando": "Esperando a que {nombre} decida si jugáis otra vez…",
+      "victoria": "¡Victoria!"
+    },
+    "espera": {
+      "titulo": "Partida en curso",
+      "texto": "La partida ya había empezado cuando entraste. Podrás jugar en la siguiente."
     }
   }
 }

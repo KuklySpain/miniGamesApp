@@ -1,6 +1,7 @@
 import type { GameId, GameMeta } from './types';
 import impostor from '../assets/illustrations/impostor.svg?raw';
 import palabra from '../assets/illustrations/palabra.svg?raw';
+import caminoPortada from '../assets/camino/portada-camino.webp';
 
 export const games: GameMeta[] = [
   {
@@ -23,6 +24,17 @@ export const games: GameMeta[] = [
     lobbyPropio: true,
     illustration: palabra,
     load: () => import('./palabra/ui').then((m) => m.default),
+  },
+  {
+    id: 'camino',
+    modo: 'multijugador',
+    color: '#B4541A',
+    minPlayers: 2,
+    maxPlayers: 20,
+    tieneAjustes: true,
+    lobbyPropio: true,
+    portada: caminoPortada,
+    load: () => import('./camino/ui').then((m) => m.default),
   },
 ];
 

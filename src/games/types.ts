@@ -1,7 +1,7 @@
 import type { Cleanup } from '../router';
 import type { Sala } from '../realtime/salas';
 
-export type GameId = 'impostor' | 'palabra';
+export type GameId = 'impostor' | 'palabra' | 'camino';
 
 export interface GameMeta {
   id: GameId;
@@ -15,7 +15,9 @@ export interface GameMeta {
   /** El juego pinta su propio lobby (p. ej. con equipos) en lugar del genérico. */
   lobbyPropio?: boolean;
   /** SVG en línea (390×480) para que herede las fuentes de la página. */
-  illustration: string;
+  illustration?: string;
+  /** Imagen de portada para el carrusel (en lugar de la ilustración SVG). */
+  portada?: string;
   /** Carga perezosa de la interfaz del juego. */
   load: () => Promise<GameModule>;
 }
