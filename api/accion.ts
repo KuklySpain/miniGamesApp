@@ -3,6 +3,7 @@
 import { db, Fallo, quien, leerSala, borrarSala, soloAnfitrion, type SalaDb } from './_lib/admin.js';
 import * as impostor from './_lib/impostor.js';
 import * as palabra from './_lib/palabra.js';
+import * as camino from './_lib/camino.js';
 
 type Accion = (codigo: string, uid: string, body: Record<string, unknown>) => Promise<void>;
 
@@ -39,6 +40,21 @@ const JUEGOS: Record<string, ServidorJuego> = {
       siguiente: (c, u) => palabra.siguiente(c, u),
     },
     alSalir: palabra.alSalir,
+  },
+  camino: {
+    acciones: {
+      asignar: (c, u) => camino.asignar(c, u),
+      mover: (c, u, b) => camino.mover(c, u, b.jugador, b.equipo),
+      configurar: (c, u, b) => camino.configurar(c, u, b.config),
+      iniciar: (c, u) => camino.iniciar(c, u),
+      reiniciar: (c, u) => camino.reiniciar(c, u),
+      votar: (c, u, b) => camino.votar(c, u, b.lado),
+      tick: (c, u) => camino.tick(c, u),
+      seguir: (c, u) => camino.seguir(c, u),
+      jefe: (c, u, b) => camino.jefe(c, u, b.jugador),
+      pasar: (c, u) => camino.pasar(c, u),
+    },
+    alSalir: camino.alSalir,
   },
 };
 
