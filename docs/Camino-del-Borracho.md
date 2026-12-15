@@ -153,7 +153,7 @@ Motivos del reparto:
 
 1. Es el turno de un equipo. Aparecen dos **cartas boca abajo**, izquierda y derecha.
 2. Los jugadores del equipo **votan** durante **15 segundos**.
-3. Pasados los 15 segundos, gana la opción con más votos. La votación no se cierra antes, aunque ya hayan votado todos.
+3. Gana la opción con más votos. La votación se cierra en cuanto han votado todos los jugadores del equipo; si no, al acabar los 15 segundos.
 4. Si hay empate, o si nadie vota, la dirección se elige **al azar**.
 5. La carta elegida se **revela**. El equipo rival la ve a la vez en su móvil.
 6. Se aplica el efecto de la carta:
@@ -177,7 +177,7 @@ Motivos del reparto:
 - Los demás jugadores entran desde su móvil con un código o un enlace.
 - El **anfitrión reparte a los jugadores en los dos equipos manualmente** antes de empezar. Los jugadores no eligen equipo.
 - La partida admite de **2 a 20 jugadores** en total. La partida **no empieza hasta que haya al menos un jugador en cada equipo**.
-- La votación **siempre dura los 15 segundos completos**, aunque el equipo tenga un solo jugador y ya haya votado. Si nadie vota, se elige la dirección al azar.
+- La votación **termina en cuanto ha votado todo el equipo** (si el equipo tiene un solo jugador, al votar él). Si no, dura los 15 segundos. Si nadie vota, se elige la dirección al azar.
 - En el Trago del jefe, si el equipo solo tiene un jugador, el elegido es ese jugador.
 
 ### Qué ve cada jugador
@@ -200,7 +200,7 @@ Motivos del reparto:
 | Valor de las casillas (Desplegable) | Anfitrión, al crear la sala | A elegir el numero de tragos por casilla|
 | Porcentajes de casillas | Valores acordados | Los de la sección 4 |
 | Tragos por casilla | Valores acordados | Los de la sección 3 |
-| Duración de la votación | Fija | 15 segundos |
+| Duración de la votación | Fija | Hasta 15 segundos (acaba antes si ya ha votado todo el equipo) |
 | Lista de normas | Anfitrión, al crear la sala en ajustes de partida | Los ejemplos de la sección 3 |
 
 ---

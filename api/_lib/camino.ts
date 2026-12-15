@@ -189,6 +189,12 @@ function revelar(j: Juego, enSala: readonly string[], ahora: number) {
   publicarPosiciones(j);
 }
 
+/** ¿Han votado ya todos los jugadores del equipo que juega que siguen en la sala? */
+function todosVotaron(p: Publico, enSala: readonly string[]) {
+  const equipo = miembros(p.equipos ?? {}, p.turno!, enSala).filter((u) => p.nombres?.[u]);
+  return equipo.length > 0 && equipo.every((u) => p.votos?.[u]);
+}
+
 /** ¿Está pendiente que el rival elija al jugador del Trago del jefe? */
 const jefePendiente = (p: Publico) => p.revelada?.tipo === 'jefe' && p.revelada.jefe != null && !p.revelada.jefe.elegido;
 
@@ -306,23 +312,27 @@ export async function reiniciar(codigo: string, uid: string) {
 
 // ---------- Partida ----------
 
-/** Voto de un jugador del equipo que juega: izquierda o derecha. No se puede cambiar. */
+/**
+ * Voto de un jugador del equipo que juega: izquierda o derecha. No se puede cambiar.
+ * Cuando ya han votado todos, la carta se revela sin esperar al final de los 15 s.
+ */
 export async function votar(codigo: string, uid: string, lado: unknown) {
   if (lado !== 'izq' && lado !== 'der') throw new Fallo('voto-invalido');
   const sala = await leerSala(codigo);
+  const enSala = presentes(sala);
   await mutar(codigo, (j) => {
     const p = enFase(j.publico, 'votacion');
     if (!p.nombres?.[uid] || p.equipos?.[uid] !== p.turno || !sala.jugadores?.[uid]) throw new Fallo('no-es-tu-turno', 403);
     if (p.votacion?.unico) throw new Fallo('voto-invalido');
     if (p.votos?.[uid]) throw new Fallo('ya-votado', 409);
     p.votos = { ...(p.votos ?? {}), [uid]: lado };
+    if (todosVotaron(p, enSala)) revelar(j, enSala, Date.now());
     return j;
   });
 }
 
 /**
  * Lo pide cualquier móvil cuando cree que ha vencido un plazo (votación o elección del jefe).
- * La votación dura siempre los 15 s completos aunque ya hayan votado todos.
  */
 export async function tick(codigo: string, uid: string) {
   const sala = await leerSala(codigo);
@@ -332,7 +342,9 @@ export async function tick(codigo: string, uid: string) {
   await mutar(codigo, (j) => {
     const p = j.publico;
     if (!p) return j;
-    if (p.fase === 'votacion' && p.votacion && ahora >= p.votacion.limite) revelar(j, enSala, ahora);
+    if (p.fase === 'votacion' && p.votacion && (ahora >= p.votacion.limite || (!p.votacion.unico && todosVotaron(p, enSala)))) {
+      revelar(j, enSala, ahora);
+    }
     else if (p.fase === 'revelada' && jefePendiente(p) && ahora >= p.revelada!.jefe!.limite) {
       const victimas = miembros(p.equipos ?? {}, p.revelada!.equipo, enSala);
       const elegido = victimas.length ? victimas[Math.floor(rng() * victimas.length)] : null;
@@ -364,7 +376,7 @@ export async function jefe(codigo: string, uid: string, jugador: unknown) {
     const p = enFase(j.publico, 'revelada');
     if (!jefePendiente(p)) throw new Fallo('fase-incorrecta', 409);
     const r = p.revelada!;
-    if (p.equipos?.[uid] !== rival(r.equipo) && sala.anfitrion !== uid) throw new Fallo('no-es-tu-turno', 403);
+    if (p.equipos?.[uid] !== rival(r.equipo)) throw new Fallo('no-es-tu-turno', 403);
     if (typeof jugador !== 'string' || p.equipos?.[jugador] !== r.equipo || !enSala.includes(jugador)) {
       throw new Fallo('voto-invalido');
     }
@@ -401,7 +413,8 @@ export async function pasar(codigo: string, uid: string) {
 }
 
 /** Alguien ha salido o ha sido expulsado (ya no está en la sala). */
-export async function alSalir(codigo: string, _sala: SalaDb, objetivo: string) {
+export async function alSalir(codigo: string, sala: SalaDb, objetivo: string) {
+  const enSala = presentes(sala).filter((u) => u !== objetivo);
   await mutar(codigo, (j) => {
     const p = j.publico;
     if (!p) return j;
@@ -411,6 +424,7 @@ export async function alSalir(codigo: string, _sala: SalaDb, objetivo: string) {
     }
     if (j.privado) delete j.privado[objetivo];
     if (p.votos) delete p.votos[objetivo];
+    if (p.fase === 'votacion' && p.votacion && !p.votacion.unico && todosVotaron(p, enSala)) revelar(j, enSala, Date.now());
     return j;
   });
 }
