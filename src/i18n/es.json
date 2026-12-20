@@ -282,11 +282,15 @@
       "pasesN": "{n} pases",
       "unPase": "1 pase",
       "combinado": "Combinado",
-      "combinadoAyuda": "Mezcla tarjetas fáciles (1 punto), medias (2), difíciles (3) y de sonidos (2).",
-      "sonidos": "Sonidos",
-      "sonidosAyuda": "Solo tarjetas con marco dorado: se describen con sonidos, sin decir ninguna palabra. 1 punto cada una.",
-      "sonidosAyudaComb": "Ya incluidas en Combinado: valen 2 puntos.",
-      "dificultadDesactivada": "Desactivada: con Combinado o Sonidos la dificultad no se usa."
+      "combinadoAyuda": "Mezcla los tipos de tarjeta que elijas. Cada uno suma distinto.",
+      "combinadoCon": "Combinado ({tipos})",
+      "mezcla": "¿Qué tarjetas entran?",
+      "mezclaAyuda": "Toca para añadir o quitar. Tienen que quedar al menos {n}.",
+      "unPunto": "1 punto",
+      "puntosN": "{n} puntos",
+      "mimica": "Solo mímica",
+      "mimicaAyuda": "Tarjetas con marco dorado: se representan con gestos, sin hablar ni hacer ruidos. 1 punto cada una.",
+      "dificultadDesactivada": "Desactivada: con Combinado o Solo mímica la dificultad no se usa."
     },
     "nivel": {
       "facil": "fácil",
@@ -340,9 +344,9 @@
       "describe": "Describe {nombre}",
       "tiempo": "¡Tiempo!",
       "siguiente": "Siguiente carta…",
-      "soloSonidos": "Solo sonidos",
-      "soloSonidosTexto": "No puedes decir ninguna palabra: haz sonidos para que adivinen.",
-      "soloSonidosRival": "Si dice cualquier palabra, avisad en voz alta: tendrá que descartar la carta."
+      "soloMimica": "Solo mímica",
+      "soloMimicaTexto": "Represéntalo con gestos: sin hablar ni hacer ruidos.",
+      "soloMimicaRival": "Si habla o hace ruidos, avisad en voz alta: tendrá que descartar la carta."
     },
     "resumen": {
       "turnoDe": "Turno de {nombre}",
@@ -411,7 +415,7 @@
       "facil": "Fácil",
       "media": "Media",
       "dificil": "Difícil",
-      "sonidos": "Sonidos"
+      "mimica": "Mímica"
     }
   },
   "camino": {

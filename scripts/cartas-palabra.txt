@@ -1,6 +1,6 @@
 # Tarjetas de Palabra Prohibida (originales de esta app).
 # Formato: Palabra: prohibida1, prohibida2, ...
-# Fácil: 4 prohibidas. Media: 5. Difícil: 6. Sonidos: solo la palabra.
+# Fácil: 4 prohibidas. Media: 5. Difícil: 6. Mímica: solo lo que hay que representar con gestos.
 # Se convierte a src/data/palabra-cartas.json con: node scripts/cartas-palabra.mjs
 
 [facil]
@@ -104,6 +104,506 @@ Supermercado: Comprar, Carro, Caja, Comida
 Parque: Columpio, Jugar, Niños, Árboles
 Semáforo: Rojo, Verde, Cruzar, Calle
 Corazón: Amor, Latir, Pecho, Sangre
+Naranja: Fruta, Zumo, Color, Gajos
+Pera: Fruta, Verde, Bombilla, Árbol
+Uva: Racimo, Vino, Fruta, Nochevieja
+Cereza: Roja, Fruta, Hueso, Rabito
+Melocotón: Fruta, Piel, Hueso, Verano
+Piña: Fruta, Tropical, Pizza, Corona
+Melón: Fruta, Jamón, Verano, Verde
+Kiwi: Fruta, Verde, Pelos, Vitamina
+Coco: Palmera, Blanco, Duro, Fruta
+Tomate: Rojo, Ensalada, Salsa, Huerto
+Patata: Freír, Tortilla, Tierra, Puré
+Zanahoria: Conejo, Naranja, Verdura, Vista
+Lechuga: Ensalada, Verde, Hojas, Verdura
+Cebolla: Llorar, Cortar, Capas, Tortilla
+Pimiento: Rojo, Verde, Verdura, Asar
+Pepino: Verde, Ensalada, Ojos, Gazpacho
+Maíz: Palomitas, Amarillo, Mazorca, Granos
+Calabaza: Halloween, Naranja, Cenicienta, Crema
+Champiñón: Seta, Bosque, Sombrero, Blanco
+Arroz: Paella, China, Blanco, Grano
+Macarrones: Pasta, Tomate, Italia, Queso
+Espagueti: Pasta, Largo, Italia, Tenedor
+Hamburguesa: Carne, Pan, Queso, Ketchup
+Perrito caliente: Salchicha, Pan, Mostaza, Ketchup
+Salchicha: Carne, Pan, Mostaza, Alemania
+Jamón: Cerdo, Loncha, Bocadillo, Ibérico
+Chorizo: Rojo, Embutido, Cerdo, Bocadillo
+Pollo: Ave, Alas, Asado, Gallina
+Bocadillo: Pan, Jamón, Comer, Merienda
+Sopa: Cuchara, Caliente, Plato, Fideos
+Ensalada: Lechuga, Tomate, Aceite, Verde
+Croqueta: Jamón, Freír, Bechamel, Abuela
+Yogur: Leche, Cuchara, Fresa, Postre
+Mantequilla: Pan, Untar, Tostada, Leche
+Mermelada: Fresa, Tostada, Untar, Dulce
+Miel: Abeja, Dulce, Colmena, Oso
+Azúcar: Dulce, Café, Blanco, Terrón
+Sal: Mar, Comida, Pimienta, Blanca
+Aceite: Oliva, Freír, Ensalada, Botella
+Galleta: Leche, Redonda, Chocolate, Mojar
+Magdalena: Desayuno, Dulce, Horno, Bollo
+Cruasán: Francia, Desayuno, Media luna, Bollo
+Tostada: Pan, Desayuno, Mantequilla, Quemar
+Cereales: Leche, Desayuno, Tazón, Caja
+Zumo: Naranja, Beber, Fruta, Exprimir
+Refresco: Burbujas, Beber, Lata, Cola
+Té: Taza, Inglaterra, Bolsita, Infusión
+Vino: Uva, Copa, Tinto, Botella
+Cerveza: Espuma, Beber, Bar, Jarra
+Chicle: Masticar, Globo, Menta, Pegar
+Piruleta: Palo, Chupar, Dulce, Corazón
+Gelatina: Temblar, Postre, Blanda, Fresa
+Flan: Postre, Huevo, Caramelo, Temblar
+Algodón de azúcar: Feria, Rosa, Palo, Dulce
+Ketchup: Tomate, Rojo, Patatas, Salsa
+Mayonesa: Huevo, Salsa, Blanca, Patatas
+Aceituna: Olivo, Hueso, Verde, Aperitivo
+Nuez: Cáscara, Ardilla, Árbol, Seco
+Castaña: Otoño, Asar, Calle, Marrón
+Conejo: Orejas, Zanahoria, Saltar, Pascua
+Ratón: Queso, Gato, Pequeño, Cola
+Oveja: Lana, Rebaño, Pastor, Balar
+Cerdo: Rosa, Barro, Jamón, Granja
+Cabra: Cuernos, Leche, Monte, Queso
+Gallina: Huevo, Corral, Plumas, Granja
+Gallo: Mañana, Cantar, Cresta, Corral
+Pato: Agua, Pico, Estanque, Feo
+Burro: Orejas, Animal, Tonto, Carga
+Toro: Cuernos, Plaza, Rojo, Vaca
+Tigre: Rayas, Selva, Felino, Naranja
+Oso: Miel, Bosque, Peluche, Grande
+Lobo: Aullar, Luna, Caperucita, Bosque
+Zorro: Astuto, Naranja, Cola, Bosque
+Cebra: Rayas, Blanca, Negra, África
+Cocodrilo: Dientes, Verde, Río, Boca
+Serpiente: Veneno, Reptil, Arrastrarse, Larga
+Rana: Verde, Saltar, Charca, Croar
+Tortuga: Lenta, Caparazón, Vieja, Mar
+Pez: Agua, Nadar, Pecera, Escamas
+Ballena: Mar, Grande, Chorro, Animal
+Delfín: Mar, Saltar, Listo, Aleta
+Cangrejo: Pinzas, Mar, Lado, Rojo
+Medusa: Mar, Picar, Transparente, Playa
+Estrella de mar: Cinco, Puntas, Playa, Fondo
+Araña: Patas, Tela, Ocho, Miedo
+Mosca: Volar, Molesta, Insecto, Sopa
+Mosquito: Picar, Sangre, Verano, Noche
+Mariquita: Roja, Puntos, Insecto, Suerte
+Gusano: Tierra, Manzana, Largo, Pesca
+Loro: Hablar, Colores, Pirata, Repetir
+Búho: Noche, Ojos, Ave, Sabio
+Paloma: Plaza, Paz, Blanca, Ave
+Águila: Volar, Garras, Ave, Alto
+Cigüeña: Bebé, Nido, Pico, Campanario
+Canguro: Australia, Saltar, Bolsa, Boxeo
+Koala: Australia, Eucalipto, Dormir, Gris
+Oso panda: China, Bambú, Blanco, Negro
+Camello: Desierto, Joroba, Arena, Agua
+Hipopótamo: Grande, Río, Boca, África
+Rinoceronte: Cuerno, Grande, Gris, África
+Dinosaurio: Extinguido, Grande, Antiguo, Reptil
+Ardilla: Nueces, Árbol, Cola, Trepar
+Erizo: Pinchos, Bola, Animal, Pequeño
+Murciélago: Noche, Cueva, Volar, Batman
+Hámster: Rueda, Jaula, Mascota, Pequeño
+Cisne: Blanco, Lago, Cuello, Patito feo
+Avestruz: Correr, Cabeza, Huevo, Plumas
+Sofá: Sentarse, Salón, Televisión, Cómodo
+Armario: Ropa, Puertas, Guardar, Perchas
+Lámpara: Luz, Techo, Bombilla, Encender
+Bombilla: Luz, Lámpara, Fundirse, Idea
+Puerta: Abrir, Llave, Entrar, Cerrar
+Cuchara: Sopa, Cubierto, Comer, Remover
+Tenedor: Pinchar, Cuchillo, Cubierto, Comer
+Cuchillo: Cortar, Filo, Tenedor, Cocina
+Plato: Comida, Mesa, Redondo, Romper
+Vaso: Beber, Agua, Cristal, Romper
+Taza: Café, Asa, Beber, Desayuno
+Botella: Agua, Tapón, Vino, Plástico
+Sartén: Freír, Mango, Huevo, Aceite
+Olla: Cocer, Sopa, Tapa, Cocina
+Horno: Pizza, Calor, Pan, Cocina
+Tostadora: Pan, Saltar, Desayuno, Calentar
+Fregona: Suelo, Cubo, Limpiar, Agua
+Escoba: Barrer, Bruja, Suelo, Polvo
+Cubo: Agua, Fregona, Playa, Pala
+Basura: Tirar, Bolsa, Oler, Contenedor
+Plancha: Ropa, Arrugas, Caliente, Vapor
+Manta: Frío, Cama, Sofá, Taparse
+Cojín: Sofá, Blando, Cabeza, Cuadrado
+Alfombra: Suelo, Pisar, Aladino, Salón
+Cortina: Ventana, Tela, Luz, Correr
+Cuadro: Pared, Pintor, Marco, Colgar
+Vela: Cera, Fuego, Luz, Tarta
+Mechero: Fuego, Encender, Cigarro, Gas
+Cerilla: Fuego, Caja, Encender, Palito
+Percha: Colgar, Ropa, Armario, Camisa
+Grifo: Agua, Abrir, Lavabo, Gota
+Bañera: Agua, Espuma, Baño, Pato
+Váter: Baño, Papel, Cisterna, Sentarse
+Papel higiénico: Baño, Rollo, Blanco, Limpiar
+Cepillo de dientes: Boca, Pasta, Lavar, Baño
+Champú: Pelo, Lavar, Ducha, Espuma
+Colonia: Oler, Frasco, Perfume, Bebé
+Maquillaje: Cara, Labios, Ojos, Pintarse
+Pintalabios: Boca, Rojo, Beso, Maquillaje
+Secador: Pelo, Aire, Caliente, Peluquería
+Cámara: Foto, Vídeo, Flash, Objetivo
+Radio: Escuchar, Música, Emisora, Coche
+Altavoz: Sonido, Música, Volumen, Fuerte
+Tablet: Pantalla, Móvil, Dedo, Grande
+Enchufe: Pared, Corriente, Cable, Agujeros
+Ventilador: Aire, Calor, Aspas, Verano
+Estufa: Calor, Invierno, Casa, Encender
+Martillo: Clavo, Golpear, Herramienta, Thor
+Clavo: Martillo, Pared, Colgar, Metal
+Tornillo: Girar, Destornillador, Rosca, Tuerca
+Sierra: Cortar, Madera, Dientes, Herramienta
+Cuerda: Atar, Saltar, Nudo, Larga
+Pegamento: Unir, Papel, Barra, Colegio
+Goma: Borrar, Lápiz, Error, Blanda
+Bolígrafo: Escribir, Tinta, Azul, Papel
+Rotulador: Colores, Pintar, Punta, Tapa
+Cuaderno: Escribir, Hojas, Colegio, Apuntes
+Regla: Medir, Centímetros, Recta, Colegio
+Pizarra: Tiza, Clase, Profesor, Escribir
+Examen: Estudiar, Nota, Aprobar, Preguntas
+Deberes: Casa, Colegio, Tarde, Hacer
+Recreo: Colegio, Jugar, Patio, Descanso
+Pantalón: Piernas, Vaquero, Cremallera, Ropa
+Camisa: Botones, Corbata, Cuello, Ropa
+Camiseta: Ropa, Mangas, Verano, Algodón
+Falda: Piernas, Corta, Ropa, Mujer
+Vestido: Ropa, Boda, Elegante, Mujer
+Abrigo: Frío, Invierno, Ropa, Botones
+Chaqueta: Frío, Ropa, Mangas, Cremallera
+Jersey: Lana, Frío, Cuello, Ropa
+Guante: Mano, Dedos, Frío, Boxeo
+Gorro: Cabeza, Frío, Lana, Invierno
+Gorra: Cabeza, Visera, Sol, Béisbol
+Corbata: Cuello, Traje, Nudo, Elegante
+Cinturón: Pantalón, Hebilla, Cuero, Apretar
+Bota: Pie, Lluvia, Agua, Montaña
+Zapatilla: Deporte, Pie, Correr, Cordones
+Chancla: Playa, Pie, Verano, Dedo
+Tacón: Zapato, Alto, Mujer, Elegante
+Botón: Camisa, Coser, Pulsar, Ojal
+Cremallera: Pantalón, Subir, Cerrar, Dientes
+Bolsillo: Pantalón, Mano, Guardar, Monedas
+Bolso: Mujer, Llevar, Hombro, Cosas
+Collar: Cuello, Perlas, Perro, Joya
+Anillo: Dedo, Boda, Oro, Joya
+Pendiente: Oreja, Joya, Agujero, Colgar
+Pulsera: Muñeca, Joya, Brazo, Adorno
+Corona: Rey, Cabeza, Oro, Reina
+Mano: Dedos, Cinco, Saludar, Guante
+Dedo: Mano, Uña, Anillo, Señalar
+Uña: Dedo, Morder, Pintar, Cortar
+Pie: Zapato, Andar, Dedos, Calcetín
+Rodilla: Pierna, Doblar, Caerse, Mitad
+Codo: Brazo, Doblar, Golpe, Articulación
+Hombro: Brazo, Cuello, Encoger, Mochila
+Barriga: Comer, Ombligo, Embarazada, Gordo
+Ombligo: Barriga, Agujero, Bebé, Centro
+Espalda: Atrás, Dolor, Mochila, Columna
+Nariz: Oler, Cara, Mocos, Payaso
+Ojo: Ver, Cara, Pestañas, Dos
+Oreja: Oír, Pendiente, Cabeza, Dos
+Boca: Comer, Labios, Dientes, Hablar
+Lengua: Boca, Sabor, Rosa, Helado
+Pelo: Cabeza, Cortar, Peine, Rubio
+Barba: Cara, Pelo, Afeitar, Papá Noel
+Bigote: Labio, Pelo, Cara, Gato
+Pestaña: Ojo, Pelo, Maquillaje, Párpado
+Lágrima: Llorar, Ojo, Triste, Gota
+Sangre: Roja, Herida, Vampiro, Venas
+Hueso: Perro, Cuerpo, Duro, Esqueleto
+Esqueleto: Huesos, Cuerpo, Muerto, Calavera
+Bebé: Pequeño, Llorar, Pañal, Biberón
+Pañal: Bebé, Caca, Cambiar, Culo
+Biberón: Bebé, Leche, Beber, Tetina
+Chupete: Bebé, Boca, Dormir, Goma
+Cuna: Bebé, Dormir, Cama, Barrotes
+Niño: Pequeño, Colegio, Jugar, Joven
+Madre: Hijos, Padre, Familia, Mamá
+Padre: Hijos, Madre, Familia, Papá
+Abuelo: Nieto, Mayor, Bastón, Familia
+Primo: Tío, Familia, Hijo, Abuelos
+Novio: Pareja, Amor, Besar, Boda
+Amigo: Querer, Jugar, Confianza, Compañero
+Beso: Labios, Amor, Boca, Mejilla
+Abrazo: Brazos, Cariño, Apretar, Amigos
+Risa: Chiste, Gracioso, Feliz, Carcajada
+Miedo: Susto, Oscuridad, Terror, Monstruo
+Sueño: Dormir, Cama, Noche, Cansado
+Hambre: Comer, Comida, Estómago, Ganas
+Sed: Agua, Beber, Calor, Boca
+Frío: Invierno, Hielo, Abrigo, Nieve
+Calor: Verano, Sol, Sudar, Fuego
+Fiebre: Enfermo, Termómetro, Grados, Calor
+Tos: Garganta, Enfermo, Jarabe, Resfriado
+Tirita: Herida, Piel, Pegar, Sangre
+Pastilla: Médico, Tragar, Medicina, Agua
+Jarabe: Cuchara, Tos, Medicina, Beber
+Farmacia: Medicina, Cruz, Verde, Comprar
+Enfermera: Hospital, Médico, Cuidar, Pinchar
+Ambulancia: Hospital, Sirena, Urgencias, Herido
+Autobús: Parada, Conductor, Pasajeros, Grande
+Taxi: Coche, Pagar, Conductor, Llevar
+Moto: Casco, Ruedas, Ruido, Dos
+Camión: Grande, Carga, Conducir, Carretera
+Tractor: Campo, Granja, Ruedas, Agricultor
+Helicóptero: Volar, Aspas, Piloto, Aire
+Cohete: Espacio, Luna, Despegar, Astronauta
+Metro: Subterráneo, Tren, Estación, Andén
+Patinete: Ruedas, Pie, Manillar, Eléctrico
+Patines: Ruedas, Pies, Hielo, Deslizarse
+Monopatín: Ruedas, Tabla, Trucos, Rampa
+Canoa: Remo, Río, Agua, Barca
+Rueda: Redonda, Coche, Girar, Goma
+Casco: Cabeza, Moto, Proteger, Golpe
+Volante: Coche, Girar, Conducir, Manos
+Carretera: Coches, Conducir, Asfalto, Camino
+Calle: Coches, Acera, Ciudad, Nombre
+Acera: Calle, Andar, Peatón, Bordillo
+Estación: Tren, Esperar, Andén, Viajar
+Ciudad: Grande, Calles, Edificios, Pueblo
+Pueblo: Pequeño, Campo, Plaza, Ciudad
+Plaza: Pueblo, Centro, Fuente, Toros
+Fuente: Agua, Plaza, Chorro, Beber
+Banco: Dinero, Sentarse, Parque, Atraco
+Farola: Luz, Calle, Noche, Poste
+Iglesia: Cura, Misa, Campana, Rezar
+Castillo: Rey, Princesa, Torre, Almena
+Palacio: Rey, Grande, Lujo, Reina
+Torre: Alta, Castillo, Eiffel, Pisa
+Campana: Iglesia, Sonar, Tocar, Metal
+Panadería: Pan, Barra, Comprar, Horno
+Zoo: Animales, Jaulas, Visitar, León
+Acuario: Peces, Agua, Tiburón, Cristal
+Feria: Atracciones, Noria, Luces, Algodón
+Noria: Feria, Girar, Alta, Cabinas
+Montaña rusa: Vagón, Gritar, Bajada, Feria
+Columpio: Parque, Empujar, Balancearse, Cadenas
+Tobogán: Parque, Bajar, Deslizarse, Escalera
+Castillo hinchable: Saltar, Niños, Aire, Fiesta
+Bosque: Árboles, Lobo, Verde, Perderse
+Lago: Agua, Patos, Barca, Montaña
+Isla: Mar, Rodeada, Náufrago, Agua
+Cueva: Oscura, Piedra, Murciélagos, Montaña
+Campo: Verde, Pueblo, Naturaleza, Hierba
+Selva: Monos, Árboles, Tarzán, Tigre
+Mar: Agua, Olas, Azul, Barco
+Ola: Mar, Surf, Agua, Playa
+Arena: Playa, Castillo, Desierto, Grano
+Concha: Playa, Mar, Caracola, Recoger
+Palmera: Playa, Coco, Árbol, Tropical
+Sombrilla: Playa, Sol, Arena, Abrir
+Piedra: Dura, Suelo, Lanzar, Roca
+Tierra: Planeta, Suelo, Marrón, Plantar
+Barro: Agua, Cerdo, Ensuciar, Lluvia
+Hierba: Verde, Suelo, Vaca, Cortar
+Hoja: Árbol, Verde, Otoño, Papel
+Rosa: Flor, Roja, Espinas, Color
+Semilla: Plantar, Pequeña, Crecer, Tierra
+Maceta: Planta, Tierra, Flor, Balcón
+Fuego: Quemar, Caliente, Bombero, Llama
+Humo: Fuego, Chimenea, Gris, Fumar
+Hielo: Frío, Agua, Congelar, Cubito
+Nube: Cielo, Blanca, Lluvia, Algodón
+Viento: Soplar, Aire, Cometa, Fuerte
+Rayo: Tormenta, Luz, Trueno, Eléctrico
+Trueno: Tormenta, Ruido, Rayo, Lluvia
+Niebla: Ver, Blanca, Conducir, Húmeda
+Cielo: Azul, Arriba, Nubes, Volar
+Estrella: Noche, Cielo, Brillar, Puntas
+Planeta: Espacio, Tierra, Marte, Redondo
+Noche: Oscura, Luna, Dormir, Día
+Mañana: Desayuno, Levantarse, Temprano, Sol
+Primavera: Flores, Estación, Marzo, Alergia
+Otoño: Hojas, Estación, Caer, Octubre
+Lunes: Semana, Martes, Primero, Trabajo
+Domingo: Semana, Descansar, Sábado, Misa
+Enero: Mes, Año, Primero, Frío
+Desayuno: Mañana, Café, Comer, Tostada
+Cena: Noche, Comer, Última, Comida
+Merienda: Tarde, Niños, Bocadillo, Comer
+Balón: Fútbol, Redondo, Botar, Patada
+Portero: Fútbol, Parar, Guantes, Gol
+Gol: Fútbol, Marcar, Portería, Balón
+Raqueta: Tenis, Pelota, Golpear, Cuerdas
+Esquí: Nieve, Montaña, Bajar, Bastones
+Boxeo: Guantes, Golpes, Ring, Pelear
+Surf: Ola, Tabla, Mar, Equilibrio
+Judo: Cinturón, Japón, Tirar, Tatami
+Carrera: Correr, Meta, Ganar, Rápido
+Premio: Ganar, Concurso, Medalla, Lotería
+Cometa: Viento, Volar, Hilo, Cola
+Peluche: Oso, Blando, Dormir, Juguete
+Puzle: Piezas, Encajar, Imagen, Montar
+Dado: Seis, Tirar, Puntos, Cubo
+Cartas: Baraja, Jugar, Corazones, Buzón
+Escondite: Contar, Buscar, Jugar, Niños
+Pistola de agua: Mojar, Verano, Disparar, Juguete
+Yoyó: Cuerda, Subir, Bajar, Juguete
+Peonza: Girar, Cuerda, Juguete, Suelo
+Canicas: Bolas, Cristal, Jugar, Pequeñas
+Plastilina: Moldear, Colores, Blanda, Niños
+Piano: Teclas, Música, Blancas, Negras
+Tambor: Golpear, Palos, Música, Ritmo
+Flauta: Soplar, Música, Agujeros, Colegio
+Trompeta: Soplar, Música, Metal, Instrumento
+Violín: Arco, Cuerdas, Música, Hombro
+Micrófono: Cantar, Voz, Hablar, Karaoke
+Canción: Música, Cantar, Letra, Radio
+Cantante: Voz, Música, Micrófono, Famoso
+Baile: Música, Moverse, Pasos, Discoteca
+Dibujo: Lápiz, Papel, Pintar, Colores
+Pintura: Colores, Pincel, Cuadro, Pared
+Pincel: Pintar, Brocha, Cuadro, Pelos
+Foto: Cámara, Sonreír, Imagen, Álbum
+Película: Cine, Ver, Actor, Palomitas
+Cuento: Niños, Leer, Princesa, Dormir
+Periódico: Noticias, Leer, Papel, Diario
+Revista: Leer, Papel, Famosos, Peluquería
+Carta: Escribir, Sobre, Sello, Buzón
+Bandera: País, Colores, Tela, Mástil
+Moneda: Dinero, Metal, Euro, Cara
+Billete: Dinero, Papel, Pagar, Tren
+Hucha: Dinero, Cerdito, Ahorrar, Monedas
+Cartera: Dinero, Bolsillo, Tarjetas, Cuero
+Tienda: Comprar, Vender, Ropa, Dependiente
+Caja: Cartón, Guardar, Cerrar, Regalo
+Bolsa: Plástico, Compra, Llevar, Asas
+Balcón: Casa, Exterior, Macetas, Asomarse
+Garaje: Coche, Guardar, Puerta, Casa
+Chimenea: Humo, Fuego, Papá Noel, Tejado
+Timbre: Puerta, Sonar, Llamar, Pulsar
+Buzón: Cartas, Cartero, Amarillo, Portal
+Pared: Pintar, Casa, Ladrillos, Cuadro
+Ladrillo: Pared, Construir, Rojo, Albañil
+Suelo: Pisar, Fregar, Abajo, Caer
+Techo: Arriba, Casa, Lámpara, Cubrir
+Reina: Corona, Rey, Trono, Ajedrez
+Príncipe: Azul, Rey, Cuento, Corona
+Caperucita: Lobo, Roja, Abuela, Cesta
+Cenicienta: Zapato, Príncipe, Calabaza, Hermanastras
+Blancanieves: Enanitos, Manzana, Madrastra, Siete
+Pinocho: Nariz, Mentira, Madera, Geppetto
+Sirena: Cola, Mar, Mujer, Canto
+Hada: Alas, Varita, Magia, Madrina
+Gigante: Grande, Alto, Cuento, Enorme
+Enano: Pequeño, Bajito, Blancanieves, Jardín
+Monstruo: Miedo, Armario, Feo, Frankenstein
+Superhéroe: Capa, Poderes, Salvar, Volar
+Ángel: Alas, Cielo, Blanco, Aureola
+Demonio: Infierno, Rojo, Cuernos, Malo
+Papá Noel: Navidad, Regalos, Barba, Reno
+Reyes Magos: Regalos, Camellos, Enero, Tres
+Muñeco de nieve: Zanahoria, Blanco, Invierno, Bufanda
+Reno: Trineo, Navidad, Cuernos, Rodolfo
+Trineo: Nieve, Reno, Deslizarse, Papá Noel
+Turrón: Navidad, Almendras, Duro, Dulce
+Disfraz: Carnaval, Vestirse, Halloween, Traje
+Máscara: Cara, Tapar, Carnaval, Ojos
+Invitación: Fiesta, Boda, Tarjeta, Venir
+Sorpresa: Fiesta, Regalo, Esperar, Secreto
+Cartero: Sobres, Repartir, Buzón, Moto
+Panadero: Pan, Harina, Horno, Madrugar
+Pescador: Caña, Peces, Barco, Anzuelo
+Pintor: Cuadro, Brocha, Pincel, Pared
+Granjero: Vacas, Campo, Animales, Tractor
+Jardinero: Plantas, Césped, Regar, Flores
+Ladrón: Robar, Policía, Cárcel, Dinero
+Soldado: Guerra, Ejército, Uniforme, Arma
+Piloto: Avión, Conducir, Carreras, Volar
+Futbolista: Balón, Gol, Equipo, Jugar
+Bailarina: Tutú, Puntas, Danza, Música
+Actor: Película, Teatro, Cine, Famoso
+Cura: Iglesia, Misa, Boda, Rezar
+Veterinario: Animales, Médico, Perro, Curar
+Carpintero: Madera, Sierra, Muebles, Martillo
+Mecánico: Coche, Taller, Arreglar, Grasa
+Fontanero: Tubería, Agua, Mario, Grifo
+Electricista: Cables, Luz, Enchufe, Corriente
+Cárcel: Preso, Barrotes, Ladrón, Delito
+Esposas: Policía, Manos, Detener, Metal
+Espada: Caballero, Luchar, Afilada, Pirata
+Escudo: Proteger, Caballero, Espada, Capitán América
+Arco: Flecha, Disparar, Cuerda, Indio
+Flecha: Arco, Punta, Disparar, Dirección
+Tesoro: Pirata, Cofre, Oro, Enterrado
+Oro: Metal, Amarillo, Anillo, Valioso
+Diamante: Joya, Caro, Brillar, Anillo
+Bomba: Explotar, Mecha, Ruido, Peligro
+Imán: Nevera, Atraer, Metal, Pegar
+Lupa: Aumentar, Detective, Cristal, Ver
+Paracaidista: Saltar, Avión, Caer, Aire
+Pasta de dientes: Tubo, Cepillo, Menta, Boca
+Flotador: Agua, Piscina, Nadar, Inflar
+Gafas de sol: Ojos, Oscuras, Verano, Playa
+Crema solar: Piel, Playa, Quemarse, Proteger
+Abanico: Aire, Calor, Mano, Sevilla
+Charco: Lluvia, Agua, Saltar, Botas
+Gota: Agua, Lluvia, Caer, Pequeña
+Cascada: Agua, Caer, Río, Alta
+Pozo: Agua, Cubo, Hondo, Deseo
+Molino: Viento, Aspas, Harina, Quijote
+Espantapájaros: Campo, Cuervos, Paja, Maíz
+Nido: Pájaro, Huevos, Ramas, Árbol
+Pluma: Ave, Ligera, Escribir, Volar
+Cola: Animal, Detrás, Fila, Mover
+Garra: Uñas, Águila, León, Afilada
+Jaula: Pájaro, Barrotes, Encerrar, Zoo
+Pecera: Pez, Agua, Cristal, Redonda
+Correa: Perro, Pasear, Collar, Atar
+Establo: Caballo, Paja, Dormir, Animales
+Siete: Número, Seis, Ocho, Enanitos
+Amarillo: Color, Sol, Limón, Plátano
+Azul: Color, Cielo, Mar, Pitufo
+Verde: Color, Hierba, Semáforo, Rana
+Rojo: Color, Sangre, Tomate, Parar
+Negro: Color, Oscuro, Noche, Blanco
+Círculo: Redondo, Forma, Compás, Rueda
+Triángulo: Tres, Lados, Forma, Pirámide
+Nombre: Llamarse, Apellido, Persona, Documento
+Letra: Alfabeto, Escribir, Abecedario, Palabra
+Abecedario: Letras, Orden, Zeta, Aprender
+Pregunta: Respuesta, Duda, Signo, Examen
+Secreto: Contar, Callar, Nadie, Susurrar
+Mentira: Verdad, Pinocho, Engañar, Falso
+Chiste: Reír, Contar, Gracioso, Jaimito
+Grito: Voz, Fuerte, Susto, Boca
+Susurro: Voz, Bajito, Oído, Secreto
+Despedida: Adiós, Irse, Mano, Triste
+Perdón: Disculpa, Sentir, Error, Pedir
+Trampolín: Saltar, Piscina, Rebotar, Tabla
+Picnic: Campo, Manta, Cesta, Comer
+Viaje: Maleta, Avión, Lejos, Vacaciones
+Tienda de campaña: Dormir, Montaña, Acampar, Tela
+Saco de dormir: Acampar, Cremallera, Noche, Suelo
+Cantimplora: Agua, Beber, Excursión, Tapón
+Sacapuntas: Lápiz, Punta, Girar, Afilar
+Grapadora: Papel, Unir, Metal, Oficina
+Papelera: Tirar, Basura, Cubo, Clase
+Papel: Escribir, Hoja, Blanco, Árbol
+Servilleta: Boca, Limpiar, Mesa, Papel
+Mantel: Mesa, Tela, Comer, Cubrir
+Delantal: Cocinar, Manchar, Cintura, Cocinero
+Batidora: Triturar, Cocina, Ruido, Mezclar
+Pajita: Beber, Vaso, Tubo, Chupar
+Ensaimada: Mallorca, Dulce, Espiral, Azúcar
+Empanada: Masa, Relleno, Atún, Horno
+Lentejas: Cuchara, Hierro, Legumbre, Plato
+Garbanzo: Cocido, Legumbre, Hummus, Redondo
+Gambas: Mar, Pelar, Marisco, Rosa
+Calamar: Anillas, Mar, Bocadillo, Tentáculos
+Sardina: Lata, Pez, Espeto, Mar
+Atún: Lata, Pez, Ensalada, Mar
+Filete: Carne, Vaca, Patatas, Plancha
 
 [media]
 Vacaciones: Viajar, Descansar, Verano, Trabajo, Agosto
@@ -206,6 +706,506 @@ Sandía: Fruta, Verano, Roja, Pepitas, Verde
 Limón: Ácido, Amarillo, Fruta, Zumo, Agrio
 Palomitas: Maíz, Cine, Explotar, Sal, Microondas
 Barbacoa: Carne, Parrilla, Brasas, Asar, Humo
+Gazpacho: Tomate, Frío, Verano, Andalucía, Pepino
+Cocido: Garbanzos, Madrid, Caldero, Invierno, Sopa
+Fabada: Asturias, Alubias, Chorizo, Morcilla, Plato
+Sushi: Japón, Arroz, Pescado, Crudo, Palillos
+Kebab: Turco, Carne, Pan, Salsa, Noche
+Taco: México, Tortilla, Carne, Picante, Maíz
+Guacamole: Aguacate, México, Nachos, Verde, Limón
+Aguacate: Verde, Hueso, Tostada, Guacamole, Fruta
+Lasaña: Italia, Capas, Pasta, Carne, Horno
+Risotto: Arroz, Italia, Setas, Cremoso, Queso
+Fondue: Queso, Suiza, Pan, Mojar, Derretido
+Crepe: Francia, Nutella, Fina, Masa, Doblar
+Gofre: Bélgica, Cuadros, Nata, Chocolate, Dulce
+Tiramisú: Italia, Café, Postre, Bizcocho, Mascarpone
+Brownie: Chocolate, Nueces, Postre, Cuadrado, Helado
+Donut: Agujero, Rosquilla, Dulce, Homer, Glaseado
+Roscón: Reyes, Haba, Nata, Enero, Figurita
+Polvorón: Navidad, Deshacer, Dulce, Boca, Estepa
+Torrija: Semana Santa, Pan, Leche, Canela, Azúcar
+Horchata: Valencia, Chufa, Bebida, Fartons, Verano
+Sangría: Vino, Fruta, Verano, Jarra, Turistas
+Mojito: Menta, Ron, Cóctel, Hielo, Cuba
+Cóctel: Bebida, Alcohol, Mezclar, Copa, Barman
+Champán: Burbujas, Corcho, Brindar, Nochevieja, Francia
+Tapa: Bar, Caña, Pequeña, España, Aperitivo
+Mostaza: Amarilla, Salsa, Picante, Perrito, Dijon
+Vinagre: Ensalada, Ácido, Aceite, Agrio, Módena
+Pimienta: Sal, Negra, Picar, Especia, Estornudar
+Canela: Especia, Arroz con leche, Rama, Marrón, Dulce
+Azafrán: Amarillo, Paella, Especia, Caro, Flor
+Guindilla: Picar, Roja, Boca, Pequeña, Fuego
+Berenjena: Morada, Verdura, Rebozar, Huerto, Alargada
+Calabacín: Verde, Crema, Verdura, Alargado, Tortilla
+Espinaca: Popeye, Verde, Hierro, Hojas, Verdura
+Brócoli: Verde, Árbol, Verdura, Sano, Cocer
+Coliflor: Blanca, Verdura, Oler, Cocer, Bechamel
+Alcachofa: Corazón, Hojas, Verdura, Verde, Capas
+Espárrago: Blanco, Verde, Navarra, Verdura, Alargado
+Mejillón: Concha, Naranja, Vapor, Negro, Marisco
+Langosta: Marisco, Caro, Pinzas, Roja, Mar
+Ostra: Perla, Concha, Marisco, Limón, Cruda
+Salmón: Rosa, Ahumado, Río, Pescado, Noruega
+Bacalao: Sal, Pescado, Cuaresma, Noruega, Pilpil
+Anchoa: Salada, Cantábrico, Lata, Pescado, Pizza
+Granizado: Hielo, Limón, Pajita, Verano, Café
+Batido: Leche, Fruta, Chocolate, Mezclar, Beber
+Infusión: Manzanilla, Caliente, Té, Bolsita, Hierbas
+Capuchino: Espuma, Café, Italia, Leche, Taza
+Menú del día: Primero, Segundo, Postre, Restaurante, Barato
+Buffet: Libre, Hotel, Servirse, Plato, Comer
+Propina: Camarero, Dinero, Dejar, Extra, Cuenta
+Reserva: Mesa, Restaurante, Llamar, Hotel, Guardar
+Receta: Cocina, Ingredientes, Pasos, Plato, Médico
+Aparcamiento: Coche, Plaza, Dejar, Parking, Buscar
+Rotonda: Girar, Coches, Redonda, Ceder, Salida
+Autopista: Peaje, Coches, Rápido, Carriles, Carretera
+Peaje: Pagar, Autopista, Barrera, Coche, Cabina
+Multa: Policía, Pagar, Aparcar, Velocidad, Infracción
+Radar: Velocidad, Multa, Foto, Carretera, Barco
+Grúa: Coche, Levantar, Construcción, Remolcar, Avería
+Carnet de conducir: Coche, Examen, Autoescuela, Dieciocho, Permiso
+Autoescuela: Conducir, Examen, Profesor, Coche, Aprender
+Semana Santa: Procesión, Sevilla, Pasos, Abril, Vacaciones
+Cinturón de seguridad: Coche, Abrochar, Accidente, Proteger, Asiento
+Matrícula: Coche, Números, Letras, Placa, Universidad
+Taller: Mecánico, Coche, Arreglar, Herramientas, Grasa
+Caravana: Viajar, Camping, Coche, Dormir, Remolque
+Crucero: Barco, Vacaciones, Mar, Camarotes, Puertos
+Velero: Viento, Barco, Mar, Navegar, Mástil
+Yate: Lujo, Barco, Rico, Mar, Cubierta
+Ancla: Barco, Fondo, Pesada, Marinero, Echar
+Puerto: Barcos, Muelle, Mar, Pescadores, Atracar
+Andén: Tren, Esperar, Estación, Vía, Metro
+Azafata: Avión, Pasajeros, Servir, Uniforme, Volar
+Turbulencias: Avión, Moverse, Aire, Miedo, Cinturón
+Turista: Viajar, Cámara, Visitar, Extranjero, Mapa
+Guía turístico: Explicar, Grupo, Monumentos, Paraguas, Ciudad
+Postal: Viaje, Enviar, Foto, Sello, Recuerdo
+Recuerdo: Viaje, Imán, Memoria, Pasado, Comprar
+Aduana: Frontera, Maletas, Declarar, País, Policía
+Frontera: País, Cruzar, Línea, Pasaporte, Separar
+Torre Eiffel: París, Hierro, Francia, Alta, Símbolo
+Coliseo: Roma, Gladiadores, Italia, Ruinas, León
+Sagrada Familia: Barcelona, Gaudí, Iglesia, Torres, Terminar
+Alhambra: Granada, Nazaríes, Leones, Palacio, Andalucía
+Estatua de la Libertad: Nueva York, Antorcha, Verde, Corona, América
+Rascacielos: Alto, Edificio, Ciudad, Nueva York, Plantas
+Monumento: Visitar, Histórico, Turistas, Ciudad, Estatua
+Estatua: Piedra, Quieta, Escultura, Museo, Plaza
+Escultura: Piedra, Arte, Tallar, Museo, Mármol
+Cementerio: Muertos, Tumbas, Flores, Enterrar, Cruz
+Ayuntamiento: Alcalde, Plaza, Ciudad, Edificio, Pleno
+Alcalde: Ciudad, Ayuntamiento, Elegir, Político, Vara
+Mercadillo: Puestos, Ropa, Barato, Calle, Domingo
+Rebajas: Descuento, Enero, Ropa, Comprar, Precio
+Probador: Ropa, Tienda, Espejo, Cortina, Talla
+Talla: Ropa, Grande, Pequeña, Medir, Número
+Escaparate: Tienda, Cristal, Mirar, Maniquí, Calle
+Maniquí: Ropa, Tienda, Quieto, Muñeco, Escaparate
+Factura: Pagar, Luz, Mes, Papel, Cobrar
+Cajero automático: Dinero, Sacar, Banco, Tarjeta, Clave
+Tarjeta de crédito: Pagar, Banco, Plástico, Compras, Número
+Lotería: Navidad, Número, Premio, Suerte, Gordo
+Bingo: Cartón, Números, Línea, Cantar, Bolas
+Casino: Ruleta, Apostar, Las Vegas, Fichas, Juego
+Ruleta: Casino, Girar, Rojo, Negro, Bola
+Póker: Cartas, Farol, Apostar, Escalera, Fichas
+Mus: Cartas, Vasco, Órdago, Señas, Pareja
+Billar: Bolas, Taco, Mesa, Agujeros, Bar
+Dardos: Diana, Lanzar, Punta, Bar, Puntería
+Bolos: Bola, Tirar, Pleno, Zapatos, Pista
+Futbolín: Muñecos, Bar, Girar, Gol, Bola
+Monopoly: Comprar, Calles, Dinero, Cárcel, Tablero
+Ahorcado: Letras, Adivinar, Palabra, Dibujo, Cuerda
+Tres en raya: Cruz, Círculo, Línea, Juego, Nueve
+Sala de escape: Encerrados, Pistas, Salir, Equipo, Hora
+Petanca: Bolas, Jubilados, Metal, Parque, Lanzar
+Golf: Palo, Hoyo, Césped, Bola, Tiger Woods
+Ciclismo: Bicicleta, Tour, Pedalear, Maillot, Etapa
+Voleibol: Red, Playa, Pelota, Saque, Manos
+Balonmano: Portería, Mano, Lanzar, Equipo, Pelota
+Rugby: Ovalado, Melé, Placaje, Ensayo, Equipo
+Béisbol: Bate, Guante, Pelota, Bases, Americano
+Karate: Cinturón, Japón, Golpe, Kimono, Pelea
+Esgrima: Espada, Máscara, Blanco, Tocar, Duelo
+Atletismo: Correr, Pista, Saltar, Vallas, Deporte
+Escalada: Montaña, Cuerda, Pared, Subir, Arnés
+Senderismo: Andar, Montaña, Botas, Ruta, Naturaleza
+Buceo: Agua, Oxígeno, Peces, Mar, Profundo
+Windsurf: Vela, Viento, Tabla, Mar, Tarifa
+Snowboard: Nieve, Tabla, Montaña, Bajar, Pies
+Patinaje: Hielo, Cuchillas, Deslizarse, Girar, Pista
+Hípica: Caballo, Saltar, Montar, Jinete, Obstáculos
+Yoga: Posturas, Relajación, Esterilla, India, Estirar
+Zumba: Bailar, Gimnasio, Música, Latina, Clase
+Sentadilla: Piernas, Bajar, Gimnasio, Rodillas, Ejercicio
+Flexiones: Brazos, Suelo, Pecho, Ejercicio, Subir
+Abdominales: Barriga, Tableta, Ejercicio, Tumbado, Músculos
+Agujetas: Dolor, Músculos, Ejercicio, Después, Deporte
+Pesas: Gimnasio, Levantar, Músculos, Hierro, Kilos
+Entrenador: Equipo, Banquillo, Deporte, Táctica, Partido
+Penalti: Fútbol, Once metros, Portero, Falta, Lanzar
+Fuera de juego: Fútbol, Línea, Árbitro, Delantero, Posición
+Tarjeta roja: Expulsar, Árbitro, Fútbol, Amarilla, Falta
+Prórroga: Partido, Empate, Minutos, Extra, Final
+Estadio: Fútbol, Gradas, Partido, Público, Césped
+Afición: Equipo, Cantar, Estadio, Hinchas, Animar
+Podio: Primero, Medallas, Tres, Subir, Ganadores
+Récord: Batir, Mejor, Guinness, Marca, Superar
+Antorcha: Fuego, Olímpica, Mano, Llevar, Luz
+Violonchelo: Cuerdas, Grande, Arco, Sentado, Instrumento
+Arpa: Cuerdas, Ángel, Instrumento, Grande, Dedos
+Saxofón: Jazz, Soplar, Instrumento, Metal, Lisa Simpson
+Armónica: Boca, Soplar, Blues, Pequeña, Vaquero
+Acordeón: Fuelle, Teclas, Apretar, Francia, Instrumento
+Castañuelas: Flamenco, Manos, Madera, Sonar, Sevillanas
+Pandereta: Navidad, Golpear, Sonar, Villancico, Redonda
+Gaita: Escocia, Soplar, Galicia, Bolsa, Falda
+Flamenco: Baile, Andalucía, Guitarra, Palmas, Rosa
+Tango: Argentina, Baile, Pareja, Sensual, Rosa
+Salsa: Bailar, Caribe, Pareja, Tomate, Latino
+Vals: Baile, Boda, Viena, Pareja, Girar
+Ballet: Puntas, Tutú, Danza, Clásico, Cisnes
+Rap: Rimas, Rápido, Hablar, Música, Ritmo
+Rock: Guitarra, Música, Duro, Banda, Años
+Ópera: Cantar, Teatro, Italiano, Soprano, Gorda
+Orquesta: Director, Instrumentos, Música, Clásica, Violines
+Coro: Cantar, Voces, Iglesia, Grupo, Niños
+Villancico: Navidad, Cantar, Belén, Campana, Noche de paz
+Reguetón: Perreo, Bailar, Música, Bad Bunny, Latino
+Pinchadiscos: Música, Discoteca, Mesa, Mezclar, Cabina
+Vinilo: Disco, Música, Antiguo, Negro, Aguja
+Festival: Conciertos, Verano, Música, Pulsera, Tiendas
+Escenario: Teatro, Actores, Concierto, Subir, Focos
+Autógrafo: Famoso, Firma, Boli, Pedir, Fan
+Alfombra roja: Famosos, Cine, Vestidos, Oscar, Fotos
+Oscar: Premio, Hollywood, Estatua, Película, Dorado
+Director de cine: Película, Acción, Silla, Actores, Dirigir
+Tráiler: Película, Corto, Avance, Anuncio, Estreno
+Anuncio: Televisión, Vender, Publicidad, Marca, Pausa
+Telediario: Noticias, Presentador, Tarde, Informar, Actualidad
+Periodista: Noticias, Entrevistar, Micrófono, Escribir, Prensa
+Reality: Concursantes, Cámaras, Casa, Expulsar, Televisión
+Concurso: Preguntas, Premio, Ganar, Presentador, Participar
+Documental: Animales, Naturaleza, Dos, Siesta, Narrador
+Cómic: Viñetas, Dibujos, Superhéroe, Leer, Bocadillo
+Poema: Versos, Rima, Amor, Escribir, Estrofa
+Novela: Libro, Leer, Capítulos, Historia, Escritor
+Escritor: Libro, Novela, Autor, Pluma, Historia
+Diccionario: Palabras, Significado, Libro, Buscar, Orden
+Enciclopedia: Saber, Libros, Tomos, Wikipedia, Consultar
+Diario: Escribir, Secreto, Día, Candado, Intimidad
+Agenda: Citas, Apuntar, Días, Teléfonos, Organizar
+Apuntes: Clase, Escribir, Estudiar, Cuaderno, Universidad
+Universidad: Estudiar, Carrera, Campus, Profesor, Título
+Chuleta: Examen, Copiar, Papel, Carne, Esconder
+Matemáticas: Números, Sumar, Asignatura, Calcular, Difícil
+Calculadora: Números, Sumar, Botones, Operación, Matemáticas
+Fracción: Mitad, Números, Dividir, Parte, Arriba
+Multiplicar: Tabla, Por, Números, Operación, Dos
+Laboratorio: Científico, Experimentos, Bata, Química, Tubos
+Experimento: Científico, Probar, Laboratorio, Química, Resultado
+Científico: Bata, Laboratorio, Descubrir, Investigar, Einstein
+Inventor: Crear, Idea, Edison, Máquina, Nuevo
+Imprenta: Gutenberg, Papel, Libros, Tinta, Copias
+Impresora: Papel, Tinta, Ordenador, Hojas, Oficina
+Fotocopia: Papel, Igual, Máquina, Documento, Copiar
+Escáner: Documento, Digital, Pasar, Máquina, Imagen
+Pantalla: Televisión, Ver, Móvil, Táctil, Cine
+Teclado: Letras, Ordenador, Dedos, Pulsar, Ratón
+Memoria USB: Archivos, Guardar, Pequeña, Ordenador, Pincho
+Virus informático: Ordenador, Programa, Infectar, Antivirus, Correo
+Correo basura: Email, Publicidad, Molesto, Bandeja, Spam
+Emoticono: Cara, Móvil, Mensaje, Amarilla, Sonrisa
+Nota de voz: Audio, WhatsApp, Escuchar, Grabar, Mensaje
+Videollamada: Cámara, Lejos, Ver, Móvil, Zoom
+Aplicación: Móvil, Descargar, Programa, Instalar, Icono
+Navegador GPS: Coche, Ruta, Satélite, Voz, Perderse
+Dron: Volar, Hélices, Mando, Cámara, Grabar
+Satélite: Espacio, Órbita, Luna, Señal, Girar
+Antena: Tejado, Señal, Televisión, Insecto, Radio
+Mando a distancia: Televisión, Botones, Canal, Pilas, Sofá
+Aire acondicionado: Frío, Calor, Verano, Mando, Grados
+Radiador: Calor, Pared, Agua, Invierno, Calefacción
+Termo: Café, Caliente, Conservar, Excursión, Agua
+Lavavajillas: Platos, Limpiar, Pastilla, Cocina, Máquina
+Tendedero: Ropa, Pinzas, Secar, Colgar, Mojada
+Pinza: Ropa, Tender, Cangrejo, Cejas, Pequeña
+Detergente: Ropa, Lavadora, Limpiar, Polvo, Espuma
+Lejía: Blanco, Limpiar, Desinfectar, Oler, Baño
+Estropajo: Platos, Fregar, Verde, Cocina, Rascar
+Recogedor: Escoba, Polvo, Barrer, Suelo, Pelusas
+Interruptor: Luz, Pared, Encender, Apagar, Dedo
+Mirilla: Puerta, Ojo, Ver, Agujero, Llamar
+Portero automático: Edificio, Llamar, Abrir, Piso, Voz
+Felpudo: Puerta, Pies, Entrada, Limpiarse, Bienvenido
+Perchero: Abrigos, Colgar, Entrada, Ganchos, Sombrero
+Mecedora: Abuela, Silla, Balancear, Madera, Adelante
+Hamaca: Colgada, Tumbarse, Playa, Balancear, Siesta
+Litera: Dormir, Arriba, Abajo, Dos, Hermanos
+Colchón: Cama, Dormir, Blando, Muelles, Tumbarse
+Edredón: Cama, Plumas, Frío, Cubrir, Invierno
+Mesilla de noche: Cama, Lámpara, Cajón, Dormitorio, Libro
+Cajón: Abrir, Guardar, Mesa, Cubiertos, Mueble
+Estantería: Libros, Pared, Baldas, Madera, Mueble
+Trastero: Guardar, Cosas, Viejas, Sótano, Cajas
+Sótano: Abajo, Casa, Oscuro, Escaleras, Subterráneo
+Ático: Arriba, Último, Piso, Terraza, Edificio
+Terraza: Bar, Aire libre, Sol, Casa, Mesas
+Alquiler: Piso, Mes, Pagar, Casero, Vivir
+Comunidad de vecinos: Edificio, Reunión, Presidente, Portal, Derrama
+Ikea: Muebles, Sueco, Montar, Albóndigas, Tornillos
+Caja de herramientas: Martillo, Destornillador, Arreglar, Metal, Llevar
+Destornillador: Tornillo, Girar, Herramienta, Estrella, Plano
+Taladro: Agujero, Pared, Ruido, Broca, Herramienta
+Cemento: Obra, Gris, Construir, Secar, Agua
+Obra: Construir, Casco, Albañil, Ruido, Teatro
+Albañil: Construir, Ladrillos, Obra, Cemento, Casa
+Arquitecto: Edificios, Planos, Diseñar, Casa, Construir
+Plano: Casa, Dibujo, Arquitecto, Mapa, Liso
+Agricultor: Campo, Tractor, Cosecha, Tierra, Plantar
+Cosecha: Recoger, Campo, Trigo, Fruto, Agricultor
+Vendimia: Uva, Recoger, Vino, Septiembre, Viña
+Invernadero: Plantas, Plástico, Calor, Cristal, Cultivar
+Regadera: Agua, Plantas, Jardín, Echar, Flores
+Manguera: Agua, Jardín, Bombero, Larga, Regar
+Cortacésped: Hierba, Jardín, Ruido, Máquina, Cuchillas
+Piscina hinchable: Agua, Niños, Verano, Aire, Jardín
+Barbero: Afeitar, Pelo, Cuchilla, Peluquería, Bigote
+Modelo: Pasarela, Guapa, Ropa, Desfilar, Fotos
+Desfile: Moda, Militar, Pasar, Calle, Marchar
+Sastre: Traje, Medida, Coser, Tela, Aguja
+Aguja: Coser, Hilo, Pinchar, Ojo, Pajar
+Dedal: Coser, Dedo, Aguja, Proteger, Metal
+Máquina de coser: Hilo, Aguja, Tela, Pedal, Ropa
+Ganchillo: Lana, Tejer, Abuela, Aguja, Punto
+Uniforme: Colegio, Igual, Policía, Trabajo, Ropa
+Esmoquin: Elegante, Pajarita, Negro, Gala, Hombre
+Pajarita: Cuello, Esmoquin, Lazo, Elegante, Papel
+Tirantes: Pantalón, Hombros, Elástico, Sujetar, Payaso
+Chaleco: Mangas, Traje, Antibalas, Salvavidas, Ropa
+Chubasquero: Lluvia, Plástico, Mojarse, Capucha, Amarillo
+Capucha: Cabeza, Sudadera, Lluvia, Cubrir, Robin
+Sudadera: Capucha, Deporte, Algodón, Cómoda, Mangas
+Chándal: Deporte, Cómodo, Gimnasia, Pantalón, Colegio
+Bikini: Playa, Dos, Piezas, Verano, Mujer
+Sujetador: Pecho, Mujer, Ropa interior, Aros, Tirantes
+Calzoncillos: Hombre, Ropa interior, Bóxer, Debajo, Pantalón
+Medias: Piernas, Finas, Mujer, Nylon, Carrera
+Velo: Novia, Cara, Boda, Cubrir, Blanco
+Ramo: Flores, Novia, Lanzar, Regalar, Boda
+Luna de miel: Boda, Viaje, Novios, Después, Playa
+Despedida de soltera: Boda, Amigas, Fiesta, Novia, Antes
+Aniversario: Años, Celebrar, Pareja, Fecha, Boda
+Bautizo: Bebé, Agua, Iglesia, Padrino, Cura
+Comunión: Iglesia, Niño, Vestido, Mayo, Hostia
+Padrino: Bautizo, Boda, Ahijado, Mafia, Película
+Suegra: Nuera, Madre, Marido, Familia, Chistes
+Cuñado: Hermana, Familia, Listillo, Marido, Cena
+Gemelos: Iguales, Hermanos, Dos, Nacer, Parecidos
+Embarazo: Nueve, Bebé, Barriga, Mujer, Meses
+Parto: Nacer, Bebé, Madre, Hospital, Empujar
+Guardería: Niños, Pequeños, Padres, Cuidar, Dejar
+Triciclo: Tres, Ruedas, Niño, Pedales, Pequeño
+Carrito de bebé: Empujar, Ruedas, Pasear, Parque, Niño
+Sonajero: Bebé, Ruido, Agitar, Juguete, Mano
+Casa de muñecas: Juguete, Miniatura, Niña, Muebles, Pequeña
+Lego: Piezas, Construir, Encajar, Colores, Pisar
+Scalextric: Coches, Pista, Carreras, Juguete, Mando
+Comba: Saltar, Cuerda, Niñas, Patio, Cantar
+Rayuela: Saltar, Números, Suelo, Tiza, Pata coja
+Gallinita ciega: Ojos, Tapados, Buscar, Juego, Tocar
+Piñata: Palo, Caramelos, Golpear, Cumpleaños, Colgar
+Matasuegras: Soplar, Fiesta, Ruido, Nochevieja, Enrollado
+Confeti: Papelitos, Fiesta, Lanzar, Colores, Celebrar
+Serpentina: Papel, Fiesta, Lanzar, Enrollada, Carnaval
+Nochevieja: Uvas, Campanadas, Diciembre, Doce, Fiesta
+Campanadas: Doce, Uvas, Reloj, Nochevieja, Puerta del Sol
+Halloween: Calabaza, Disfraz, Octubre, Truco, Miedo
+San Valentín: Amor, Febrero, Pareja, Rosas, Cupido
+Sanfermines: Toros, Pamplona, Correr, Julio, Pañuelo
+Fallas: Valencia, Quemar, Marzo, Muñecos, Petardos
+Feria de Abril: Sevilla, Casetas, Farolillos, Rebujito, Flamenca
+Romería: Virgen, Carretas, Rocío, Campo, Camino
+Procesión: Semana Santa, Virgen, Paso, Costaleros, Calle
+Verbena: Fiesta, Pueblo, Verano, Bailar, Orquesta
+Petardo: Ruido, Mecha, Explotar, Fallas, Pólvora
+Belén: Navidad, Figuras, Pastores, Niño Jesús, Portal
+Espumillón: Navidad, Árbol, Brillante, Adorno, Colgar
+Aguinaldo: Navidad, Dinero, Niños, Cantar, Pedir
+Elfo: Navidad, Orejas, Pequeño, Ayudante, Legolas
+Unicornio: Cuerno, Caballo, Arcoíris, Mágico, Blanco
+Duende: Pequeño, Verde, Bosque, Irlanda, Travieso
+Hombre lobo: Luna llena, Transformarse, Pelo, Aullar, Monstruo
+Zombi: Muerto, Cerebro, Andar, Morder, Viviente
+Bola de cristal: Futuro, Adivina, Ver, Bruja, Redonda
+Varita: Magia, Mago, Hada, Harry Potter, Palo
+Poción: Bruja, Beber, Mágica, Caldero, Hechizo
+Genio de la lámpara: Deseos, Aladino, Tres, Frotar, Azul
+Cofre: Tesoro, Pirata, Abrir, Oro, Cerradura
+Parche: Pirata, Ojo, Pantalón, Tapar, Rodillera
+Isla desierta: Náufrago, Palmera, Solo, Mar, Llevarías
+Náufrago: Isla, Barco, Solo, Balón, Rescatar
+Mensaje en una botella: Mar, Papel, Náufrago, Corcho, Lanzar
+Sheriff: Estrella, Vaquero, Oeste, Ley, Pistola
+Vaquero: Oeste, Caballo, Sombrero, Pantalón, Lazo
+Espía: Secreto, Agente, Bond, Escuchar, Misión
+Sospechoso: Crimen, Policía, Culpable, Investigar, Raro
+Huella dactilar: Dedo, Policía, Única, Identificar, Tinta
+Interrogatorio: Policía, Preguntas, Sospechoso, Confesar, Lámpara
+Atraco: Banco, Robar, Pistola, Ladrones, Dinero
+Rehén: Secuestro, Ladrón, Liberar, Atar, Atraco
+Guardaespaldas: Famoso, Proteger, Gafas, Fuerte, Seguridad
+Cámara de seguridad: Vigilar, Grabar, Tienda, Robo, Techo
+Alarma: Sonar, Ladrón, Casa, Despertar, Fuego
+Candado: Cerrar, Llave, Bicicleta, Metal, Combinación
+Caja fuerte: Dinero, Combinación, Abrir, Banco, Robar
+Extintor: Fuego, Rojo, Apagar, Espuma, Pared
+Salida de emergencia: Puerta, Verde, Incendio, Escapar, Cine
+Socorrista: Piscina, Playa, Silbato, Salvar, Ahogarse
+Salvavidas: Barco, Agua, Flotar, Naranja, Ahogarse
+Botiquín: Tiritas, Vendas, Cruz, Primeros auxilios, Medicinas
+Venda: Herida, Enrollar, Momia, Blanca, Brazo
+Escayola: Romperse, Hueso, Brazo, Firmar, Blanco
+Muletas: Andar, Pierna, Rota, Apoyarse, Palos
+Silla de ruedas: Sentarse, Andar, Hospital, Empujar, Discapacidad
+Radiografía: Huesos, Hospital, Rayos, Negro, Ver
+Quirófano: Operar, Hospital, Cirujano, Anestesia, Bisturí
+Cirujano: Operar, Quirófano, Bisturí, Médico, Mascarilla
+Inyección: Aguja, Pinchar, Médico, Culo, Vacuna
+Oculista: Ojos, Gafas, Letras, Médico, Ver
+Lentillas: Ojos, Gafas, Ver, Líquido, Poner
+Aparato dental: Dientes, Hierros, Sonrisa, Boca, Adolescente
+Muela del juicio: Dentista, Sacar, Dolor, Última, Boca
+Hilo dental: Dientes, Limpiar, Entre, Boca, Baño
+Gripe: Fiebre, Cama, Invierno, Virus, Tos
+Resfriado: Mocos, Estornudar, Frío, Pañuelo, Garganta
+Varicela: Granos, Picar, Niños, Rojos, Enfermedad
+Piojos: Cabeza, Pelo, Picar, Colegio, Rascarse
+Grano: Cara, Adolescente, Reventar, Rojo, Arroz
+Verruga: Piel, Bruja, Bulto, Pie, Nariz
+Pecas: Cara, Pelirrojo, Puntos, Piel, Sol
+Arruga: Piel, Vieja, Plancha, Cara, Edad
+Canas: Pelo, Blanco, Edad, Tinte, Viejo
+Calvo: Pelo, Cabeza, Brillante, Hombre, Bola
+Peluca: Pelo, Falso, Cabeza, Calvo, Disfraz
+Flequillo: Frente, Pelo, Cortar, Delante, Peinado
+Trenza: Pelo, Tres, Peinado, Larga, Cruzar
+Coleta: Pelo, Goma, Atar, Caballo, Peinado
+Gomina: Pelo, Fijar, Peinado, Brillante, Bote
+Rizos: Pelo, Liso, Ondas, Peinado, Enroscado
+Perfume: Oler, Frasco, Cuello, Regalo, Francia
+Desodorante: Axila, Oler, Sudor, Spray, Cuerpo
+Depilación: Pelos, Cera, Piernas, Dolor, Cuchilla
+Manicura: Uñas, Manos, Pintar, Esmalte, Salón
+Masaje: Espalda, Manos, Relajar, Aceite, Dolor
+Sauna: Calor, Vapor, Sudar, Finlandia, Madera
+Balneario: Aguas, Relajarse, Termal, Spa, Salud
+Jacuzzi: Burbujas, Agua, Caliente, Relajarse, Hotel
+Quemadura: Fuego, Piel, Sol, Roja, Dolor
+Insolación: Sol, Cabeza, Calor, Playa, Mareo
+Ola de calor: Verano, Temperatura, Sudar, Sol, Grados
+Granizo: Hielo, Caer, Bolas, Tormenta, Coche
+Copo de nieve: Blanco, Invierno, Frío, Caer, Único
+Iceberg: Hielo, Titanic, Mar, Punta, Flotar
+Iglú: Hielo, Esquimal, Casa, Nieve, Polo
+Esquimal: Iglú, Frío, Nieve, Pesca, Beso
+Avalancha: Nieve, Montaña, Caer, Esquiar, Enterrar
+Glaciar: Hielo, Montaña, Derretirse, Argentina, Frío
+Oasis: Desierto, Agua, Palmeras, Camellos, Sed
+Duna: Arena, Desierto, Montaña, Viento, Playa
+Acantilado: Mar, Alto, Caer, Rocas, Borde
+Península: Tierra, Agua, Ibérica, Rodeada, Mar
+Archipiélago: Islas, Canarias, Conjunto, Mar, Baleares
+Catarata: Agua, Niágara, Caer, Ojo, Río
+Pantano: Agua, Cocodrilo, Barro, Shrek, Embalse
+Presa: Agua, Río, Muro, Electricidad, Cazador
+Manantial: Agua, Nacer, Montaña, Pura, Fuente
+Seta: Bosque, Venenosa, Sombrero, Otoño, Recoger
+Bellota: Roble, Cerdo, Ardilla, Jamón, Encina
+Trébol: Cuatro, Suerte, Verde, Hojas, Irlanda
+Margarita: Pétalos, Quiere, Blanca, Amarilla, Flor
+Amapola: Roja, Campo, Flor, Primavera, Silvestre
+Tulipán: Holanda, Flor, Colores, Bulbo, Primavera
+Orquídea: Flor, Maceta, Elegante, Regar, Regalo
+Lavanda: Morada, Oler, Provenza, Flor, Armario
+Bonsái: Árbol, Pequeño, Japón, Maceta, Podar
+Pino: Árbol, Piña, Navidad, Agujas, Verde
+Olivo: Aceite, Aceituna, Árbol, Jaén, Campo
+Bambú: Panda, China, Caña, Verde, Planta
+Hiedra: Pared, Trepar, Verde, Planta, Hojas
+Ortiga: Picar, Planta, Tocar, Campo, Roncha
+Planta carnívora: Moscas, Comer, Boca, Verde, Atrapar
+Gorila: Mono, Grande, Pecho, King Kong, Negro
+Chimpancé: Mono, Listo, Plátano, Selva, Humano
+Perezoso: Lento, Árbol, Dormir, Garras, Vago
+Foca: Mar, Pelota, Aletas, Hielo, Aplaudir
+Morsa: Colmillos, Bigotes, Mar, Hielo, Grande
+Nutria: Río, Nadar, Pelo, Manos, Piedra
+Castor: Dientes, Presa, Madera, Río, Cola
+Topo: Tierra, Ciego, Agujero, Excavar, Gafas
+Mofeta: Olor, Cola, Blanca, Negra, Apestar
+Jabalí: Monte, Cerdo, Colmillos, Obélix, Cazar
+Ciervo: Cuernos, Bosque, Bambi, Navidad, Saltar
+Lince: Ibérico, Orejas, Felino, Doñana, Vista
+Pantera: Negra, Rosa, Felino, Selva, Rápida
+Guepardo: Rápido, Manchas, Correr, Felino, África
+Hiena: Reír, África, Carroña, Rey León, Animal
+Buitre: Carroña, Ave, Muerto, Calvo, Círculos
+Halcón: Ave, Rapaz, Cetrería, Rápido, Garras
+Cuervo: Negro, Pájaro, Ojos, Poe, Graznar
+Gaviota: Mar, Pájaro, Playa, Blanca, Puerto
+Pavo real: Plumas, Cola, Colores, Ojos, Abanico
+Colibrí: Pequeño, Rápido, Flor, Alas, Pájaro
+Canario: Amarillo, Jaula, Cantar, Pájaro, Islas
+Golondrina: Primavera, Nido, Emigrar, Negra, Bécquer
+Pájaro carpintero: Pico, Madera, Árbol, Golpear, Agujero
+Lagartija: Cola, Pared, Sol, Pequeña, Reptil
+Iguana: Verde, Reptil, Escamas, Grande, Mascota
+Escorpión: Aguijón, Veneno, Cola, Desierto, Signo
+Avispa: Picar, Amarilla, Negra, Nido, Insecto
+Cucaracha: Asco, Cocina, Insecto, Pisar, Negra
+Luciérnaga: Luz, Noche, Insecto, Brillar, Bosque
+Saltamontes: Verde, Insecto, Patas, Brincar, Hierba
+Libélula: Alas, Insecto, Charca, Larga, Transparente
+Grillo: Noche, Verano, Insecto, Cantar, Pepito
+Caballito de mar: Pequeño, Agua, Cola, Macho, Pez
+Pez payaso: Nemo, Naranja, Anémona, Blanco, Rayas
+Piraña: Dientes, Río, Amazonas, Morder, Pez
+Coral: Mar, Arrecife, Rosa, Colores, Peces
+Esponja: Baño, Mar, Absorber, Bob, Amarilla
+Bocina: Coche, Ruido, Pitar, Claxon, Volante
+Silbato: Árbitro, Soplar, Pitar, Policía, Ruido
+Megáfono: Voz, Fuerte, Hablar, Manifestación, Altavoz
+Bastón: Andar, Viejo, Apoyarse, Palo, Madera
+Termita: Madera, Insecto, Comer, Hormiga, Muebles
+Cinta aislante: Cables, Negra, Pegar, Electricista, Rollo
+Celo: Pegar, Papel, Transparente, Regalos, Rollo
+Clip: Papel, Sujetar, Metal, Oficina, Doblado
+Chincheta: Pinchar, Corcho, Pared, Papel, Punta
+Cromo: Álbum, Fútbol, Pegar, Cambiar, Colección
+Kiosco: Periódicos, Chuches, Calle, Revistas, Comprar
+Chuches: Niños, Azúcar, Gominolas, Dientes, Bolsa
+Regaliz: Negro, Rojo, Chupar, Palo, Dulce
+Nata: Blanca, Montar, Fresas, Leche, Dulce
+Bizcocho: Horno, Esponjoso, Dulce, Harina, Yogur
+Levadura: Pan, Subir, Masa, Harina, Horno
+Rebozado: Huevo, Pan rallado, Freír, Pollo, Crujiente
+Freidora: Aceite, Patatas, Aire, Caliente, Cocina
+Olla exprés: Presión, Pitar, Vapor, Cocer, Rápido
+Abrelatas: Lata, Abrir, Girar, Cocina, Conserva
+Sacacorchos: Vino, Botella, Abrir, Corcho, Girar
+Rallador: Queso, Cocina, Zanahoria, Agujeros, Polvo
+Colador: Pasta, Agua, Agujeros, Cocina, Té
+Báscula: Peso, Kilos, Baño, Subirse, Dieta
+Dieta: Comer, Adelgazar, Peso, Verdura, Sano
+Vegetariano: Carne, Verdura, Comer, Animales, Plantas
+Comida rápida: Hamburguesa, McDonalds, Grasa, Barata, Esperar
+Pedido a domicilio: Repartidor, Casa, Comida, Moto, App
+Repartidor: Moto, Pizza, Paquete, Casa, Llevar
 
 [dificil]
 Nostalgia: Pasado, Recuerdo, Echar de menos, Tristeza, Antes, Añorar
@@ -310,31 +1310,512 @@ Metrónomo: Ritmo, Música, Tic tac, Tempo, Piano, Péndulo
 Camaleón: Color, Cambiar, Lagarto, Lengua, Camuflaje, Reptil
 
 # Sonidos (marco dorado): solo el nombre. Quien describe solo puede hacer sonidos, sin palabras.
-[sonidos]
-Tren
-Vaca
+Melancolía: Tristeza, Pasado, Otoño, Sentimiento, Pena, Recuerdo
+Empatía: Sentir, Otro, Lugar, Comprender, Ponerse, Emoción
+Envidia: Querer, Otro, Pecado, Celos, Verde, Desear
+Orgullo: Pecado, Sentir, Hijo, Prejuicio, Logro, Soberbia
+Vergüenza: Rojo, Ridículo, Cara, Público, Tímido, Ajena
+Remordimiento: Culpa, Conciencia, Malo, Arrepentirse, Sentir, Hacer
+Euforia: Alegría, Feliz, Extrema, Gritar, Emoción, Ganar
+Pereza: Pecado, Vago, Sofá, Ganas, Nada, Trabajar
+Avaricia: Dinero, Pecado, Romper, Saco, Rico, Tacaño
+Gula: Comer, Pecado, Mucho, Comida, Hambre, Exceso
+Lujuria: Pecado, Sexo, Deseo, Pasión, Carnal, Capital
+Paciencia: Esperar, Calma, Santo, Tiempo, Perder, Tranquilo
+Impaciencia: Esperar, Nervios, Prisa, Ya, Cola, Tiempo
+Optimismo: Vaso, Positivo, Lleno, Futuro, Bien, Actitud
+Pesimismo: Vaso, Negativo, Vacío, Futuro, Mal, Actitud
+Sarcasmo: Burla, Contrario, Humor, Tono, Decir, Ironía
+Hipocresía: Falso, Cara, Decir, Contrario, Dos, Fingir
+Lealtad: Fiel, Perro, Amigo, Traicionar, Confianza, Siempre
+Traición: Judas, Espalda, Confianza, Amigo, Puñalada, Infiel
+Venganza: Plato, Frío, Daño, Devolver, Justicia, Rencor
+Rencor: Perdonar, Odio, Guardar, Olvidar, Enfado, Pasado
+Valentía: Miedo, Héroe, León, Coraje, Atreverse, Peligro
+Cobardía: Miedo, Gallina, Huir, Valiente, Atreverse, Peligro
+Humildad: Modesto, Presumir, Sencillo, Virtud, Pobre, Orgullo
+Generosidad: Dar, Compartir, Regalar, Egoísta, Dinero, Ayudar
+Egoísmo: Yo, Compartir, Solo, Propio, Pensar, Otros
+Honestidad: Verdad, Sincero, Mentir, Decir, Confianza, Virtud
+Curiosidad: Gato, Saber, Matar, Preguntar, Descubrir, Interés
+Creatividad: Idea, Imaginación, Arte, Inventar, Original, Nueva
+Inspiración: Musa, Idea, Artista, Respirar, Crear, Escribir
+Intuición: Sexto, Sentido, Presentir, Corazonada, Saber, Razón
+Obsesión: Pensar, Siempre, Idea, Fija, Mente, Manía
+Adicción: Droga, Dejar, Dependencia, Tabaco, Enganchado, Vicio
+Autoestima: Quererse, Alta, Baja, Uno mismo, Confianza, Valorar
+Ansiedad: Nervios, Agobio, Respirar, Preocupación, Estrés, Pecho
+Estrés: Trabajo, Nervios, Agobio, Prisa, Cansancio, Presión
+Aburrimiento: Nada, Hacer, Divertido, Clase, Bostezar, Domingo
+Soledad: Solo, Nadie, Compañía, Triste, Aislado, Cien años
+Libertad: Estatua, Cárcel, Elegir, Derecho, Esclavo, Expresión
+Justicia: Balanza, Ciega, Juez, Ley, Derecho, Igualdad
+Igualdad: Derechos, Mismo, Hombres, Mujeres, Diferencia, Todos
+Felicidad: Contento, Sonrisa, Alegría, Triste, Buscar, Estado
+Destino: Escrito, Futuro, Viaje, Casualidad, Final, Suerte
+Casualidad: Suerte, Azar, Coincidir, Destino, Planeado, Encuentro
+Coincidencia: Casualidad, Igual, Mismo, Azar, Tiempo, Encontrarse
+Superstición: Gato negro, Escalera, Suerte, Martes, Espejo, Creer
+Milagro: Santo, Imposible, Agua, Jesús, Inexplicable, Fe
+Profecía: Futuro, Predecir, Nostradamus, Anunciar, Elegido, Cumplirse
+Eternidad: Siempre, Tiempo, Fin, Infinito, Muerte, Durar
+Infinito: Ocho, Tumbado, Fin, Número, Buzz Lightyear, Límite
+Existencia: Vida, Ser, Pensar, Filosofía, Vivir, Real
+Conciencia: Pepito Grillo, Voz, Mente, Culpa, Bien, Tranquila
+Subconsciente: Mente, Sueños, Freud, Oculto, Interior, Saber
+Personalidad: Carácter, Forma, Ser, Doble, Psicología, Único
+Filosofía: Pensar, Sócrates, Platón, Grecia, Vida, Asignatura
+Ética: Moral, Bien, Mal, Filosofía, Correcto, Valores
+Tabú: Hablar, Prohibido, Tema, Evitar, Sociedad, Juego
+Estereotipo: Grupo, Imagen, General, Rubia, Todos, Prejuicio
+Prejuicio: Orgullo, Juzgar, Antes, Conocer, Opinión, Racismo
+Rumor: Decir, Verdad, Cotilleo, Gente, Extender, Oír
+Cotilleo: Famosos, Vecina, Contar, Revista, Vida, Rumor
+Refrán: Dicho, Popular, Sabiduría, Frase, Madruga, Pájaro
+Trabalenguas: Tigres, Trigo, Difícil, Pronunciar, Rápido, Lengua
+Adivinanza: Acertar, Pregunta, Pista, Niños, Respuesta, Rima
+Acertijo: Pregunta, Resolver, Lógica, Esfinge, Respuesta, Enigma
+Palíndromo: Igual, Leer, Revés, Ana, Palabra, Derecha
+Sinónimo: Igual, Palabra, Significado, Contrario, Parecido, Lengua
+Antónimo: Contrario, Palabra, Opuesto, Significado, Igual, Lengua
+Onomatopeya: Sonido, Palabra, Imitar, Guau, Ruido, Cómic
+Eufemismo: Suave, Palabra, Decir, Feo, Sustituir, Fino
+Hipérbole: Exagerar, Figura, Literatura, Mucho, Recurso, Grande
+Metonimia: Figura, Retórica, Parte, Literatura, Sustituir, Nombre
+Adjetivo: Nombre, Calificar, Palabra, Sustantivo, Cualidad, Gramática
+Verbo: Acción, Conjugar, Tiempo, Palabra, Sujeto, Infinitivo
+Tilde: Acento, Encima, Letra, Raya, Aguda, Ortografía
+Diéresis: Puntos, Dos, Encima, Pingüino, U, Vergüenza
+Punto y coma: Signo, Frase, Pausa, Escribir, Texto, Vive
+Paréntesis: Signo, Abrir, Cerrar, Curvos, Texto, Aclaración
+Abreviatura: Corta, Palabra, Punto, Doctor, Reducir, Señor
+Jeroglífico: Egipto, Escritura, Símbolos, Descifrar, Dibujos, Piedra
+Braille: Ciegos, Puntos, Leer, Dedos, Relieve, Tacto
+Código morse: Puntos, Rayas, SOS, Telégrafo, Mensaje, Señal
+Lengua de signos: Sordos, Manos, Hablar, Gestos, Comunicar, Oír
+Esperanto: Idioma, Inventado, Universal, Mundo, Hablar, Lengua
+Latín: Roma, Lengua, Muerta, Cura, Antiguo, Declinaciones
+Dialecto: Lengua, Región, Hablar, Variante, Idioma, Acento
+Traductor: Idioma, Google, Lengua, Inglés, Pasar, Intérprete
+Subtítulos: Película, Leer, Abajo, Versión original, Letras, Idioma
+Doblaje: Voz, Película, Actor, Idioma, Original, Boca
+Guion: Película, Escribir, Actores, Diálogos, Historia, Raya
+Monólogo: Solo, Humor, Escenario, Hablar, Cómico, Micrófono
+Improvisación: Preparar, Teatro, Momento, Jazz, Inventar, Plan
+Tragedia: Drama, Griega, Muerte, Teatro, Triste, Romeo
+Comedia: Risa, Película, Humor, Teatro, Gracia, Género
+Desenlace: Final, Historia, Nudo, Planteamiento, Acabar, Resolver
+Protagonista: Principal, Película, Historia, Héroe, Personaje, Actor
+Antagonista: Malo, Villano, Héroe, Historia, Enemigo, Personaje
+Villano: Malo, Película, Héroe, Joker, Batman, Enemigo
+Cameo: Aparecer, Película, Famoso, Breve, Stan Lee, Papel
+Secuela: Segunda, Película, Parte, Continuación, Después, Saga
+Precuela: Antes, Película, Parte, Anterior, Historia, Saga
+Flashback: Pasado, Película, Atrás, Recuerdo, Escena, Tiempo
+Banda sonora: Película, Música, Canciones, Cine, John Williams, Titanic
+Efectos especiales: Película, Ordenador, Explosión, Cine, Falso, Croma
+Croma: Verde, Fondo, Pantalla, Televisión, Tela, Efectos
+Fotograma: Película, Imagen, Veinticuatro, Segundo, Cine, Tira
+Maquillaje permanente: Cejas, Tatuar, Siempre, Labios, Borrar, Cara
+Paparazzi: Famosos, Fotos, Perseguir, Cámara, Revista, Intimidad
+Pseudónimo: Nombre, Falso, Escritor, Firmar, Artístico, Ocultar
+Anonimato: Nombre, Desconocido, Identidad, Máscara, Oculto, Nadie
+Biografía: Vida, Persona, Libro, Escribir, Historia, Instagram
+Plagio: Copiar, Autor, Original, Robar, Canción, Derechos
+Derechos de autor: Canción, Copiar, Pagar, Propiedad, SGAE, Artista
+Patente: Invento, Registrar, Proteger, Derecho, Copiar, Oficina
+Prototipo: Primero, Modelo, Probar, Invento, Versión, Fabricar
+Best seller: Libro, Vender, Éxito, Más, Autor, Leer
+Surrealismo: Dalí, Arte, Sueños, Relojes, Pintura, Movimiento
+Cubismo: Picasso, Arte, Formas, Guernica, Pintura, Geometría
+Impresionismo: Monet, Arte, Pintura, Luz, Francia, Nenúfares
+Renacimiento: Leonardo, Italia, Arte, Época, Florencia, Edad Media
+Barroco: Arte, Recargado, Época, Velázquez, Oro, Estilo
+Gótico: Catedral, Arte, Oscuro, Notre Dame, Estilo, Negro
+Acuarela: Agua, Pintura, Papel, Pincel, Colores, Transparente
+Grafiti: Pared, Spray, Calle, Pintar, Banksy, Firma
+Mosaico: Piezas, Romano, Pequeñas, Suelo, Azulejos, Gaudí
+Vidriera: Iglesia, Cristal, Colores, Ventana, Catedral, Luz
+Autorretrato: Pintor, Uno mismo, Cuadro, Cara, Van Gogh, Selfie
+Bodegón: Cuadro, Frutas, Pintura, Mesa, Objetos, Naturaleza muerta
+Caricatura: Dibujo, Exagerar, Cara, Famoso, Feria, Humor
+Boceto: Dibujo, Lápiz, Rápido, Idea, Borrador, Previo
+Subasta: Pujar, Vender, Martillo, Arte, Precio, Ofrecer
+Coleccionista: Sellos, Guardar, Muchos, Monedas, Cromos, Reunir
+Antigüedad: Viejo, Valor, Mueble, Tienda, Siglo, Época
+Reliquia: Antigua, Santo, Iglesia, Valor, Hueso, Indiana Jones
+Feudalismo: Edad Media, Señor, Siervo, Castillo, Tierras, Vasallo
+Monarquía: Rey, Corona, Gobierno, República, País, Felipe
+República: Presidente, Rey, Gobierno, Francia, Segunda, Monarquía
+Dictadura: Franco, Poder, Uno, Democracia, Militar, Libertad
+Anarquía: Gobierno, Caos, Orden, Ley, Poder, Letra
+Comunismo: Marx, Rusia, Rojo, Hoz, Martillo, Igualdad
+Capitalismo: Dinero, Mercado, Empresa, Estados Unidos, Sistema, Consumo
+Revolución: Francesa, Pueblo, Cambio, Che Guevara, Industrial, Rebelión
+Golpe de Estado: Militares, Gobierno, Poder, Tejero, Derrocar, Tanques
+Parlamento: Diputados, Leyes, Votar, Políticos, Escaños, Congreso
+Senado: Cámara, Roma, Políticos, Congreso, César, Leyes
+Oposición: Gobierno, Funcionario, Examen, Plaza, Partido, Contra
+Funcionario: Estado, Plaza, Fijo, Examen, Ventanilla, Trabajo
+Ministro: Gobierno, Presidente, Cartera, Político, Primero, Educación
+Embajador: País, Representar, Extranjero, Ferrero Rocher, Diplomático, Consulado
+Diplomacia: Países, Negociar, Embajada, Tacto, Relaciones, Política
+Espionaje: Secreto, Agente, Bond, Guerra fría, Información, Vigilar
+Propaganda: Publicidad, Buzón, Política, Convencer, Cartel, Anunciar
+Censura: Prohibir, Tapar, Pitido, Libertad, Película, Dictadura
+Corrupción: Político, Dinero, Robar, Sobre, Ilegal, Soborno
+Soborno: Dinero, Pagar, Favor, Ilegal, Policía, Comprar
+Chantaje: Amenaza, Dinero, Secreto, Contar, Emocional, Pedir
+Referéndum: Votar, Sí, No, Pueblo, Pregunta, Consulta
+Encuesta: Preguntas, Opinión, Responder, Gente, Elecciones, Datos
+Censo: Población, Contar, Habitantes, Ciudad, Lista, Datos
+Impuesto: Pagar, Hacienda, Estado, IVA, Dinero, Renta
+Declaración de la renta: Hacienda, Pagar, Impuestos, Año, Devolver, Borrador
+Autónomo: Trabajar, Jefe, Cuota, Propio, Cuenta, Empresa
+Sindicato: Trabajadores, Huelga, Derechos, Defender, Laboral, Unión
+Nómina: Sueldo, Mes, Trabajo, Papel, Cobrar, Empresa
+Salario mínimo: Dinero, Trabajo, Menos, Cobrar, Ley, Mes
+Finiquito: Despido, Dinero, Trabajo, Irse, Empresa, Final
+Despido: Trabajo, Echar, Jefe, Calle, Empresa, Perder
+Ascenso: Subir, Trabajo, Puesto, Mejor, Jefe, Categoría
+Becario: Prácticas, Café, Joven, Empresa, Cobrar, Estudiante
+Networking: Contactos, Trabajo, Conocer, Profesional, Evento, Gente
+Emprendedor: Negocio, Crear, Idea, Riesgo, Joven, Dinero
+Startup: Empresa, Tecnología, Joven, Inversión, Idea, Crecer
+Accionista: Empresa, Bolsa, Parte, Invertir, Junta, Dividendos
+Bolsa de valores: Acciones, Wall Street, Invertir, Subir, Dinero, Ibex
+Criptomoneda: Bitcoin, Digital, Dinero, Invertir, Blockchain, Virtual
+Deuda: Deber, Dinero, Pagar, Préstamo, Banco, Moroso
+Préstamo: Banco, Dinero, Devolver, Intereses, Pedir, Dejar
+Interés: Banco, Porcentaje, Préstamo, Dinero, Curiosidad, Pagar
+Monopolio: Único, Empresa, Mercado, Competencia, Solo, Juego
+Oferta y demanda: Precio, Mercado, Economía, Comprar, Vender, Equilibrio
+Crisis: Económica, Mala, Pareja, Paro, Momento, Dinero
+Paro: Trabajo, Cobrar, Desempleo, Buscar, Cola, Oficina
+Quiebra: Empresa, Dinero, Cerrar, Arruinarse, Deudas, Negocio
+Estafa: Engañar, Dinero, Timo, Falso, Pirámide, Robar
+Trueque: Cambiar, Intercambio, Dinero, Objetos, Antiguo, Dar
+Contrabando: Ilegal, Frontera, Tabaco, Pasar, Mercancía, Aduana
+Mercado negro: Ilegal, Comprar, Vender, Órganos, Armas, Clandestino
+Globalización: Mundo, Países, Comercio, Internet, Conectado, Mundial
+Inmigración: País, Llegar, Extranjero, Papeles, Frontera, Mudarse
+Exilio: País, Expulsar, Fuera, Político, Volver, Huir
+Refugiado: Guerra, Huir, País, Asilo, Campo, Ayuda
+Esclavitud: Cadenas, Libertad, Trabajo, Dueño, Algodón, Lincoln
+Colonización: América, Conquistar, País, Tierras, Imperio, Indígenas
+Imperio: Romano, Emperador, Conquistar, Star Wars, Contraataca, Grande
+Guerra Fría: Rusia, Estados Unidos, Muro, Espías, Nuclear, Bloques
+Muro de Berlín: Alemania, Caer, Dividir, Pared, Comunismo, Oriental
+Tratado de paz: Guerra, Firmar, Acuerdo, Países, Terminar, Papel
+Trinchera: Guerra, Soldado, Excavar, Mundial, Barro, Refugio
+Catapulta: Lanzar, Piedras, Castillo, Asedio, Medieval, Arma
+Guillotina: Cabeza, Cortar, Francia, Revolución, María Antonieta, Papel
+Armadura: Caballero, Metal, Proteger, Iron Man, Medieval, Pesada
+Mosquetero: Todos, Uno, D'Artagnan, Espada, Francia, Tres
+Espartano: Grecia, Trescientos, Guerrero, Leónidas, Escudo, Termópilas
+Caballo de Troya: Madera, Griegos, Engaño, Soldados, Regalo, Virus
+Talón de Aquiles: Débil, Punto, Pie, Griego, Héroe, Flecha
+Caja de Pandora: Abrir, Males, Mito, Griega, Esperanza, Problemas
+Minotauro: Laberinto, Toro, Creta, Teseo, Monstruo, Mitad
+Medusa mitológica: Serpientes, Piedra, Mirar, Pelo, Perseo, Griega
+Cíclope: Ojo, Uno, Gigante, Ulises, Monstruo, Griego
+Centauro: Caballo, Hombre, Mitad, Mitología, Arco, Griego
+Ave fénix: Cenizas, Renacer, Fuego, Pájaro, Harry Potter, Mitología
+Olimpo: Dioses, Grecia, Zeus, Monte, Mitología, Griegos
+Cupido: Amor, Flechas, Alas, San Valentín, Arco, Ángel
+Atlántida: Hundida, Ciudad, Mar, Perdida, Continente, Mito
+Triángulo de las Bermudas: Desaparecer, Barcos, Aviones, Misterio, Mar, Atlántico
+Monstruo del lago Ness: Escocia, Agua, Foto, Cuello, Leyenda, Criatura
+Yeti: Nieve, Abominable, Himalaya, Hombre, Montaña, Pelo
+Extraterrestre: Planeta, Marciano, Nave, Verde, ET, Espacio
+Ovni: Volador, Platillo, Extraterrestre, Nave, Cielo, Identificar
+Abducción: Extraterrestres, Nave, Llevarse, Luz, Vaca, Secuestro
+Viaje en el tiempo: Pasado, Futuro, Máquina, DeLorean, Regresar, Reloj
+Universo paralelo: Otro, Dimensión, Realidad, Igual, Mundo, Física
+Big Bang: Universo, Explosión, Origen, Teoría, Serie, Sheldon
+Agujero de gusano: Espacio, Viajar, Atajo, Tiempo, Interstellar, Física
+Vía Láctea: Galaxia, Estrellas, Espacio, Leche, Espiral, Solar
+Galaxia: Estrellas, Vía Láctea, Espacio, Guardianes, Andrómeda, Universo
+Supernova: Estrella, Explotar, Espacio, Brillar, Morir, Luz
+Meteorito: Piedra, Espacio, Caer, Dinosaurios, Impacto, Cráter
+Cometa Halley: Cola, Espacio, Años, Setenta y seis, Pasar, Astro
+Año luz: Distancia, Espacio, Velocidad, Medir, Estrellas, Lejos
+Órbita: Planeta, Girar, Satélite, Espacio, Alrededor, Elipse
+Equinoccio: Día, Noche, Igual, Primavera, Otoño, Solsticio
+Solsticio: Verano, Invierno, Día, Largo, Corto, Junio
+Aurora boreal: Luces, Norte, Verde, Cielo, Noruega, Noche
+Hemisferio: Norte, Sur, Mitad, Tierra, Cerebro, Ecuador
+Ecuador: Línea, País, Tierra, Mitad, Quito, Hemisferio
+Meridiano: Línea, Greenwich, Tierra, Hora, Vertical, Polos
+Huso horario: Reloj, País, Diferencia, Mundo, Cambiar, Canarias
+Cambio de hora: Reloj, Octubre, Marzo, Adelantar, Atrasar, Domingo
+Cambio climático: Calentamiento, Planeta, Temperatura, Greta, Polos, Contaminación
+Efecto invernadero: Gases, Calor, Planeta, Atmósfera, CO2, Calentamiento
+Capa de ozono: Agujero, Atmósfera, Sol, Sprays, Proteger, Rayos
+Contaminación: Humo, Sucio, Coches, Ciudad, Planeta, Aire
+Reciclaje: Contenedor, Amarillo, Plástico, Basura, Papel, Vidrio
+Energía solar: Placas, Sol, Tejado, Renovable, Electricidad, Luz
+Central nuclear: Radiactivo, Energía, Chernóbil, Homer, Peligro, Uranio
+Radiactividad: Nuclear, Marie Curie, Peligro, Chernóbil, Uranio, Contador
+Petróleo: Negro, Gasolina, Barril, Árabe, Pozo, Mar
+Combustible: Gasolina, Coche, Quemar, Diésel, Depósito, Motor
+Deforestación: Árboles, Talar, Amazonas, Bosque, Madera, Destruir
+Extinción: Desaparecer, Animal, Especie, Dinosaurio, Peligro, Último
+Evolución: Darwin, Mono, Especies, Cambiar, Humano, Pokémon
+Selección natural: Darwin, Fuerte, Especies, Sobrevivir, Evolución, Adaptarse
+Mutación: Genes, Cambio, X-Men, Virus, ADN, Transformar
+ADN: Genes, Hélice, Padre, Prueba, Célula, Identidad
+Genética: Padres, Heredar, ADN, Mendel, Guisantes, Biología
+Cromosoma: X, Y, Célula, ADN, Pares, Genes
+Célula: Cuerpo, Núcleo, Pequeña, Microscopio, Viva, Biología
+Bacteria: Microscopio, Enfermedad, Pequeña, Antibiótico, Infección, Yogur
+Antibiótico: Penicilina, Bacterias, Infección, Pastilla, Médico, Virus
+Penicilina: Fleming, Hongo, Antibiótico, Descubrir, Medicina, Moho
+Fotosíntesis: Plantas, Sol, Verde, Oxígeno, Hojas, Luz
+Polen: Abeja, Flor, Alergia, Primavera, Amarillo, Estornudar
+Metamorfosis: Mariposa, Kafka, Oruga, Cambio, Transformar, Insecto
+Camuflaje: Esconderse, Militar, Camaleón, Ver, Verde, Entorno
+Hibernación: Oso, Invierno, Dormir, Cueva, Meses, Animal
+Migración: Aves, Viajar, Invierno, Animales, África, Volar
+Parásito: Vivir, Otro, Pulga, Coreana, Garrapata, Huésped
+Simbiosis: Dos, Beneficio, Juntos, Especies, Biología, Relación
+Cadena alimentaria: Comer, Animales, Grande, Pequeño, Depredador, Plantas
+Depredador: Cazar, Presa, Animal, León, Alien, Carnívoro
+Carnívoro: Filete, Comer, Animal, León, Herbívoro, Dientes
+Domesticar: Animal, Salvaje, Perro, Humano, Principito, Amansar
+Instinto: Animal, Básico, Natural, Pensar, Sobrevivir, Maternal
+Átomo: Pequeño, Núcleo, Electrón, Materia, Partícula, Protón
+Molécula: Átomos, Agua, Química, Unión, Pequeña, Compuesto
+Tabla periódica: Elementos, Química, Hidrógeno, Símbolos, Mendeléyev, Clase
+Oxígeno: Respirar, Aire, Gas, Pulmones, Hidrógeno, Buceo
+Hidrógeno: Agua, Oxígeno, Gas, Elemento, Primero, Bomba
+Mercurio: Termómetro, Planeta, Metal, Líquido, Sol, Freddie
+Evaporación: Agua, Vapor, Calor, Líquido, Gas, Desaparecer
+Condensación: Agua, Vapor, Gotas, Cristal, Frío, Gas
+Fricción: Rozar, Calor, Superficie, Frenar, Frotar, Física
+Inercia: Movimiento, Seguir, Coche, Frenar, Newton, Física
+Aceleración: Velocidad, Rápido, Pedal, Aumentar, Coche, Física
+Densidad: Masa, Volumen, Flotar, Aceite, Agua, Población
+Presión atmosférica: Aire, Peso, Barómetro, Altura, Tiempo, Oídos
+Electricidad estática: Pelo, Globo, Calambre, Jersey, Chispa, Frotar
+Magnetismo: Imán, Atraer, Metal, Polos, Norte, Nevera
+Relatividad: Einstein, Teoría, Tiempo, Física, Fórmula, Espacio
+Física cuántica: Gato, Schrödinger, Partículas, Ciencia, Pequeño, Difícil
+Teorema de Pitágoras: Triángulo, Hipotenusa, Catetos, Cuadrado, Matemáticas, Griego
+Número pi: Tres, Catorce, Círculo, Griego, Matemáticas, Decimales
+Raíz cuadrada: Número, Matemáticas, Símbolo, Nueve, Tres, Planta
+Ecuación: Equis, Matemáticas, Resolver, Igual, Incógnita, Despejar
+Porcentaje: Cien, Parte, Descuento, Símbolo, Número, Calcular
+Probabilidad: Dado, Posible, Matemáticas, Suceder, Porcentaje, Suerte
+Estadística: Datos, Gráfico, Media, Matemáticas, Números, Encuesta
+Perímetro: Lados, Sumar, Contorno, Figura, Área, Geometría
+Simetría: Igual, Lados, Espejo, Eje, Mitad, Mariposa
+Números romanos: Letras, Equis, Siglo, Antiguo, Contar, Reloj
+Sistema binario: Cero, Uno, Ordenador, Informática, Números, Código
+Hacker: Ordenador, Contraseña, Pirata, Entrar, Capucha, Informático
+Inteligencia emocional: Sentimientos, Goleman, Controlar, Empatía, Gestionar, Listo
+Copia de seguridad: Guardar, Archivos, Perder, Ordenador, Nube, Duplicado
+La nube: Guardar, Archivos, Internet, Cielo, Fotos, Drive
+Cookies: Aceptar, Galletas, Web, Internet, Rechazar, Navegar
+Cortafuegos: Ordenador, Proteger, Bosque, Incendio, Seguridad, Red
+Código de barras: Supermercado, Líneas, Caja, Precio, Negras, Escanear
+Código QR: Escanear, Móvil, Cuadrado, Carta, Restaurante, Cámara
+Huella de carbono: Contaminar, Planeta, CO2, Emisiones, Ambiente, Pisar
+Captcha: Robot, Semáforos, Marcar, Web, Demostrar, Letras
+Viral: Internet, Vídeo, Compartir, Famoso, Virus, Todos
+Trol de internet: Comentarios, Provocar, Redes, Molestar, Insultar, Puente
+Bulo: Falso, Noticia, Mentira, Compartir, Verdad, WhatsApp
+Phishing: Correo, Banco, Estafa, Contraseña, Falso, Engañar
+Ghosting: Desaparecer, Contestar, Ligar, Mensajes, Fantasma, Pareja
+Crowdfunding: Dinero, Proyecto, Gente, Financiar, Internet, Aportar
+Ciberacoso: Redes, Insultar, Internet, Molestar, Colegio, Víctima
+Realidad aumentada: Móvil, Pokémon, Virtual, Cámara, Gafas, Superponer
+Holograma: Imagen, Tres dimensiones, Luz, Star Wars, Proyectar, Leia
+Impresora 3D: Plástico, Fabricar, Objeto, Capas, Figuras, Diseño
+Nanotecnología: Pequeño, Ciencia, Robots, Microscópico, Materiales, Diminuto
+Ciborg: Robot, Humano, Mitad, Máquina, Terminator, Implante
+Androide: Robot, Humano, Móvil, Parecer, Google, Máquina
+Exoesqueleto: Insecto, Fuera, Traje, Robot, Cuerpo, Duro
+Marcapasos: Corazón, Latir, Eléctrico, Operar, Implantar, Ritmo
+Trasplante: Órgano, Donante, Riñón, Operar, Corazón, Cambiar
+Donante: Sangre, Órganos, Dar, Hospital, Trasplante, Salvar
+Placebo: Pastilla, Efecto, Azúcar, Creer, Medicina, Falso
+Efecto secundario: Medicina, Prospecto, Pastilla, Malo, Reacción, Provocar
+Prospecto: Medicina, Leer, Papel, Efectos, Caja, Doblar
+Diagnóstico: Médico, Enfermedad, Saber, Pruebas, Paciente, House
+Cuarentena: Encerrado, Virus, Días, Covid, Casa, Contagiar
+Pandemia: Covid, Virus, Mundo, Mascarilla, Enfermedad, Confinamiento
+Hipocondríaco: Enfermo, Creer, Médico, Siempre, Síntomas, Miedo
+Autopsia: Muerto, Cadáver, Forense, Causa, Abrir, Médico
+Forense: Muerto, CSI, Autopsia, Crimen, Investigar, Médico
+Acupuntura: Agujas, China, Pinchar, Cuerpo, Medicina, Dolor
+Homeopatía: Azúcar, Bolitas, Alternativa, Medicina, Agua, Diluir
+Fisioterapeuta: Espalda, Masaje, Lesión, Dolor, Músculos, Camilla
+Metabolismo: Cuerpo, Rápido, Comer, Energía, Quemar, Engordar
+Colesterol: Sangre, Grasa, Alto, Malo, Arterias, Comida
+Celíaco: Gluten, Pan, Comer, Trigo, Intolerante, Enfermedad
+Intolerancia: Lactosa, Leche, Sentar, Comida, Respeto, Racismo
+Anemia: Hierro, Sangre, Cansancio, Lentejas, Pálido, Falta
+Migraña: Cabeza, Dolor, Luz, Fuerte, Pastilla, Oscuridad
+Contractura: Músculo, Espalda, Dolor, Masaje, Cuello, Duro
+Esguince: Tobillo, Pie, Torcer, Venda, Dolor, Hinchado
+Calambre: Pierna, Músculo, Dolor, Corriente, Electricidad, Plátano
+Taquicardia: Corazón, Rápido, Latir, Café, Nervios, Pulso
+Reflejo rotuliano: Rodilla, Martillo, Médico, Pierna, Golpe, Subir
+Sistema inmunitario: Defensas, Cuerpo, Virus, Vacuna, Enfermedad, Proteger
+Cordón umbilical: Bebé, Ombligo, Cortar, Madre, Nacer, Unir
+Pubertad: Granos, Adolescente, Cambio, Voz, Hormonas, Cuerpo
+Hormona: Cuerpo, Adolescente, Testosterona, Crecer, Glándula, Estrógeno
+Menopausia: Mujer, Regla, Cincuenta, Sofocos, Edad, Hormonas
+Crisis de los cuarenta: Hombre, Moto, Edad, Joven, Descapotable, Divorcio
+Esperanza de vida: Años, Media, Vivir, Edad, Morir, País
+Divorcio: Separar, Matrimonio, Pareja, Papeles, Custodia, Romper
+Custodia compartida: Hijos, Divorcio, Padres, Semanas, Juez, Turnarse
+Infidelidad: Cuernos, Pareja, Engañar, Amante, Otra, Serio
+Poligamia: Mujeres, Varias, Casarse, Pareja, Harén, Monógamo
+Dote: Boda, Novia, Familia, Dinero, Casarse, Padre
+Media naranja: Pareja, Amor, Mitad, Alma, Encontrar, Vida
+Amor platónico: Imposible, Famoso, Idealizar, Filósofo, Secreto, Profesor
+Flechazo: Amor, Primera, Vista, Cupido, Instante, Enamorarse
+Friendzone: Amigo, Ligar, Amor, Rechazo, Gustar, Solo
+Síndrome de Estocolmo: Secuestro, Enamorarse, Rehén, Suecia, Casa de Papel, Cariño
+Complejo de Edipo: Madre, Freud, Padre, Griego, Hijo, Enamorado
+Complejo de Peter Pan: Crecer, Niño, Adulto, Madurar, Responsabilidad, Nunca Jamás
+Psicoanálisis: Freud, Diván, Sueños, Infancia, Terapia, Mente
+Test de Rorschach: Manchas, Tinta, Psicólogo, Ver, Mariposa, Interpretar
+Psicópata: Asesino, Serie, Loco, Empatía, Sentir, Frío
+Bipolar: Cambiar, Humor, Trastorno, Extremos, Feliz, Triste
+Esquizofrenia: Voces, Mente, Enfermedad, Personalidad, Realidad, Trastorno
+Cleptómano: Robar, Tienda, Impulso, Necesitar, Objetos, Enfermedad
+Pirómano: Fuego, Quemar, Bosque, Incendio, Cerillas, Provocar
+Narcisista: Espejo, Quererse, Ego, Guapo, Flor, Uno mismo
+Perfeccionista: Detalle, Todo, Bien, Error, Exigente, Maniático
+Introvertido: Tímido, Callado, Cerrado, Solo, Hablar, Gente
+Extrovertido: Abierto, Hablar, Gente, Social, Tímido, Fiesta
+Ermitaño: Solo, Cueva, Cangrejo, Aislado, Montaña, Barba
+Nómada: Viajar, Casa, Digital, Desierto, Fijo, Moverse
+Minimalismo: Menos, Más, Simple, Decoración, Blanco, Pocas
+Consumismo: Comprar, Navidad, Necesitar, Dinero, Exceso, Black Friday
+Voluntariado: Ayudar, Gratis, ONG, Cobrar, Tiempo, Solidario
+Filántropo: Dinero, Ayudar, Donar, Rico, Humanidad, Bill Gates
+Mecenas: Artista, Dinero, Apoyar, Pagar, Médici, Patrocinar
+Activista: Causa, Defender, Protestar, Greta, Manifestarse, Luchar
+Feminismo: Mujeres, Igualdad, Morado, Marzo, Machismo, Derechos
+Pacifismo: Guerra, Gandhi, Violencia, Paz, Armas, Hippie
+Patriotismo: País, Bandera, Amor, Himno, Nación, Orgullo
+Himno: País, Cantar, Letra, Nacional, Mano, Selección
+Protocolo: Normas, Etiqueta, Reyes, Comportarse, Ceremonia, Mesa
+Etiqueta: Ropa, Precio, Elegante, Instagram, Nombre, Pegar
+Monasterio: Monjes, Silencio, Rezar, Montaña, Religión, Convento
+Peregrino: Santiago, Camino, Concha, Andar, Bastón, Mochila
+Inquisición: Hoguera, Brujas, Iglesia, Española, Tortura, Torquemada
+Exorcismo: Demonio, Cura, Niña, Poseída, Cabeza, Cruz
+Reencarnación: Vida, Otra, Morir, Budismo, Cuerpo, Alma
+Meditación: Mente, Respirar, Budista, Piernas, Silencio, Relajarse
+Nirvana: Kurt Cobain, Budismo, Grupo, Paz, Estado, Alcanzar
+Ateo: Dios, Creer, Religión, Fe, Iglesia, Negar
+Apocalipsis: Fin, Mundo, Jinetes, Zombis, Biblia, Cuatro
+Arca de Noé: Animales, Diluvio, Barco, Parejas, Biblia, Lluvia
+Torre de Babel: Idiomas, Biblia, Alta, Confusión, Hablar, Dios
+Santo Grial: Copa, Jesús, Indiana Jones, Buscar, Cáliz, Templarios
+Templario: Caballero, Cruz, Cruzadas, Orden, Tesoro, Monje
+Piedra filosofal: Harry Potter, Oro, Alquimia, Inmortal, Primera, Convertir
+Alquimia: Oro, Plomo, Química, Medieval, Transformar, Piedra
+Amuleto: Suerte, Llevar, Pata, Conejo, Proteger, Colgar
+Tarot: Cartas, Futuro, Adivinar, Muerte, Leer, Pitonisa
+Ouija: Espíritus, Tabla, Letras, Vaso, Muertos, Contactar
+Vudú: Muñeco, Alfileres, Magia, Haití, Pinchar, Daño
+Mal de ojo: Mirar, Superstición, Envidia, Amuleto, Azul, Maldición
+Maldición: Bruja, Faraón, Mala, Suerte, Hechizo, Tumba
+Psicofonía: Voces, Espíritus, Grabar, Fantasma, Iker Jiménez, Escuchar
+Poltergeist: Fantasma, Casa, Objetos, Mover, Película, Televisión
+Sexto sentido: Muertos, Veo, Bruce Willis, Intuición, Cinco, Presentir
+Anestesista: Dormir, Operación, Hospital, Médico, Quirófano, Despertar
+Sumiller: Vino, Restaurante, Copa, Catar, Recomendar, Botella
+Cata de vinos: Probar, Copa, Bodega, Oler, Uva, Escupir
+Bodega: Vino, Barricas, Guardar, Uva, Botellas, Sótano
+Gastronomía: Comida, Cocina, Chef, Restaurante, Cultura, Platos
+Estrella Michelin: Restaurante, Cocinero, Caro, Guía, Neumático, Chef
+Cocina molecular: Ferran Adrià, Nitrógeno, Espuma, Esferas, Ciencia, Chef
+Fermentación: Cerveza, Yogur, Azúcar, Alcohol, Levadura, Uva
+Denominación de origen: Vino, Rioja, Queso, Lugar, Calidad, Producto
+Fecha de caducidad: Comer, Malo, Yogur, Día, Envase, Pasado
+Umami: Sabor, Quinto, Japón, Salado, Gusto, Dulce
+Gourmet: Comida, Exquisito, Caro, Fino, Paladar, Tienda
+Vegano: Carne, Animal, Leche, Huevos, Comer, Vegetal
+Anorexia: Comer, Delgado, Enfermedad, Trastorno, Peso, Espejo
+Ayuno: Comer, Intermitente, Horas, Ramadán, Hambre, Dejar
+Ramadán: Musulmán, Comer, Sol, Mes, Ayuno, Noche
+Kosher: Judío, Comida, Permitido, Cerdo, Religión, Norma
+Sinagoga: Judío, Templo, Religión, Rabino, Rezar, Estrella
+Mezquita: Musulmán, Córdoba, Rezar, Descalzo, Templo, Alá
+Geisha: Japón, Mujer, Kimono, Blanca, Maquillaje, Abanico
+Sumo: Japón, Gordo, Luchador, Pañal, Combate, Empujar
+Haiku: Japón, Poema, Versos, Tres, Corto, Sílabas
+Feng shui: Casa, China, Muebles, Energía, Colocar, Armonía
+Yin y yang: Blanco, Negro, Equilibrio, China, Opuestos, Círculo
+Muralla china: Larga, Asia, Espacio, Pared, Mongoles, Piedra
+Taj Mahal: India, Blanco, Mármol, Tumba, Amor, Palacio
+Machu Picchu: Perú, Incas, Ruinas, Montaña, Llamas, Ciudad
+Stonehenge: Piedras, Inglaterra, Círculo, Misterio, Druidas, Antiguo
+Isla de Pascua: Moáis, Cabezas, Chile, Piedra, Estatuas, Pacífico
+Acueducto: Segovia, Romano, Agua, Arcos, Piedra, Transportar
+Catedral: Iglesia, Grande, Ciudad, Obispo, Gótica, Santiago
+Cripta: Iglesia, Muertos, Debajo, Tumba, Subterránea, Enterrar
+Catacumbas: Túneles, París, Huesos, Cristianos, Subterráneo, Muertos
+Mausoleo: Tumba, Muerto, Grande, Importante, Enterrar, Edificio
+Epitafio: Tumba, Frase, Muerto, Escribir, Lápida, Piedra
+Luto: Negro, Muerte, Vestir, Viuda, Triste, Funeral
+Eutanasia: Muerte, Morir, Derecho, Enfermo, Dulce, Decidir
+Inmortalidad: Morir, Siempre, Vivir, Vampiro, Eterno, Dioses
+Criogenización: Congelar, Disney, Futuro, Cuerpo, Despertar, Frío
+Reloj biológico: Dormir, Cuerpo, Hijos, Ritmo, Horas, Edad
+Reloj de arena: Tiempo, Girar, Caer, Cristal, Juego, Medir
+Reloj de sol: Sombra, Hora, Antiguo, Pared, Luz, Medir
+Péndulo: Oscilar, Reloj, Lado, Hipnotizar, Colgar, Foucault
+Efecto mariposa: Caos, Alas, Pequeño, Cambio, Consecuencia, Huracán
+Efecto dominó: Caer, Fichas, Cadena, Uno, Empujar, Seguido
+Ley de Murphy: Mal, Tostada, Mantequilla, Salir, Caer, Siempre
+Círculo vicioso: Salir, Repetir, Siempre, Problema, Vuelta, Mismo
+Callejón sin salida: Cerrado, Atrapado, Pared, Volver, Final, Problema
+Cortina de humo: Distraer, Ocultar, Política, Fuego, Atención, Tapar
+Chivo expiatorio: Culpa, Pagar, Inocente, Animal, Otro, Cargar
+Oveja negra: Familia, Diferente, Rebaño, Lana, Rara, Vergüenza
+Elefante blanco: Inútil, Caro, Animal, Mantener, Regalo, Edificio
+Lágrimas de cocodrilo: Falso, Llorar, Reptil, Fingir, Pena, Ojos
+Luz verde: Permiso, Semáforo, Adelante, Aprobar, Proyecto, Pasar
+Punto ciego: Coche, Espejo, Ver, Retrovisor, Adelantar, Ángulo
+Caja negra: Avión, Accidente, Grabar, Naranja, Investigar, Datos
+Lista negra: Nombres, Apuntar, Malos, Enemigos, Vetar, Papel
+Telón de fondo: Teatro, Detrás, Escenario, Cortina, Contexto, Situación
+As en la manga: Carta, Guardar, Sorpresa, Trampa, Esconder, Ventaja
+Cabeza de turco: Culpa, Pagar, Inocente, Otro, País, Cargar
+Pez gordo: Importante, Jefe, Poder, Agua, Mafia, Grande
+Patata caliente: Problema, Pasar, Quemar, Otro, Mano, Juego
+Mafia: Padrino, Italia, Sicilia, Crimen, Familia, Capo
+Testigo: Ver, Juicio, Boda, Declarar, Crimen, Relevos
+Testigo protegido: Juicio, Esconder, Policía, Identidad, Nueva, Mafia
+Cadena perpetua: Cárcel, Siempre, Condena, Años, Vida, Juez
+Fianza: Cárcel, Pagar, Salir, Juez, Alquiler, Dinero
+Jurado: Juicio, Doce, Decidir, Culpable, Concurso, Personas
+Veredicto: Juez, Culpable, Inocente, Decisión, Juicio, Final
+Amnistía: Perdón, Presos, Delito, Ley, Política, Internacional
+Perjurio: Mentir, Juicio, Jurar, Testigo, Delito, Verdad
+Contrato: Firmar, Trabajo, Papel, Condiciones, Acuerdo, Legal
+Cláusula: Contrato, Condición, Suelo, Firmar, Rescisión, Letra pequeña
+Letra pequeña: Contrato, Leer, Trampa, Condiciones, Abajo, Engaño
+Poder notarial: Firma, Papel, Representar, Autorizar, Nombre, Legal
+Seguro de vida: Morir, Pagar, Familia, Dinero, Póliza, Compañía
+Plan de pensiones: Jubilarse, Ahorrar, Banco, Futuro, Dinero, Viejo
+Brecha generacional: Edad, Jóvenes, Padres, Diferencia, Mayores, Entender
+Techo de cristal: Mujeres, Ascender, Barrera, Trabajo, Invisible, Directivas
+Torre de marfil: Aislado, Intelectual, Elefante, Mundo, Encerrado, Realidad
+
+[mimica]
 Perro
 Gato
 Gallo
-Ambulancia
-Moto
-Avión
-Helicóptero
-Trueno
-Lluvia
-Viento
-Reloj de cuco
-Despertador
-Teléfono
-Timbre de casa
-Campanas
-Tambor
-Trompeta
-Piano
-Violín
-Guitarra eléctrica
-Oveja
-Cerdo
+Vaca
 Caballo
 Pato
 Rana
@@ -346,68 +1827,681 @@ Mono
 Elefante
 Abeja
 Mosquito
-Pollito
+Pollito saliendo del huevo
 Burro
 Delfín
 Ballena
-Grillo
 Paloma
-Coche de carreras
-Bocina
-Sirena de policía
-Barco
-Cohete
-Fuegos artificiales
-Globo que explota
-Palomitas
-Freír un huevo
-Lavadora
-Aspiradora
-Secador de pelo
-Batidora
-Cafetera
-Microondas
-Puerta que chirría
-Llamar a la puerta
-Grifo que gotea
-Cisterna
-Ducha
-Cremallera
-Tijeras
-Máquina de escribir
-Taladro
-Martillo
-Motosierra
-Ronquido
-Estornudo
-Hipo
-Tos
-Bostezo
-Beso
-Aplausos
-Silbido
-Risa malvada
-Bebé llorando
-Fantasma
-Zombi
-Robot
+Toro
+Gallina poniendo un huevo
+Canguro
+Koala
+Oso
+Pingüino
+Foca aplaudiendo
+Tiburón
+Pulpo
+Cangrejo
+Tortuga
+Conejo
+Ardilla
+Ratón
+Murciélago
+Araña
+Oruga
+Mariposa
+Caracol
+Hormiga
+Jirafa
+Rinoceronte
+Cocodrilo
+Camello
+Avestruz
+Flamenco a la pata coja
+Pavo real
+Águila
+Buitre
+Loro
+Gorila
+Perezoso
+Camaleón
+Escorpión
+Erizo
+Topo
+Castor
+Canario en una jaula
+Pez en una pecera
+Medusa
+Unicornio
 Dinosaurio
 Dragón
-Pirata
-Vaquero
-Superhéroe volando
-Partido de tenis
-Balón botando
-Gol en el estadio
-Pitido del árbitro
-Ping-pong
-Bolera
+Gato con un ovillo
+Perro moviendo la cola
+Perro persiguiendo su cola
+Gato lavándose
+Mosca en la sopa
+Ducharse
+Lavarse los dientes
+Afeitarse
+Peinarse
+Secarse el pelo
+Pintarse los labios
+Ponerse rímel
+Pintarse las uñas
+Cortarse las uñas
+Depilarse
+Ponerse lentillas
+Lavarse la cara
+Echarse colonia
+Mirarse al espejo
+Reventarse un grano
+Subirse a la báscula
+Atarse los cordones
+Ponerse una corbata
+Subir la cremallera
+Ponerse calcetines
+Quitarse un jersey
+Ponerse un pantalón estrecho
+Abrochar una camisa
+Andar con tacones
+Ponerse un sombrero
+Ponerse guantes
+Ponerse un cinturón
+Doblar la ropa
+Planchar
+Tender la ropa
+Poner la lavadora
+Coser un botón
+Enhebrar una aguja
+Tejer
+Hacer la cama
+Barrer
+Fregar el suelo
+Pasar la aspiradora
+Limpiar cristales
+Lavar los platos
+Sacar la basura
+Desatascar el váter
+Cambiar una bombilla
+Colgar un cuadro
+Clavar un clavo
+Pillarse el dedo con el martillo
+Serrar madera
+Taladrar la pared
+Pintar la pared
+Poner ladrillos
+Montar un mueble
+Regar las plantas
+Cortar el césped
+Podar un árbol
+Cavar un hoyo
+Recoger manzanas
+Ordeñar una vaca
+Conducir un tractor
+Freír un huevo
+Dar la vuelta a una tortilla
+Cortar cebolla
+Pelar una patata
+Amasar pan
+Lanzar la masa de pizza
+Batir huevos
+Rallar queso
+Remover la sopa
+Soplar la sopa
+Quemarse la lengua
+Comer espaguetis
+Comer con palillos
+Comer una hamburguesa
+Comer sandía
+Pelar un plátano
+Comer un helado que se derrite
+Comer palomitas
+Comer pipas
+Pelar gambas
+Comer las uvas de Nochevieja
+Chupar un limón
+Morder algo muy picante
+Masticar chicle
+Hacer un globo de chicle
+Abrir un bote que no se abre
+Abrir una botella de champán
+Servir vino
+Beber un chupito
+Beber con pajita
+Preparar un café
+Calentarse con una taza
+Abrir una lata
+Brindar
+Hacer una barbacoa
+Cortar jamón
+Escanciar sidra
+Conducir un coche
+Aparcar marcha atrás
+Cambiar una rueda
+Echar gasolina
+Empujar un coche averiado
+Ir en moto
+Montar en bicicleta
+Caerse de la bici
+Hacer autostop
+Parar un taxi
+Ir de pie en el autobús
+Correr para coger el autobús
+Ir en metro en hora punta
+Cerrar una maleta llena
+Arrastrar una maleta
+Pasar el control del aeropuerto
+Pilotar un avión
+Azafata explicando la seguridad
+Marearse en un barco
+Remar
+Pasear en góndola
+Ir en patinete
+Patinar sobre hielo
+Montar en monopatín
+Montar a caballo
+Toro mecánico
 Montaña rusa
-Tobogán
-Monopatín
-Videojuego antiguo
-Caja registradora
-Ascensor
-Alarma de coche
-Cascada
+Coches de choque
+Bajar por un tobogán
+Columpiarse
+Saltar en un castillo hinchable
+Subirse a una noria con vértigo
+Entrar en la casa del terror
+Nadar a crol
+Nadar a mariposa
+Tirarse de cabeza
+Tirarse en bomba
+Bucear
+Entrar en agua helada
+Hacer surf
+Hacer windsurf
+Esquí acuático
+Esquiar
+Hacer snowboard
+Salto de esquí
+Waterpolo
+Natación sincronizada
+Fútbol
+Parar un penalti
+Meter un gol
+Tirarse para fingir una falta
+Árbitro sacando tarjeta roja
+Sacar de banda
+Baloncesto
+Hacer un mate
+Tiro libre de baloncesto
+Voleibol
+Balonmano
+Tenis
+Pádel
+Ping-pong
+Bádminton
+Golf
+Béisbol
+Rugby
+Bolos
+Billar
+Dardos
+Petanca
+Futbolín
+Boxeo
+Karate
+Judo
+Sumo
+Esgrima
+Tiro con arco
+Lanzamiento de jabalina
+Lanzamiento de disco
+Lanzamiento de peso
+Levantar pesas
+Salto de longitud
+Salto de altura
+Salto con pértiga
+Carrera de vallas
+Carrera de relevos
+Maratón
+Marcha atlética
+Gimnasia rítmica
+Barra de equilibrio
+Anillas
+Escalar una montaña
+Hacer flexiones
+Hacer abdominales
+Hacer sentadillas
+Correr en la cinta
+Yoga
+Zumba
+Estirar
+Tener agujetas
+Saltar a la comba
+Hula-hoop
+Tirar de la cuerda
+Carrera de sacos
+Tocar la guitarra
+Tocar el piano
+Tocar el violín
+Tocar la batería
+Tocar el tambor
+Tocar la trompeta
+Tocar la flauta
+Tocar el arpa
+Tocar el acordeón
+Tocar la pandereta
+Tocar la gaita
+Tocar las castañuelas
+Tocar las maracas
+Tocar el saxofón
+Tocar la armónica
+Tocar el triángulo
+Director de orquesta
+Cantante de rock
+Cantar en un karaoke
+Cantante de ópera
+DJ
+Bailar flamenco
+Bailar un vals
+Bailar un tango
+Bailar ballet
+Bailar breakdance
+Bailar reguetón
+Bailar la conga
+Bailar sevillanas
+Bailar salsa
+Bailar twist
+Claqué
+Danza del vientre
+Baile del robot
+Moonwalk
+Hula hawaiano
+Médico
+Dentista
+Cirujano
+Enfermera poniendo una inyección
+Veterinario
+Fisioterapeuta
+Bombero
+Policía de tráfico
+Detective
+Espía
+Ladrón
+Soldado desfilando
+Guardia real
+Torero
+Vaquero
+Pirata
+Astronauta
+Piloto de carreras
+Camarero con una bandeja
+Cocinero
+Pastelero
+Carnicero
+Pescador
+Peluquero
+Maquillador
+Modelo en la pasarela
+Fotógrafo
+Pintor de cuadros
+Escultor
+Escritor
+Profesor
+Alumno copiando en un examen
+Alumno dormido en clase
+Bibliotecario pidiendo silencio
+Juez
+Cura dando misa
+Cartero
+Repartidor de pizza
+Cajera de supermercado
+Barrendero
+Jardinero
+Fontanero
+Electricista
+Mecánico
+Carpintero
+Leñador
+Minero
+Arquitecto
+Científico loco
+Mago
+Malabarista
+Equilibrista
+Trapecista
+Payaso
+Domador de leones
+Lanzador de cuchillos
+Ventrílocuo
+Faquir
+Encantador de serpientes
+Mimo en una caja
+Estatua viviente
+Hipnotizador
+Presentador de televisión
+Hombre del tiempo
+Influencer
+Socorrista
+Paracaidista
+Buzo
+Marinero
+Capitán de barco
+Apicultor
+Arqueólogo
+Guardaespaldas
+Masajista
+Profesor de autoescuela
+Dependiente de zapatería
+Vendedor ambulante
+Entrenador enfadado
+Animadora
+Jinete
+Gondolero
+Vampiro
+Zombi
+Fantasma
+Momia
+Hombre lobo
+Frankenstein
+Bruja en su escoba
+Robot
+Extraterrestre
+Superhéroe volando
+Spiderman
+Superman
+Batman
+Hulk
+King Kong
+Tarzán
+Robin Hood
+Peter Pan
+Pinocho
+Caperucita Roja
+Blancanieves
+Cenicienta
+Aladino
+La Bella Durmiente
+La Sirenita
+El Gato con Botas
+Harry Potter
+Darth Vader
+Indiana Jones
+Titanic
+Tiburón, la película
+Charlot
+Mario Bros
+Pac-Man
+Papá Noel
+Los Reyes Magos
+Ratoncito Pérez
+Cupido
+La Mona Lisa
+Estatua de la Libertad
+El Pensador
+Faraón
+Gladiador
+Caballero con armadura
+Samurái
+Ninja
+Cavernícola
+Robinson Crusoe
+Adán y Eva
+Don Quijote
+Sherlock Holmes
+Ángel
+Demonio
+Hada
+Princesa
+Rey
+Sirena
+Estornudar
+Toser
+Tener hipo
+Bostezar
+Roncar
+Tener una pesadilla
+Caminar sonámbulo
+Despertarse con el despertador
+Llegar tarde
+Dormirse en el sofá
+Tener insomnio
+Contar ovejas
+Llorar
+Reírse a carcajadas
+Risa malvada
+Aguantarse la risa
+Tener miedo
+Dar un susto
+Tener frío
+Tener calor
+Tener hambre
+Tener sed
+Comer demasiado
+Dolor de barriga
+Dolor de cabeza
+Dolor de muelas
+Dolor de espalda
+Pisar un chicle
+Pisar una caca
+Pisar un Lego descalzo
+Darse en el dedo del pie
+Golpearse el codo
+Resbalar con un plátano
+Resbalar en el hielo
+Tropezar con un escalón
+Caminar sobre arena ardiendo
+Andar con muletas
+Tener el brazo escayolado
+Estornudar con la boca llena
+Picarse con un mosquito
+Rascarse la espalda
+Tener cosquillas
+Hacer cosquillas
+Tener ganas de ir al baño
+Quedarse sin papel higiénico
+Cambiar un pañal
+Dormir a un bebé
+Dar el biberón
+Bebé llorando
+Bebé gateando
+Dar los primeros pasos
+Parto
+Estar embarazada
+Pedir matrimonio
+Lanzar el ramo de novia
+Boda
+Primer beso
+Ligar en un bar
+Abrazar
+Dar un beso
+Guiñar un ojo
+Enamorarse
+Ruptura de pareja
+Discusión de pareja
+Estar celoso
+Estar enfadado
+Estar aburrido
+Estar nervioso
+Estar borracho
+Tener resaca
+Pasar vergüenza
+Estar orgulloso
+Marearse
+Desmayarse
+Vomitar
+Estar perdido
+Pensar
+Tener una idea
+Olvidar algo
+Guardar un secreto
+Mentir
+Rezar
+Meditar
+Hacerse el dormido
+Hacerse el muerto
+Presumir de músculos
+Hacerse un selfie
+Grabar un TikTok
+Hablar por teléfono
+Escribir en el móvil
+Quedarse sin batería
+Buscar cobertura
+Móvil que se cae al suelo
+Videollamada que se congela
+Escribir en el ordenador
+Jugar a la consola
+Ver una película de miedo
+Llorar con una película
+Hacer zapping
+Leer un libro
+Leer un mapa
+Escribir una carta
+Borrar la pizarra
+Sacar punta a un lápiz
+Hacer un avión de papel
+Envolver un regalo
+Abrir un regalo
+Regalo que no te gusta
+Soplar las velas
+Inflar un globo
+Globo que explota
+Romper una piñata
+Lanzar confeti
+Fiesta sorpresa
+Poner el árbol de Navidad
+Hacer un muñeco de nieve
+Guerra de bolas de nieve
+Trineo
+Pelea de almohadas
+Escondite
+Gallinita ciega
+Pilla-pilla
+Rayuela
+Sillas musicales
+Piedra, papel o tijera
+Pulso
+Jugar a las cartas
+Ajedrez
+Tirar los dados
+Hacer un puzle
+Cubo de Rubik
+Yoyó
+Volar una cometa
+Canicas
+Marioneta
+Tirachinas
+Pescar un pez enorme
+Encender una hoguera
+Asar nubes en la hoguera
+Montar una tienda de campaña
+Dormir en un saco
+Caminar por el desierto
+Caminar contra el viento
+Paraguas que se da la vuelta
+Mojarse con la lluvia
+Saltar en un charco
+Arenas movedizas
+Caminar por la Luna
+Cruzar un puente colgante
+Huir de un oso
+Huir de una avispa
+Matar una mosca
+Matar una cucaracha
+Encontrar un tesoro
+Estar en una isla desierta
+Tomar el sol
+Echarse crema solar
+Construir un castillo de arena
+Enterrarse en la arena
+Cambiarse debajo de la toalla
+Pasear al perro
+Perro que tira de la correa
+Bañar al perro
+Recoger la caca del perro
+Dar de comer a las palomas
+Empujar el carro de la compra
+Elegir un melón
+Hacer cola
+Colarse en la cola
+Probarse ropa
+Pagar con tarjeta
+Sacar dinero del cajero
+Contar billetes
+Ganar la lotería
+Perder la cartera
+Buscar las llaves
+Olvidar las llaves dentro
+Mirar por la mirilla
+Llamar al timbre
+Llevar demasiadas bolsas
+Subir escaleras
+Puerta giratoria
+Empujar una puerta que es de tirar
+Quedarse encerrado en el ascensor
+Ascensor lleno de gente
+Mudanza
+Mover un sofá
+Saltar una valla
+Trepar por una cuerda
+Caminar por la cuerda floja
+Andar de puntillas
+Andar a cámara lenta
+Atravesar rayos láser
+Abrir una caja fuerte
+Atracar un banco
+Ser detenido
+Escapar de la cárcel
+Interrogatorio
+Duelo del oeste
+Lucha de espadas
+Lanzar una granada
+Desactivar una bomba
+Apagar un incendio
+Radiografía
+Examen de la vista
+Tomar la temperatura
+Tomar una pastilla
+Hacer la reanimación
+Ponerse una tirita
+Donar sangre
+Escuchar a escondidas
+Espiar con prismáticos
+Aplaudir
+Saludar como un rey
+Despedirse en la estación
+Recibir un Óscar
+Firmar autógrafos
+Posar en la alfombra roja
+Subir al podio
+Dar un discurso
+Hacer la ola
+Celebrar un gol
+Reloj de cuco
+Despertador
+Lavadora
+Batidora
+Tostadora
+Cafetera
+Semáforo
+Helicóptero
+Avión
+Tren
+Cohete despegando
+Molino de viento
+Fuente
+Tijeras
+Martillo
+Limpiaparabrisas
+Cremallera
+Percha
+Lámpara
+Puerta
+Árbol
+Flor abriéndose
+Cactus
+Volcán
+Palomitas
+Fuegos artificiales
 Olas del mar
+Tornado
+Terremoto
+Torre Eiffel
+Torre de Pisa

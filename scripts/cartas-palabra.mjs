@@ -1,9 +1,10 @@
 // Convierte scripts/cartas-palabra.txt en src/data/palabra-cartas.json y comprueba que todo cuadra.
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const PROHIBIDAS = { facil: 4, media: 5, dificil: 6, sonidos: 0 };
+const PROHIBIDAS = { facil: 4, media: 5, dificil: 6, mimica: 0 };
 const texto = readFileSync(new URL('./cartas-palabra.txt', import.meta.url), 'utf8');
-const cartas = { facil: [], media: [], dificil: [], sonidos: [] };
+const cartas = { facil: [], media: [], dificil: [], mimica: [] };
+const MINIMO = 600; // por tipo
 const errores = [];
 const vistas = new Set();
 const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -23,7 +24,8 @@ for (const [i, bruta] of texto.split(/\r?\n/).entries()) {
   if (!palabra || prohibidas.length !== PROHIBIDAS[nivel]) {
     errores.push(`línea ${i + 1}: ${palabra} tiene ${prohibidas.length} prohibidas (deben ser ${PROHIBIDAS[nivel]})`);
   }
-  const clave = `${nivel}:${norm(palabra)}`; // los sonidos pueden repetir palabras de otros niveles
+  // Las de mímica pueden repetir palabras de las dificultades; entre dificultades no se repiten
+  const clave = `${nivel === 'mimica' ? 'mimica' : 'palabra'}:${norm(palabra)}`;
   if (vistas.has(clave)) errores.push(`línea ${i + 1}: ${palabra} repetida`);
   vistas.add(clave);
   if (new Set(prohibidas.map(norm)).size !== prohibidas.length) errores.push(`línea ${i + 1}: ${palabra} repite prohibidas`);
@@ -32,9 +34,9 @@ for (const [i, bruta] of texto.split(/\r?\n/).entries()) {
       errores.push(`línea ${i + 1}: ${palabra} prohíbe su propia palabra (${x})`);
     }
   }
-  cartas[nivel].push(nivel === 'sonidos' ? { palabra } : { palabra, prohibidas });
+  cartas[nivel].push(nivel === 'mimica' ? { palabra } : { palabra, prohibidas });
 }
-for (const [n, lista] of Object.entries(cartas)) if (lista.length !== 100) errores.push(`${n}: ${lista.length} cartas (deben ser 100)`);
+for (const [n, lista] of Object.entries(cartas)) if (lista.length < MINIMO) errores.push(`${n}: ${lista.length} cartas (mínimo ${MINIMO})`);
 if (errores.length) {
   console.error(errores.join('\n'));
   process.exit(1);

@@ -662,8 +662,8 @@
   color: var(--azul);
 }
 
-/* Combinado y sonidos */
-.pp-sonidos {
+/* Combinado y mímica */
+.pp-mimica {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -672,17 +672,17 @@
   text-align: center;
   color: var(--text-2);
 }
-.pp-sonidos svg {
+.pp-mimica svg {
   width: 40px;
   height: 40px;
   color: #c08a12;
 }
-.pp-sonidos strong {
+.pp-mimica strong {
   font: 700 20px var(--font-display);
   color: #b07a0c;
 }
-:root[data-theme='night'] .pp-sonidos strong,
-:root[data-theme='night'] .pp-sonidos svg {
+:root[data-theme='night'] .pp-mimica strong,
+:root[data-theme='night'] .pp-mimica svg {
   color: #f2c94c;
 }
 .pp-punto {
@@ -702,7 +702,7 @@
 .pp-punto--dificil {
   background: var(--rojo);
 }
-.pp-punto--sonidos {
+.pp-punto--mimica {
   background: #d4a017;
 }
 .pp-desactivado .segmented {
@@ -731,14 +731,14 @@
   --tipo: #dc2626;
   --tipo-2: #fb7185;
 }
-.pp-carta--sonidos {
+.pp-carta--mimica {
   --tipo: #d99a06;
   --tipo-2: #ffd84d;
 }
 .pp-carta--facil,
 .pp-carta--media,
 .pp-carta--dificil,
-.pp-carta--sonidos {
+.pp-carta--mimica {
   padding-top: 0;
   border: 7px solid var(--tipo);
   background: color-mix(in srgb, var(--tipo) 9%, var(--surface));
@@ -778,23 +778,23 @@
   letter-spacing: 0;
   text-shadow: none;
 }
-.pp-carta--sonidos .pp-carta__valor,
-.pp-carta--sonidos .pp-carta__tipo {
+.pp-carta--mimica .pp-carta__valor,
+.pp-carta--mimica .pp-carta__tipo {
   color: #5a3b00;
   text-shadow: none;
 }
-.pp-carta--sonidos .pp-carta__valor {
+.pp-carta--mimica .pp-carta__valor {
   color: #8a5a00;
 }
 
-/* Sonidos: marco dorado con degradado y destello */
-.pp-carta--sonidos {
+/* Mímica: marco dorado con degradado y destello */
+.pp-carta--mimica {
   border-color: transparent;
   background:
     linear-gradient(color-mix(in srgb, #f5c400 12%, var(--surface)), color-mix(in srgb, #f5c400 12%, var(--surface))) padding-box,
     linear-gradient(135deg, #fff1a8, #e0a100 30%, #fff1a8 50%, #b8780a 75%, #ffe27a) border-box;
 }
-.pp-carta--sonidos .pp-carta__tipo {
+.pp-carta--mimica .pp-carta__tipo {
   background: linear-gradient(110deg, #e0a100 0%, #ffe27a 35%, #fff6cc 50%, #ffe27a 65%, #e0a100 100%);
   background-size: 250% 100%;
   animation: pp-brillo 2.6s linear infinite;
@@ -804,7 +804,7 @@
   to { background-position: -150% 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pp-carta--sonidos .pp-carta__tipo {
+  .pp-carta--mimica .pp-carta__tipo {
     animation: none;
   }
 }
@@ -813,4 +813,75 @@
 }
 .imp-toggle.pp-desactivado .switch {
   opacity: 0.45;
+}
+
+/* Ajustes: tipos que entran en Combinado */
+.pp-mezcla {
+  padding: 14px 16px;
+}
+.pp-mezcla__titulo {
+  margin: 0 0 10px;
+  font-weight: 700;
+}
+.pp-mezcla__tipos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.pp-tipo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 8px 12px;
+  border: 2px solid color-mix(in srgb, var(--text-2) 35%, transparent);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--text-2);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.pp-tipo--facil {
+  --tipo: #1f9d55;
+}
+.pp-tipo--media {
+  --tipo: #2563eb;
+}
+.pp-tipo--dificil {
+  --tipo: #dc2626;
+}
+.pp-tipo--mimica {
+  --tipo: #d99a06;
+}
+.pp-tipo strong,
+.pp-tipo small {
+  display: block;
+}
+.pp-tipo__marca {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--tipo);
+  border-radius: 7px;
+  color: #fff;
+}
+.pp-tipo__marca svg {
+  width: 16px;
+  height: 16px;
+}
+.pp-tipo[aria-pressed='true'] {
+  border-color: var(--tipo);
+  background: color-mix(in srgb, var(--tipo) 14%, transparent);
+}
+.pp-tipo[aria-pressed='true'] strong {
+  color: var(--text);
+}
+.pp-tipo[aria-pressed='true'] .pp-tipo__marca {
+  background: var(--tipo);
+}
+.pp-tipo:disabled {
+  cursor: not-allowed;
 }

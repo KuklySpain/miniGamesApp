@@ -3,8 +3,11 @@
 
 export type Equipo = 'rojo' | 'azul';
 export type Dificultad = 'facil' | 'media' | 'dificil';
-/** Tipo de tarjeta: una dificultad o «sonidos» (se describe solo con sonidos, marco dorado). */
-export type TipoCarta = Dificultad | 'sonidos';
+/** Tipo de tarjeta: una dificultad o «mímica» (se representa solo con gestos, marco dorado). */
+export type TipoCarta = Dificultad | 'mimica';
+export const TIPOS: readonly TipoCarta[] = ['facil', 'media', 'dificil', 'mimica'];
+/** Combinado mezcla al menos dos tipos: con uno solo no habría nada que combinar. */
+export const MIN_MEZCLA = 2;
 export type Rng = () => number; // [0, 1)
 
 export const EQUIPOS: readonly Equipo[] = ['rojo', 'azul'];
@@ -15,10 +18,12 @@ export interface ConfigPalabra {
   tiempo: 30 | 60 | 90;
   dificultad: Dificultad;
   pasos: number;
-  /** Mezcla las tres dificultades y los sonidos (1, 2, 3 y 2 puntos). Desactiva la dificultad y el ajuste de sonidos. */
+  /** Mezcla los tipos elegidos en «mezcla» (fácil 1 punto, media 2, difícil 3, mímica 1). Desactiva dificultad y mímica. */
   combinado: boolean;
-  /** Solo tarjetas de sonidos (1 punto). Desactiva la dificultad. Con combinado no se usa. */
-  sonidos: boolean;
+  /** Tipos que entran en Combinado (mínimo MIN_MEZCLA). */
+  mezcla: TipoCarta[];
+  /** Solo tarjetas de mímica (1 punto). Desactiva la dificultad. Con combinado no se usa. */
+  mimica: boolean;
 }
 
 export const CONFIG_POR_DEFECTO: ConfigPalabra = {
@@ -27,7 +32,8 @@ export const CONFIG_POR_DEFECTO: ConfigPalabra = {
   dificultad: 'media',
   pasos: 1,
   combinado: false,
-  sonidos: false,
+  mezcla: [...TIPOS],
+  mimica: false,
 };
 
 export const MIN_JUGADORES = 4;
@@ -46,6 +52,18 @@ export const T_CUENTA = 3;
 const entre = (n: unknown, min: number, max: number, def: number) =>
   Number.isInteger(n) ? Math.min(max, Math.max(min, n as number)) : def;
 
+/** Tipos válidos, sin repetir y en orden; si no llegan al mínimo, entran todos. */
+function normalizarMezcla(raw: unknown): TipoCarta[] {
+  const lista = Array.isArray(raw) ? TIPOS.filter((x) => raw.includes(x)) : [];
+  return lista.length >= MIN_MEZCLA ? lista : [...TIPOS];
+}
+
+/** Quita o añade un tipo a la mezcla. No deja bajar del mínimo. */
+export function alternarMezcla(mezcla: readonly TipoCarta[], tipo: TipoCarta): TipoCarta[] {
+  const nueva = TIPOS.filter((x) => (x === tipo ? !mezcla.includes(x) : mezcla.includes(x)));
+  return nueva.length >= MIN_MEZCLA ? nueva : [...mezcla];
+}
+
 /** Acepta solo campos conocidos y valores válidos; el resto vuelve al valor por defecto. */
 export function normalizarConfig(raw: unknown): ConfigPalabra {
   const c = (raw && typeof raw === 'object' ? raw : {}) as Partial<Record<keyof ConfigPalabra, unknown>>;
@@ -56,7 +74,8 @@ export function normalizarConfig(raw: unknown): ConfigPalabra {
     dificultad: c.dificultad === 'facil' || c.dificultad === 'dificil' || c.dificultad === 'media' ? c.dificultad : d.dificultad,
     pasos: entre(c.pasos, 0, MAX_PASOS, d.pasos),
     combinado: c.combinado === true,
-    sonidos: c.sonidos === true,
+    mezcla: normalizarMezcla(c.mezcla),
+    mimica: c.mimica === true,
   };
 }
 
@@ -119,16 +138,16 @@ export function elegirDescriptor(votos: Record<string, string>, candidatos: read
   return empatados[Math.floor(rng() * empatados.length)];
 }
 
-/** ¿Se usa el ajuste de dificultad? Combinado y sonidos lo desactivan. */
-export const usaDificultad = (c: ConfigPalabra) => !c.combinado && !c.sonidos;
+/** ¿Se usa el ajuste de dificultad? Combinado y mímica lo desactivan. */
+export const usaDificultad = (c: ConfigPalabra) => !c.combinado && !c.mimica;
 
 /** Tipos de tarjeta que entran en el mazo según los ajustes. */
 export function tiposEnJuego(c: ConfigPalabra): TipoCarta[] {
-  if (c.combinado) return ['facil', 'media', 'dificil', 'sonidos']; // el combinado siempre incluye sonidos
-  return c.sonidos ? ['sonidos'] : [c.dificultad];
+  if (c.combinado) return normalizarMezcla(c.mezcla);
+  return c.mimica ? ['mimica'] : [c.dificultad];
 }
 
-const PUNTOS_COMBINADO: Record<TipoCarta, number> = { facil: 1, media: 2, dificil: 3, sonidos: 2 };
+export const PUNTOS_COMBINADO: Record<TipoCarta, number> = { facil: 1, media: 2, dificil: 3, mimica: 1 };
 
 /** Puntos de un acierto: en combinado dependen del tipo; si no, siempre 1. */
 export const puntosCarta = (c: ConfigPalabra, tipo: TipoCarta) => (c.combinado ? PUNTOS_COMBINADO[tipo] : 1);

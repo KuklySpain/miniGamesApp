@@ -28,20 +28,22 @@ import { db, Fallo, leerSala, mutarJuego, presentes, renovar, rng, soloAnfitrion
 
 interface Carta {
   palabra: string;
-  prohibidas?: string[]; // las de sonidos no tienen: no se puede decir ninguna palabra
+  prohibidas?: string[]; // las de mímica no tienen: no se puede decir ninguna palabra
 }
 const require = createRequire(import.meta.url);
 const CARTAS: Record<TipoCarta, Carta[]> = require('../../src/data/palabra-cartas.json');
 
 /** Referencia a una tarjeta: «tipo:índice», p. ej. «media:42». */
 type RefCarta = string;
-const TODAS: Record<TipoCarta, RefCarta[]> = Object.fromEntries(
-  (['facil', 'media', 'dificil', 'sonidos'] as const).map((tipo) => [tipo, CARTAS[tipo].map((_, i) => `${tipo}:${i}`)]),
-) as Record<TipoCarta, RefCarta[]>;
-function leerRef(ref: RefCarta): { tipo: TipoCarta; carta: Carta } {
+/** null si la tarjeta ya no existe (sala abierta con una versión anterior). */
+function leerRef(ref: RefCarta): { tipo: TipoCarta; carta: Carta } | null {
   const [tipo, i] = ref.split(':') as [TipoCarta, string];
-  return { tipo, carta: CARTAS[tipo][Number(i)] };
+  const carta = CARTAS[tipo]?.[Number(i)];
+  return carta ? { tipo, carta } : null;
 }
+/** Los mazos se guardan como «12,5,301»: ocupan mucho menos que una lista y se escriben en cada tarjeta. */
+const leerMazo = (tipo: TipoCarta, mazo: unknown) =>
+  (typeof mazo === 'string' && mazo ? mazo.split(',').map(Number) : []).filter((i) => CARTAS[tipo][i]);
 type Anotada = { palabra: string; jugada: Jugada; valor: number; tipo: TipoCarta };
 
 /** Margen para la latencia: un toque justo al acabar el tiempo todavía cuenta. */
@@ -96,8 +98,8 @@ interface Privado {
 }
 
 interface Secreto {
-  /** Un mazo por combinación de tipos en juego (p. ej. «media» o «facil+media+dificil»). */
-  mazos?: Record<string, RefCarta[]>;
+  /** Un mazo por tipo de tarjeta, con los índices que quedan por salir: «12,5,301». */
+  mazos?: Record<string, string>;
   ultima?: RefCarta | null;
   carta?: RefCarta | null;
   jugadas?: Anotada[];
@@ -134,21 +136,22 @@ function cartaActual(j: Juego): { tipo: TipoCarta; carta: Carta } | null {
 function repartirCarta(j: Juego, enSala: readonly string[]) {
   const p = j.publico!;
   const tipos = tiposEnJuego(p.config);
-  const clave = tipos.join('+');
+  // Primero el tipo, todos con la misma probabilidad; después, la siguiente tarjeta de su mazo
+  const tipo = tipos[Math.floor(rng() * tipos.length)];
   j.secreto ??= {};
   const s = j.secreto;
   s.mazos ??= {};
-  const todas = tipos.flatMap((tipo) => TODAS[tipo]);
-  const { carta: ref, mazo } = siguienteCarta(
-    (s.mazos[clave] ?? []).filter((x) => typeof x === 'string'), // descarta mazos de versiones anteriores
-    todas,
-    s.ultima ?? null,
+  const [tipoUltima, iUltima] = (s.ultima ?? '').split(':');
+  const { carta: i, mazo } = siguienteCarta(
+    leerMazo(tipo, s.mazos[tipo]),
+    CARTAS[tipo].map((_, n) => n),
+    tipoUltima === tipo ? Number(iUltima) : null,
     rng,
   );
-  s.mazos[clave] = mazo;
-  s.carta = ref;
-  s.ultima = ref;
-  const { tipo, carta } = leerRef(ref);
+  s.mazos[tipo] = mazo.join(',');
+  s.carta = `${tipo}:${i}`;
+  s.ultima = s.carta;
+  const carta = CARTAS[tipo][i];
   const datos: Privado = {
     carta: { palabra: carta.palabra, prohibidas: carta.prohibidas ?? [], tipo, puntos: puntosCarta(p.config, tipo) },
   };

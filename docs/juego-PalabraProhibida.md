@@ -10,7 +10,7 @@ Todo lo de este documento está **decidido** y construido.
 
 Juego de palabras por equipos para **4 a 20 jugadores**. Los jugadores se conectan a una sala desde su móvil y se reparten en **dos equipos (Rojo y Azul)**. Juegan por turnos.
 
-En cada turno, un jugador (el **descriptor**) ve una palabra objetivo y una lista de **palabras prohibidas**. Tiene un tiempo limitado para que su equipo adivine el máximo de palabras **sin decir ninguna de las prohibidas**. Las tarjetas de **sonidos** se describen solo con sonidos, sin decir ninguna palabra.
+En cada turno, un jugador (el **descriptor**) ve una palabra objetivo y una lista de **palabras prohibidas**. Tiene un tiempo limitado para que su equipo adivine el máximo de palabras **sin decir ninguna de las prohibidas**. Las tarjetas de **mímica** se representan solo con gestos, sin hablar ni hacer ruidos.
 
 Las tarjetas se resuelven deslizándolas o con botones. Gana el equipo con más puntos al terminar las rondas.
 
@@ -19,7 +19,7 @@ Las tarjetas se resuelven deslizándolas o con botones. Gana el equipo con más 
 1. Es un **juego por equipos**: Equipo Rojo y Equipo Azul.
 2. **Reparto equilibrado al entrar:** quien entra por el QR va al equipo con menos jugadores. Si hay empate, se elige equipo al azar. La diferencia nunca supera 1 con el reparto automático.
 3. **El anfitrión mueve jugadores** entre equipos antes de empezar, arrastrándolos. También puede tocar ⠿ para pasar a un jugador al otro equipo.
-4. **Ajustes de la partida:** rondas, tiempo por turno, dificultad, pases por turno, **Combinado** y **Sonidos** (sección 4).
+4. **Ajustes de la partida:** rondas, tiempo por turno, dificultad, pases por turno, **Combinado** y **Solo mímica** (sección 4).
 5. Las tarjetas se **deslizan**: a la izquierda, **acierto**; a la derecha, **pasar**. Además hay botones «Acierto +N» y «Pasar».
 6. Mientras queden pases, pasar no resta puntos. Cuando se agotan, cada pase resta 1 punto.
 7. **El equipo rival ve en directo la tarjeta** del descriptor, para vigilar que no se equivoque.
@@ -58,34 +58,36 @@ Se cambia en el lobby desde «Ajustes de la partida»: antes de la primera parti
 | Dificultad | Fácil, media o difícil | Media |
 | Pases por turno | De 0 a 5 | 1 |
 | Combinado | Activado o desactivado | Desactivado |
-| Sonidos | Activado o desactivado | Desactivado |
+| Tarjetas que entran en Combinado | Fácil, media, difícil y mímica (mínimo 2) | Las cuatro |
+| Solo mímica | Activado o desactivado | Desactivado |
 
 ### 4.1 Dificultad
 - **Fácil:** palabras muy comunes, con 4 prohibidas. Tarjeta con **reborde verde**.
 - **Media:** palabras algo menos comunes, con 5 prohibidas. Tarjeta con **reborde azul**.
 - **Difícil:** palabras menos comunes o abstractas, con 6 prohibidas. Tarjeta con **reborde rojo**.
-- **Combinado** o **Sonidos** desactivan la dificultad. En los ajustes aparece desactivada, con un aviso.
+- **Combinado** o **Solo mímica** desactivan la dificultad. En los ajustes aparece desactivada, con un aviso.
 
 ### 4.2 Combinado
-- Mezcla tarjetas de **las tres dificultades y de sonidos**.
-- Cada acierto suma según el tipo de tarjeta: **fácil 1 punto, media 2, difícil 3 y sonidos 2**.
+- Al activarlo aparece un **selector** con los cuatro tipos de tarjeta: fácil, media, difícil y mímica. El anfitrión decide cuáles entran y cuáles no. Tienen que quedar **al menos dos**.
+- Los tipos elegidos salen con **la misma probabilidad**.
+- Cada acierto suma según el tipo de tarjeta: **fácil 1 punto, media 2, difícil 3 y mímica 1**.
 - La tarjeta muestra lo que vale («+1», «+2», «+3») y el botón de acierto también («Acierto +2»).
-- Con Combinado activado, el interruptor de Sonidos aparece encendido y bloqueado: los sonidos ya están incluidos.
+- Con Combinado activado, el interruptor «Solo mímica» se oculta: la mímica se añade o se quita en el selector.
 
-### 4.3 Sonidos
-- Tarjetas con **marco dorado**. El descriptor **no puede decir ninguna palabra**: solo puede hacer sonidos para que su equipo adivine.
-- No tienen lista de prohibidas. En su lugar muestran «Solo sonidos».
-- El equipo rival vigila que no diga ninguna palabra. Si la dice, tiene que descartar la tarjeta (pasar).
-- **Solo Sonidos** (sin Combinado): todas las tarjetas son de sonidos y cada acierto vale **1 punto**.
+### 4.3 Mímica
+- Tarjetas con **marco dorado**. El descriptor **no puede hablar ni hacer ruidos**: solo puede hacer gestos para que su equipo adivine.
+- No tienen lista de prohibidas. En su lugar muestran «Solo mímica».
+- El equipo rival vigila que no hable ni haga ruidos. Si lo hace, tiene que descartar la tarjeta (pasar).
+- **Solo mímica** (sin Combinado): todas las tarjetas son de mímica y cada acierto vale **1 punto**.
 
-| Combinado | Sonidos | Tarjetas | Puntos por acierto |
+| Combinado | Solo mímica | Tarjetas | Puntos por acierto |
 | --- | --- | --- | --- |
 | No | No | Las de la dificultad elegida | 1 |
-| No | Sí | Solo de sonidos | 1 |
-| Sí | (incluido) | Fácil, media, difícil y sonidos mezcladas | 1, 2, 3 y 2 (sonidos) |
+| No | Sí | Solo de mímica | 1 |
+| Sí | (oculto) | Las elegidas en el selector, mezcladas | Fácil 1, media 2, difícil 3, mímica 1 |
 
 ### 4.4 Aspecto de las tarjetas
-- Cada tarjeta tiene un **marco grueso y una banda superior del color de su tipo** con el nombre del tipo: **verde** (Fácil), **azul** (Media), **rojo** (Difícil) y **dorado brillante** (Sonidos, con icono de altavoz).
+- Cada tarjeta tiene un **marco grueso y una banda superior del color de su tipo** con el nombre del tipo: **verde** (Fácil), **azul** (Media), **rojo** (Difícil) y **dorado brillante** (Mímica, con icono de mano).
 - Con Combinado, la banda muestra también lo que vale la tarjeta.
 
 ### 4.5 Pases por turno
@@ -94,10 +96,10 @@ Se cambia en el lobby desde «Ajustes de la partida»: antes de la primera parti
 
 ## 5. Tarjetas
 
-- **400 tarjetas propias:** 100 fáciles, 100 medias, 100 difíciles y 100 de sonidos.
-- Las de dificultad muestran una **palabra objetivo** y sus **palabras prohibidas** (4, 5 o 6). Las de sonidos solo muestran la palabra.
+- **2493 tarjetas propias:** 600 fáciles, 600 medias, 600 difíciles y 693 de mímica.
+- Las de dificultad muestran una **palabra objetivo** y sus **palabras prohibidas** (4, 5 o 6). Las de mímica solo muestran lo que hay que representar.
 - No se repiten tarjetas en la misma sala hasta agotar el mazo. Al agotarse, se vuelve a barajar.
-- Se editan en `scripts/cartas-palabra.txt`, una por línea (`Palabra: prohibida1, prohibida2, ...`; las de sonidos, solo la palabra). Después se genera el JSON con `node scripts/cartas-palabra.mjs`, que comprueba el número de prohibidas, que no haya repetidas y que ninguna prohibida contenga la palabra.
+- Se editan en `scripts/cartas-palabra.txt`, una por línea (`Palabra: prohibida1, prohibida2, ...`; las de mímica, solo lo que hay que representar). Después se genera el JSON con `node scripts/cartas-palabra.mjs`, que comprueba el número de prohibidas, que no haya repetidas y que ninguna prohibida contenga la palabra.
 
 ### 5.1 Deslizar la tarjeta
 
@@ -130,18 +132,18 @@ Al arrastrar, la tarjeta se inclina y aparece el sello «Acierto» o «Pasar». 
 ### 6.4 Durante el turno
 - **Descriptor:** ve la tarjeta, el tiempo, los pases que le quedan y los puntos del turno.
 - **Compañeros del descriptor:** ven el tiempo y los puntos, **pero no la tarjeta** («No ves la carta»). Adivinan en voz alta.
-- **Equipo rival:** ve **en directo la misma tarjeta** («Carta en directo»), el tiempo y los puntos. Vigila que el descriptor no diga palabras prohibidas, ni ninguna palabra en las tarjetas de sonidos.
+- **Equipo rival:** ve **en directo la misma tarjeta** («Carta en directo»), el tiempo y los puntos. Vigila que el descriptor no diga palabras prohibidas, y que no hable ni haga ruidos en las de mímica.
 - Si el descriptor dice una palabra prohibida, tiene que descartar la tarjeta pasándola: gasta un pase si le queda, o resta un punto si no.
 
 ### 6.5 Fin del turno
 - El turno termina cuando se agota el tiempo. La tarjeta que estuviera en pantalla se descarta **sin puntos ni penalización** y aparece en el resumen como «Tiempo agotado».
-- Todos ven el **resumen del turno**: cada tarjeta con su resultado y su valor, y el total del turno. Con Combinado o Sonidos, cada tarjeta lleva un punto del color de su tipo.
+- Todos ven el **resumen del turno**: cada tarjeta con su resultado y su valor, y el total del turno. Con Combinado o Solo mímica, cada tarjeta lleva un punto del color de su tipo.
 - El anfitrión pulsa **«Continuar»** y se ve el **marcador**, con el total de cada equipo, el desglose por ronda y quién juega después.
 - El anfitrión pulsa **«Siguiente turno»** y empieza la elección del siguiente equipo.
 
 ## 7. Puntuación
 
-- **Acierto:** suma lo que vale la tarjeta. Sin Combinado vale 1. Con Combinado: fácil 1, media 2, difícil 3 y sonidos 2.
+- **Acierto:** suma lo que vale la tarjeta. Sin Combinado vale 1. Con Combinado: fácil 1, media 2, difícil 3 y mímica 1.
 - **Pasar con pases disponibles:** no resta puntos y gasta un pase.
 - **Pasar sin pases disponibles:** resta **1 punto**, sea cual sea la tarjeta.
 - **La puntuación puede ser negativa.**
@@ -151,7 +153,7 @@ Al arrastrar, la tarjeta se inclina y aparece el sello «Acierto» o «Pasar». 
 | Queda 1 pase y el descriptor pasa | 0 puntos, quedan 0 pases |
 | Quedan 0 pases y el descriptor pasa | −1 punto |
 | Acierto (sin Combinado) | +1 punto |
-| Acierto con Combinado | +1 fácil, +2 media, +3 difícil, +2 sonidos |
+| Acierto con Combinado | +1 fácil, +2 media, +3 difícil, +1 mímica |
 | Se acaba el tiempo con una tarjeta en pantalla | 0 puntos |
 
 ## 8. Final de la partida

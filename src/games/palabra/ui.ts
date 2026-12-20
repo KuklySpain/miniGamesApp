@@ -23,7 +23,12 @@ import {
   TIEMPOS,
   normalizarConfig,
   rival,
+  alternarMezcla,
+  puntosCarta,
+  tiposEnJuego,
   usaDificultad,
+  MIN_MEZCLA,
+  TIPOS,
   totalEquipo,
   turnoInfo,
   type ConfigPalabra,
@@ -110,10 +115,15 @@ const orden = (sala: Sala) => (a: string, b: string) =>
 
 const nivel = (d: Dificultad) => t(`palabra.nivel.${d}`);
 
-/** Nombre corto del tipo de tarjetas en juego: «Media», «Combinado», «Sonidos» o «Combinado + sonidos». */
+/** Nombre corto del tipo de tarjetas en juego: «Media», «Mímica» o «Combinado (Fácil + Mímica)». */
 function modoCartas(c: ConfigPalabra): string {
-  if (c.combinado) return t('palabra.ajustes.combinado');
-  if (c.sonidos) return t('palabra.ajustes.sonidos');
+  if (c.combinado) {
+    const tipos = tiposEnJuego(c);
+    return tipos.length === TIPOS.length
+      ? t('palabra.ajustes.combinado')
+      : t('palabra.ajustes.combinadoCon', { tipos: tipos.map((x) => t(`palabra.tipo.${x}`)).join(' + ') });
+  }
+  if (c.mimica) return t('palabra.ajustes.mimica');
   return t(`palabra.ajustes.${c.dificultad}`);
 }
 
@@ -400,6 +410,21 @@ function mountLobby(root: HTMLElement, ctx: PartidaCtx) {
         <output class="stepper__value" aria-live="polite">${valor}</output>
         <button type="button" class="stepper__btn" data-step="${clave}" data-d="1" aria-label="${t('palabra.ajustes.mas')}" ${valor >= max ? 'disabled' : ''}>${icons.plus}</button>
       </div>`;
+    // Con Combinado: qué tipos de tarjeta entran en la mezcla
+    const selectorMezcla = () => `
+          <div class="pp-mezcla" role="group" aria-labelledby="l-mezcla">
+            <p id="l-mezcla" class="pp-mezcla__titulo">${t('palabra.ajustes.mezcla')}</p>
+            <div class="pp-mezcla__tipos">
+              ${TIPOS.map((x) => {
+                const dentro = cfg.mezcla.includes(x);
+                const puntos = puntosCarta(cfg, x);
+                return `<button type="button" class="pp-tipo pp-tipo--${x}" aria-pressed="${dentro}" data-set="mezcla" data-val="${x}" ${dentro && cfg.mezcla.length <= MIN_MEZCLA ? 'disabled' : ''}>
+                  <span class="pp-tipo__marca" aria-hidden="true">${dentro ? icons.check : ''}</span>
+                  <span><strong>${t(`palabra.tipo.${x}`)}</strong><small>${puntos === 1 ? t('palabra.ajustes.unPunto') : t('palabra.ajustes.puntosN', { n: puntos })}</small></span></button>`;
+              }).join('')}
+            </div>
+            <p class="imp-card__help">${t('palabra.ajustes.mezclaAyuda', { n: MIN_MEZCLA })}</p>
+          </div>`;
     return `
       <div class="imp-ajustes">
         <div class="imp-head">
@@ -429,11 +454,11 @@ function mountLobby(root: HTMLElement, ctx: PartidaCtx) {
               <span class="imp-toggle__help">${t('palabra.ajustes.combinadoAyuda')}</span></span>
             <button type="button" class="switch" role="switch" aria-checked="${cfg.combinado}" data-set="combinado" aria-labelledby="l-comb"></button>
           </div>
-          <div class="list__row imp-toggle${cfg.combinado ? ' pp-desactivado' : ''}">
-            <span><span id="l-son" class="imp-toggle__title">${icons.sound} ${t('palabra.ajustes.sonidos')}</span>
-              <span class="imp-toggle__help">${t(cfg.combinado ? 'palabra.ajustes.sonidosAyudaComb' : 'palabra.ajustes.sonidosAyuda')}</span></span>
-            <button type="button" class="switch" role="switch" aria-checked="${cfg.sonidos || cfg.combinado}" data-set="sonidos" aria-labelledby="l-son" ${cfg.combinado ? 'disabled' : ''}></button>
-          </div>
+          ${cfg.combinado ? selectorMezcla() : `<div class="list__row imp-toggle">
+            <span><span id="l-mim" class="imp-toggle__title">${icons.hand} ${t('palabra.ajustes.mimica')}</span>
+              <span class="imp-toggle__help">${t('palabra.ajustes.mimicaAyuda')}</span></span>
+            <button type="button" class="switch" role="switch" aria-checked="${cfg.mimica}" data-set="mimica" aria-labelledby="l-mim"></button>
+          </div>`}
         </div>
         <h2 class="ajustes__label">${t('palabra.ajustes.pasos')}</h2>
         <div class="imp-card">${stepper('pasos', cfg.pasos, 0, MAX_PASOS)}
@@ -562,7 +587,8 @@ function mountLobby(root: HTMLElement, ctx: PartidaCtx) {
       if (set.dataset.set === 'tiempo') cfg.tiempo = Number(set.dataset.val) as ConfigPalabra['tiempo'];
       if (set.dataset.set === 'dificultad') cfg.dificultad = set.dataset.val as Dificultad;
       if (set.dataset.set === 'combinado') cfg.combinado = !cfg.combinado;
-      if (set.dataset.set === 'sonidos') cfg.sonidos = !cfg.sonidos;
+      if (set.dataset.set === 'mezcla') cfg.mezcla = alternarMezcla(cfg.mezcla, set.dataset.val as TipoCarta);
+      if (set.dataset.set === 'mimica') cfg.mimica = !cfg.mimica;
       return pintar();
     }
     const step = target.closest<HTMLButtonElement>('[data-step]');
@@ -791,15 +817,15 @@ function mountPartida(root: HTMLElement, ctx: PartidaCtx) {
     <div class="pp-carta pp-carta--${c.tipo}" ${swipe ? 'data-swipe' : ''}>
       ${swipe ? `<span class="pp-sello pp-sello--ok">${t('palabra.turno.acierto')}</span><span class="pp-sello pp-sello--pasar">${t('palabra.turno.pasar')}</span>` : ''}
       <div class="pp-carta__tipo">
-        <span>${c.tipo === 'sonidos' ? icons.sound : ''}${t(`palabra.tipo.${c.tipo}`)}</span>
+        <span>${c.tipo === 'mimica' ? icons.hand : ''}${t(`palabra.tipo.${c.tipo}`)}</span>
         ${pub!.config.combinado ? `<span class="pp-carta__valor">+${c.puntos}</span>` : ''}
       </div>
       <p class="pp-carta__cabeza">${cabeza}</p>
       <p class="pp-carta__palabra">${esc(c.palabra)}</p>
       ${
-        c.tipo === 'sonidos'
-          ? `<div class="pp-sonidos">${icons.sound}<strong>${t('palabra.turno.soloSonidos')}</strong>
-              <span>${t(swipe ? 'palabra.turno.soloSonidosTexto' : 'palabra.turno.soloSonidosRival')}</span></div>`
+        c.tipo === 'mimica'
+          ? `<div class="pp-mimica">${icons.hand}<strong>${t('palabra.turno.soloMimica')}</strong>
+              <span>${t(swipe ? 'palabra.turno.soloMimicaTexto' : 'palabra.turno.soloMimicaRival')}</span></div>`
           : `<p class="pp-carta__label">${t('palabra.turno.prohibidas')}</p>
              <ul class="pp-carta__lista">${(c.prohibidas ?? []).map((x) => `<li>${icons.x}${esc(x)}</li>`).join('')}</ul>`
       }

@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   normalizarConfig, equipoParaNuevo, motivoNoEmpezar, turnoInfo, disponibles, elegirDescriptor,
-  aplicarCarta, ganador, siguienteCarta, tiposEnJuego, puntosCarta, usaDificultad, CONFIG_POR_DEFECTO, type Equipo,
+  aplicarCarta, ganador, siguienteCarta, tiposEnJuego, puntosCarta, usaDificultad, alternarMezcla, CONFIG_POR_DEFECTO, type Equipo,
 } from '../src/games/palabra/logica.ts';
 
 const semilla = (s: number) => () => ((s = (s * 1664525 + 1013904223) % 2 ** 32) / 2 ** 32);
@@ -10,10 +10,10 @@ const semilla = (s: number) => () => ((s = (s * 1664525 + 1013904223) % 2 ** 32)
 test('config: valores por defecto y límites', () => {
   assert.deepEqual(normalizarConfig(null), CONFIG_POR_DEFECTO);
   assert.deepEqual(normalizarConfig({ rondas: 99, tiempo: 45, dificultad: 'x', pasos: -3, otro: 1 }), {
-    rondas: 10, tiempo: 60, dificultad: 'media', pasos: 0, combinado: false, sonidos: false,
+    rondas: 10, tiempo: 60, dificultad: 'media', pasos: 0, combinado: false, mezcla: ['facil', 'media', 'dificil', 'mimica'], mimica: false,
   });
-  assert.deepEqual(normalizarConfig({ rondas: 1, tiempo: 90, dificultad: 'dificil', pasos: 5, combinado: true, sonidos: 'sí' }), {
-    rondas: 1, tiempo: 90, dificultad: 'dificil', pasos: 5, combinado: true, sonidos: false,
+  assert.deepEqual(normalizarConfig({ rondas: 1, tiempo: 90, dificultad: 'dificil', pasos: 5, combinado: true, mezcla: ['mimica', 'x', 'facil', 'mimica'], mimica: 'sí' }), {
+    rondas: 1, tiempo: 90, dificultad: 'dificil', pasos: 5, combinado: true, mezcla: ['facil', 'mimica'], mimica: false,
   });
 });
 
@@ -91,20 +91,26 @@ test('mazo: no repite y al agotarse vuelve a barajar', () => {
   assert.equal(s.mazo.length, 1);
 });
 
-test('modos: combinado, sonidos y dificultad', () => {
+test('modos: combinado, mímica y dificultad', () => {
   const base = { ...CONFIG_POR_DEFECTO, dificultad: 'dificil' as const };
   assert.deepEqual(tiposEnJuego(base), ['dificil']);
   assert.ok(usaDificultad(base));
   const comb = { ...base, combinado: true };
-  assert.deepEqual(tiposEnJuego(comb), ['facil', 'media', 'dificil', 'sonidos']);
-  assert.equal(puntosCarta(comb, 'sonidos'), 2);
+  assert.deepEqual(tiposEnJuego(comb), ['facil', 'media', 'dificil', 'mimica']);
+  assert.equal(puntosCarta(comb, 'mimica'), 1);
   assert.ok(!usaDificultad(comb));
   assert.deepEqual(['facil', 'media', 'dificil'].map((t) => puntosCarta(comb, t as never)), [1, 2, 3]);
-  const son = { ...base, sonidos: true };
-  assert.deepEqual(tiposEnJuego(son), ['sonidos']);
-  assert.equal(puntosCarta(son, 'sonidos'), 1);
-  const ambos = { ...base, combinado: true, sonidos: true };
-  assert.deepEqual(tiposEnJuego(ambos), ['facil', 'media', 'dificil', 'sonidos']);
-  assert.equal(puntosCarta(ambos, 'sonidos'), 2);
+  const mim = { ...base, mimica: true };
+  assert.deepEqual(tiposEnJuego(mim), ['mimica']);
+  assert.equal(puntosCarta(mim, 'mimica'), 1);
+  // El selector manda sobre «Solo mímica»
+  assert.deepEqual(tiposEnJuego({ ...mim, combinado: true, mezcla: ['facil', 'dificil'] }), ['facil', 'dificil']);
   assert.equal(puntosCarta(base, 'dificil'), 1);
+});
+
+test('mezcla de combinado: quitar, añadir y mínimo de dos tipos', () => {
+  assert.deepEqual(alternarMezcla(['facil', 'media', 'dificil', 'mimica'], 'mimica'), ['facil', 'media', 'dificil']);
+  assert.deepEqual(alternarMezcla(['media', 'mimica'], 'facil'), ['facil', 'media', 'mimica']);
+  assert.deepEqual(alternarMezcla(['media', 'mimica'], 'media'), ['media', 'mimica']);
+  assert.deepEqual(normalizarConfig({ combinado: true, mezcla: ['media'] }).mezcla, CONFIG_POR_DEFECTO.mezcla);
 });
