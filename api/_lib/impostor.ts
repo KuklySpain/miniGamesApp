@@ -19,7 +19,7 @@ import { db, Fallo, leerSala, mutarJuego, presentes, renovar, rng, soloAnfitrion
 const require = createRequire(import.meta.url);
 const PALABRAS: { palabra: string; pista: string }[] = require('../../src/data/impostor-palabras.json').palabras;
 
-export type Fase = 'lobby' | 'roles' | 'ronda' | 'resultado' | 'fin' | 'revelado';
+export type Fase = 'lobby' | 'roles' | 'ronda' | 'resultado' | 'intento' | 'fin' | 'revelado';
 type Marcas = Record<string, true>;
 
 export interface Resultado {
@@ -29,15 +29,27 @@ export interface Resultado {
   empate: boolean;
   ultimoIntento: boolean;
   quedan: number;
+  /** Resultado del último intento, cuando ya se ha resuelto. */
+  intento?: 'acertado' | 'fallado';
+}
+
+/**
+ * Impostor eliminado que está diciendo la palabra en voz alta. Mientras tanto nadie ve la palabra:
+ * se revela al terminar la partida. «siFalla» es quien gana si falla (null: la partida sigue).
+ */
+export interface Intento {
+  uid: string;
+  nombre: string;
+  siFalla: Ganador | null;
 }
 
 export interface Final {
   ganador: Ganador | null;
-  motivo: 'votacion' | 'revelado' | 'abandono';
+  motivo: 'votacion' | 'revelado' | 'abandono' | 'intento';
   palabra: string;
   pista: string;
   roles: Record<string, Rol>;
-  /** Último impostor eliminado con último intento pendiente (lo resuelve el grupo de palabra). */
+  /** Ya no se usa: el intento se resuelve antes de terminar (fase «intento»). */
   pendienteIntento: string | null;
 }
 
@@ -54,6 +66,7 @@ export interface Publico {
   votaron?: Marcas;
   empieza?: string | null;
   resultado?: Resultado | null;
+  intento?: Intento | null;
   final?: Final | null;
 }
 
@@ -89,11 +102,12 @@ const mutar = (codigo: string, fn: (j: Juego) => Juego, permitirVacio = false) =
 const vivosPresentes = (p: Publico, sala: SalaDb, excluir?: string) =>
   claves(p.vivos).filter((uid) => uid !== excluir && sala.jugadores?.[uid]);
 
-function terminar(j: Juego, ganador: Ganador | null, motivo: Final['motivo'], pendienteIntento: string | null = null) {
+function terminar(j: Juego, ganador: Ganador | null, motivo: Final['motivo']) {
   const p = j.publico!;
   const s = j.secreto!;
   p.fase = motivo === 'revelado' ? 'revelado' : 'fin';
-  p.final = { ganador, motivo, palabra: s.palabra, pista: s.pista, roles: s.roles, pendienteIntento };
+  p.intento = null;
+  p.final = { ganador, motivo, palabra: s.palabra, pista: s.pista, roles: s.roles, pendienteIntento: null };
   p.votaron = {};
   j.privado = null; // ya no hace falta ocultar nada
   delete s.votos;
@@ -119,11 +133,34 @@ function resolverSiCompleto(j: Juego, vivos: string[]) {
     quedan: quedan.length,
   };
   const ganador = comprobarVictoria(s.roles, quedan);
-  if (ganador) {
-    const pendiente = ganador === 'jugadores' && p.resultado.ultimoIntento ? r.eliminado : null;
-    terminar(j, ganador, 'votacion', pendiente);
+  if (p.resultado.ultimoIntento && ganador !== 'impostores') {
+    // Primero el intento, sin revelar la palabra; el anfitrión dice si ha acertado
+    p.fase = 'intento';
+    p.intento = { uid: r.eliminado, nombre: p.resultado.nombre, siFalla: ganador };
+    // La palabra, para comprobar el intento: solo a los que no son impostores (nunca al que adivina)
+    j.privado = Object.fromEntries(
+      claves(p.participantes)
+        .filter((u) => s.roles[u] === 'jugador')
+        .map((u) => [u, { rol: 'jugador' as Rol, palabra: s.palabra, ...(p.config.pista && { pista: s.pista }) }]),
+    );
+  } else if (ganador) {
+    terminar(j, ganador, 'votacion');
   } else {
     p.fase = 'resultado';
+  }
+}
+
+/** Cierra el último intento: si acierta ganan los impostores; si falla, gana quien tocara o sigue la partida. */
+function cerrarIntento(j: Juego, acertado: boolean) {
+  const p = j.publico!;
+  const it = p.intento!;
+  if (p.resultado) p.resultado = { ...p.resultado, ultimoIntento: false, intento: acertado ? 'acertado' : 'fallado' };
+  if (acertado) terminar(j, 'impostores', 'intento');
+  else if (it.siFalla) terminar(j, it.siFalla, 'votacion');
+  else {
+    p.fase = 'resultado';
+    p.intento = null;
+    j.privado = null; // la partida sigue: la palabra vuelve a estar oculta
   }
 }
 
@@ -235,6 +272,18 @@ export async function siguienteRonda(codigo: string, uid: string) {
   await renovar(codigo, sala);
 }
 
+/** El anfitrión dice si el impostor eliminado ha acertado la palabra. */
+export async function resolverIntento(codigo: string, uid: string, acertado: unknown) {
+  if (typeof acertado !== 'boolean') throw new Fallo('accion-invalida');
+  const sala = await leerSala(codigo);
+  soloAnfitrion(sala, uid);
+  await mutar(codigo, (j) => {
+    if (j.publico?.fase !== 'intento' || !j.publico.intento) throw new Fallo('fase-incorrecta', 409);
+    cerrarIntento(j, acertado);
+    return j;
+  });
+}
+
 export async function votar(codigo: string, uid: string, objetivo: unknown) {
   const sala = await leerSala(codigo);
   await mutar(codigo, (j) => {
@@ -257,7 +306,14 @@ export async function alSalir(codigo: string, sala: SalaDb, objetivo: string) {
 
   await mutar(codigo, (j) => {
     const p = j.publico;
-    if (!p || !p.participantes?.[objetivo] || !['roles', 'ronda', 'resultado'].includes(p.fase)) return j;
+    if (!p || !p.participantes?.[objetivo] || !['roles', 'ronda', 'resultado', 'intento'].includes(p.fase)) return j;
+    if (p.fase === 'intento') {
+      // Si se va quien tenía el intento, cuenta como fallado; si se va otro, se decide después
+      delete p.vivos?.[objetivo];
+      if (j.privado) delete j.privado[objetivo];
+      if (p.intento?.uid === objetivo) cerrarIntento(j, false);
+      return j;
+    }
     delete p.vivos?.[objetivo];
     delete p.votaron?.[objetivo];
     if (j.privado) delete j.privado[objetivo];
@@ -274,7 +330,7 @@ export async function revelar(codigo: string, uid: string) {
   const sala = await leerSala(codigo);
   soloAnfitrion(sala, uid);
   await mutar(codigo, (j) => {
-    if (!['roles', 'ronda', 'resultado'].includes(j.publico!.fase)) throw new Fallo('fase-incorrecta', 409);
+    if (!['roles', 'ronda', 'resultado', 'intento'].includes(j.publico!.fase)) throw new Fallo('fase-incorrecta', 409);
     terminar(j, null, 'revelado');
     return j;
   });

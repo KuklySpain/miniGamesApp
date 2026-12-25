@@ -22,6 +22,7 @@ const JUEGOS: Record<string, ServidorJuego> = {
       siguiente: (c, u) => impostor.siguienteRonda(c, u),
       votar: (c, u, b) => impostor.votar(c, u, b.jugador),
       revelar: (c, u) => impostor.revelar(c, u),
+      intento: (c, u, b) => impostor.resolverIntento(c, u, b.acertado),
     },
     alSalir: impostor.alSalir,
   },

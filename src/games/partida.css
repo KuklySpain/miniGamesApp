@@ -247,13 +247,112 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 10px;
-  margin-bottom: 8px;
+  justify-content: space-between;
+  gap: 10px 12px;
+  margin-bottom: 14px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--accent, #f5a623) 16%, var(--surface));
+  border: 2px solid color-mix(in srgb, var(--accent, #f5a623) 55%, transparent);
+}
+.imp-ronda__num {
+  font: 800 26px var(--font-display);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--text);
 }
 .imp-ronda__empieza {
-  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.imp-ronda__empieza small {
+  display: block;
+  font-size: 12px;
   font-weight: 700;
   color: var(--text-2);
+}
+.imp-ronda__empieza strong {
+  display: block;
+  font: 800 19px var(--font-display);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+/* Pantalla «Ronda N» entre rondas */
+.imp-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, #ffcf4d 0%, #f5a623 38%, #e2553b 100%);
+  color: #fff;
+  text-align: center;
+  cursor: pointer;
+  animation: imp-intro-in 0.35s ease-out, imp-intro-out 0.4s ease-in 2.8s forwards;
+}
+.imp-intro__sol {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  width: 190vmax;
+  height: 190vmax;
+  margin: -95vmax 0 0 -95vmax;
+  background: repeating-conic-gradient(rgba(255, 255, 255, 0.16) 0deg 10deg, transparent 10deg 20deg);
+  animation: imp-intro-giro 12s linear infinite;
+}
+.imp-intro__caja {
+  position: relative;
+  padding: 0 24px;
+  text-shadow: 0 3px 12px rgba(120, 40, 0, 0.35);
+}
+.imp-intro__label {
+  margin: 0;
+  font: 800 30px var(--font-display);
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  animation: imp-intro-sube 0.5s 0.1s ease-out both;
+}
+.imp-intro__num {
+  margin: -6px 0 10px;
+  font: 900 min(52vw, 220px) / 1 var(--font-display);
+  animation: imp-intro-pop 0.7s 0.15s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+.imp-intro__empieza {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  opacity: 0.9;
+  animation: imp-intro-sube 0.5s 0.55s ease-out both;
+}
+.imp-intro__nombre {
+  margin: 2px 0 0;
+  font: 800 30px var(--font-display);
+  animation: imp-intro-sube 0.5s 0.65s ease-out both;
+}
+@keyframes imp-intro-in {
+  from { opacity: 0; }
+}
+@keyframes imp-intro-out {
+  to { opacity: 0; transform: scale(1.06); }
+}
+@keyframes imp-intro-giro {
+  to { transform: rotate(360deg); }
+}
+@keyframes imp-intro-pop {
+  from { opacity: 0; transform: scale(0.3) rotate(-12deg); }
+}
+@keyframes imp-intro-sube {
+  from { opacity: 0; transform: translateY(18px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .imp-intro,
+  .imp-intro * {
+    animation: none !important;
+  }
 }
 
 /* Votación */

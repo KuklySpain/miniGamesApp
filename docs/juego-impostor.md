@@ -63,8 +63,9 @@ Se define en el lobby, antes de empezar, desde el botón «Ajustes de la partida
 | 20 | 13 |
 
 ### 4.4 Último intento
-- **Activado:** cuando un impostor es eliminado por votación, tiene **una oportunidad de decir la palabra en voz alta**. Si acierta, **ganan los impostores**: el anfitrión lo comprueba de palabra con el grupo y usa sus controles para reiniciar o finalizar. Si falla, la partida sigue con normalidad.
-- La app no registra el intento: en la pantalla del eliminado muestra el aviso «X tiene un último intento para adivinar la palabra en voz alta».
+- **Activado:** cuando un impostor es eliminado por votación, tiene **una oportunidad de decir la palabra en voz alta**. Si acierta, **ganan los impostores**. Si falla, la partida sigue con normalidad (o ganan los jugadores, si era el último impostor).
+- Durante el intento **el impostor no ve la palabra**, ni ningún otro impostor. Los jugadores sí la ven en su móvil, para comprobar si acierta. Al terminar la partida se revela a todos.
+- El **anfitrión** comprueba de palabra con el grupo y pulsa «Ha acertado» o «Ha fallado». Si el impostor sale de la sala durante el intento, cuenta como fallado.
 - **Desactivado:** el impostor eliminado no tiene oportunidad.
 - Si hay varios impostores, cada uno tiene su propio intento al ser eliminado.
 
@@ -95,7 +96,7 @@ Se define en el lobby, antes de empezar, desde el botón «Ajustes de la partida
    - Mientras falten votos, nadie ve resultados parciales. Sí se ve quién ha votado ya (sin saber a quién).
    - Si hay empate, se elimina a uno de los más votados al azar.
    - Cuando han votado todos, el resultado aparece **a la vez en todos los móviles**: el nombre del eliminado y si era o no impostor.
-4. **Último intento** (si está activado y el eliminado era impostor): el impostor dice la palabra en voz alta. La app solo muestra el aviso. Si acierta, el anfitrión reinicia o finaliza la partida desde sus controles.
+4. **Último intento** (si está activado y el eliminado era impostor): el impostor dice la palabra en voz alta, sin verla en pantalla (los jugadores sí la ven para comprobarlo). El anfitrión pulsa «Ha acertado» (ganan los impostores) o «Ha fallado».
 5. **Comprobación de victoria** (sección 7). Si nadie ha ganado, el anfitrión pulsa «Siguiente ronda» y se juega solo con los jugadores vivos.
 
 Los jugadores eliminados siguen en la sala como espectadores: ven los resultados, pero no votan ni dan pistas.
@@ -106,9 +107,9 @@ Se comprueban tras cada eliminación.
 
 - **Ganan los impostores** si ocurre cualquiera de estas cosas:
   - Impostores vivos **≥** jugadores no impostores vivos (mayoría o empate).
-  - **Aciertan la palabra** en su último intento (lo resuelve el anfitrión de palabra, ver 4.4).
+  - **Aciertan la palabra** en su último intento (lo marca el anfitrión, ver 4.4).
 - **Ganan los jugadores** si eliminan a **todos** los impostores.
-- Si el último impostor eliminado tiene último intento, la pantalla final lo recuerda: «Si X ha acertado la palabra, ganan los impostores».
+- Si el último impostor eliminado tiene último intento, la victoria se decide después del intento: hasta entonces no se revela la palabra.
 
 ## 8. Controles del anfitrión
 
