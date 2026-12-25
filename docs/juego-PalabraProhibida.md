@@ -128,7 +128,7 @@ Al arrastrar, la tarjeta se inclina y aparece el sello «Acierto» o «Pasar». 
 
 ### 6.3 Aviso al jugador elegido
 1. En su móvil aparece **«Has sido elegido»**, con el tiempo, los pases y la dificultad o el modo de tarjetas.
-2. Tiene **15 segundos** para pulsar **«Listo»**. Si no responde, su equipo vuelve a votar sin él (o, al azar, se elige a otro).
+2. Pulsa **«Listo»** cuando esté preparado: **no hay cuenta atrás**. Mientras, los demás ven «X va a describir». Solo si sale de la sala se elige a otra persona.
 3. Al pulsar «Listo» hay una **cuenta atrás de 3 segundos** en todos los móviles y después arranca el temporizador.
 
 ### 6.4 Durante el turno

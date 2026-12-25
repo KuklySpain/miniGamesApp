@@ -792,7 +792,7 @@ function mountPartida(root: HTMLElement, ctx: PartidaCtx) {
           <h1 class="imp-result__name">${t('palabra.listo.otrosTitulo', { nombre: esc(nombre(el)) })}</h1>
           ${chipEquipo(pub!.equipo!)}
           ${c.azar ? `<p class="imp-note">${icons.shuffle} ${t('palabra.listo.alAzar')}</p>` : ''}
-          <p class="imp-hero__text">${t('palabra.listo.otrosTexto')} <span data-reloj="${pub!.limite}"></span></p>
+          <p class="imp-hero__text">${t('palabra.listo.otrosTexto')}</p>
         </div>`;
     }
     return `
@@ -810,7 +810,6 @@ function mountPartida(root: HTMLElement, ctx: PartidaCtx) {
       ${alerta}
       <div class="sala__actions imp-actions">
         <button class="btn" data-act="listo">${icons.check}${t('palabra.listo.boton')}</button>
-        <p class="imp-count">${t('palabra.listo.aviso', { tiempo: `<span data-reloj="${pub!.limite}"></span>` })}</p>
       </div>`;
   };
 

@@ -333,7 +333,6 @@
       "pases": "{n} pases",
       "unPase": "1 pase",
       "boton": "Listo",
-      "aviso": "Si no respondes en {tiempo}, se elegirá a otra persona.",
       "otrosTitulo": "{nombre} va a describir",
       "otrosTexto": "Esperando a que esté listo…"
     },

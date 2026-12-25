@@ -47,9 +47,8 @@ export const MAX_PASOS = 5;
 export const TIEMPOS = [30, 60, 90] as const;
 export const PROHIBIDAS: Record<Dificultad, number> = { facil: 4, media: 5, dificil: 6 };
 
-/** Segundos para votar al descriptor, para pulsar «Listo» y de cuenta atrás. */
+/** Segundos para votar al descriptor y de cuenta atrás. Para pulsar «Listo» no hay límite. */
 export const T_ELECCION = 20;
-export const T_LISTO = 15;
 export const T_CUENTA = 3;
 
 const entre = (n: unknown, min: number, max: number, def: number) =>

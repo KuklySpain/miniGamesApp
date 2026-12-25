@@ -4,7 +4,6 @@ import {
   CONFIG_POR_DEFECTO,
   T_CUENTA,
   T_ELECCION,
-  T_LISTO,
   aplicarCarta,
   disponibles,
   elegirDescriptor,
@@ -196,23 +195,23 @@ function entrarEleccion(j: Juego, enSala: readonly string[], ahora: number) {
   const d = disponibles(equipoEnSala, p.jugaron?.[equipo], p.saltados);
   if (d.nuevoCiclo) p.jugaron = { ...(p.jugaron ?? {}), [equipo]: {} };
   p.candidatos = marcas(d.lista);
-  if (d.lista.length === 1) return pasarAListo(j, d.lista[0], ahora);
+  if (d.lista.length === 1) return pasarAListo(j, d.lista[0]);
   // Al azar: sin votación, entre quienes aún no han jugado en este ciclo
-  if (p.config.azar) return pasarAListo(j, d.lista[Math.floor(rng() * d.lista.length)], ahora);
+  if (p.config.azar) return pasarAListo(j, d.lista[Math.floor(rng() * d.lista.length)]);
   p.fase = 'eleccion';
   p.limite = ahora + T_ELECCION * 1000;
 }
 
-function pasarAListo(j: Juego, elegido: string, ahora: number) {
+function pasarAListo(j: Juego, elegido: string) {
   const p = j.publico!;
   p.elegido = elegido;
   p.fase = 'listo';
-  p.limite = ahora + T_LISTO * 1000;
+  p.limite = null; // sin prisa: se espera a que pulse «Listo» (solo se cambia si sale de la sala)
 }
 
-function resolverEleccion(j: Juego, ahora: number) {
+function resolverEleccion(j: Juego) {
   const p = j.publico!;
-  pasarAListo(j, elegirDescriptor(p.votos ?? {}, Object.keys(p.candidatos ?? {}), rng), ahora);
+  pasarAListo(j, elegirDescriptor(p.votos ?? {}, Object.keys(p.candidatos ?? {}), rng));
 }
 
 /** ¿Han votado ya todos los del equipo que siguen en la sala? */
@@ -350,7 +349,7 @@ export async function votar(codigo: string, uid: string, candidato: unknown) {
     if (typeof candidato !== 'string' || !p.candidatos?.[candidato]) throw new Fallo('voto-invalido');
     if (p.votos?.[uid]) throw new Fallo('ya-votado', 409);
     p.votos = { ...(p.votos ?? {}), [uid]: candidato };
-    if (todosVotaron(p, enSala)) resolverEleccion(j, Date.now());
+    if (todosVotaron(p, enSala)) resolverEleccion(j);
     return j;
   });
 }
@@ -417,9 +416,9 @@ export async function tick(codigo: string, uid: string) {
       // Si el elegido ya no está, se vuelve a elegir
       for (const c of Object.keys(p.candidatos ?? {})) if (!enSala.includes(c)) delete p.candidatos![c];
       if (!Object.keys(p.candidatos ?? {}).length) entrarEleccion(j, enSala, ahora);
-      else resolverEleccion(j, ahora);
+      else resolverEleccion(j);
     } else if (p.fase === 'listo' && (vencido || !enSala.includes(p.elegido!))) {
-      // No ha pulsado «Listo»: su equipo vuelve a votar sin él
+      // El elegido ya no está en la sala (o una partida antigua con plazo): se elige a otro sin él
       p.saltados = { ...(p.saltados ?? {}), [p.elegido!]: true };
       entrarEleccion(j, enSala, ahora);
     } else if (p.fase === 'turno') {
@@ -478,7 +477,7 @@ export async function alSalir(codigo: string, sala: SalaDb, objetivo: string) {
       delete p.votos?.[objetivo];
       delete p.candidatos?.[objetivo];
       if (!Object.keys(p.candidatos ?? {}).length) entrarEleccion(j, enSala, ahora);
-      else if (todosVotaron(p, enSala)) resolverEleccion(j, ahora);
+      else if (todosVotaron(p, enSala)) resolverEleccion(j);
     } else if (p.fase === 'listo' && p.elegido === objetivo) {
       entrarEleccion(j, enSala, ahora);
     } else if (p.fase === 'turno' && p.elegido === objetivo) {
