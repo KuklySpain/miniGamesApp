@@ -10,10 +10,10 @@ const semilla = (s: number) => () => ((s = (s * 1664525 + 1013904223) % 2 ** 32)
 test('config: valores por defecto y límites', () => {
   assert.deepEqual(normalizarConfig(null), CONFIG_POR_DEFECTO);
   assert.deepEqual(normalizarConfig({ rondas: 99, tiempo: 45, dificultad: 'x', pasos: -3, otro: 1 }), {
-    rondas: 10, tiempo: 60, dificultad: 'media', pasos: 0, combinado: false, mezcla: ['facil', 'media', 'dificil', 'mimica'], mimica: false,
+    rondas: 10, tiempo: 60, dificultad: 'media', pasos: 0, combinado: false, mezcla: ['facil', 'media', 'dificil', 'mimica'], azar: true, mimica: false,
   });
-  assert.deepEqual(normalizarConfig({ rondas: 1, tiempo: 90, dificultad: 'dificil', pasos: 5, combinado: true, mezcla: ['mimica', 'x', 'facil', 'mimica'], mimica: 'sí' }), {
-    rondas: 1, tiempo: 90, dificultad: 'dificil', pasos: 5, combinado: true, mezcla: ['facil', 'mimica'], mimica: false,
+  assert.deepEqual(normalizarConfig({ rondas: 1, tiempo: 90, dificultad: 'dificil', pasos: 5, combinado: true, mezcla: ['mimica', 'x', 'facil', 'mimica'], azar: false, mimica: 'sí' }), {
+    rondas: 1, tiempo: 90, dificultad: 'dificil', pasos: 5, combinado: true, mezcla: ['facil', 'mimica'], azar: false, mimica: false,
   });
 });
 

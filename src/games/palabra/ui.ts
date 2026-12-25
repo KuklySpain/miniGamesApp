@@ -133,6 +133,7 @@ function resumenConfig(c: ConfigPalabra): string {
     `${c.tiempo} s`,
     modoCartas(c),
     c.pasos === 1 ? t('palabra.ajustes.unPase') : t('palabra.ajustes.pasesN', { n: c.pasos }),
+    ...(c.azar ? [t('palabra.ajustes.azarCorto')] : []),
   ].join(' · ');
 }
 
@@ -448,6 +449,14 @@ function mountLobby(root: HTMLElement, ctx: PartidaCtx) {
               ? t('palabra.ajustes.dificultadAyuda', { nivel: nivel(cfg.dificultad), n: PROHIBIDAS[cfg.dificultad] })
               : t('palabra.ajustes.dificultadDesactivada')
           }</p></div>
+        <h2 class="ajustes__label">${t('palabra.ajustes.quienDescribe')}</h2>
+        <div class="list imp-toggles">
+          <div class="list__row imp-toggle">
+            <span><span id="l-azar" class="imp-toggle__title">${icons.shuffle} ${t('palabra.ajustes.azar')}</span>
+              <span class="imp-toggle__help">${t(cfg.azar ? 'palabra.ajustes.azarAyuda' : 'palabra.ajustes.votacionAyuda')}</span></span>
+            <button type="button" class="switch" role="switch" aria-checked="${cfg.azar}" data-set="azar" aria-labelledby="l-azar"></button>
+          </div>
+        </div>
         <div class="list imp-toggles">
           <div class="list__row imp-toggle">
             <span><span id="l-comb" class="imp-toggle__title">${t('palabra.ajustes.combinado')}</span>
@@ -589,6 +598,7 @@ function mountLobby(root: HTMLElement, ctx: PartidaCtx) {
       if (set.dataset.set === 'combinado') cfg.combinado = !cfg.combinado;
       if (set.dataset.set === 'mezcla') cfg.mezcla = alternarMezcla(cfg.mezcla, set.dataset.val as TipoCarta);
       if (set.dataset.set === 'mimica') cfg.mimica = !cfg.mimica;
+      if (set.dataset.set === 'azar') cfg.azar = !cfg.azar;
       return pintar();
     }
     const step = target.closest<HTMLButtonElement>('[data-step]');
@@ -781,6 +791,7 @@ function mountPartida(root: HTMLElement, ctx: PartidaCtx) {
           ${avatar(el, nombre(el), 'avatar--xl')}
           <h1 class="imp-result__name">${t('palabra.listo.otrosTitulo', { nombre: esc(nombre(el)) })}</h1>
           ${chipEquipo(pub!.equipo!)}
+          ${c.azar ? `<p class="imp-note">${icons.shuffle} ${t('palabra.listo.alAzar')}</p>` : ''}
           <p class="imp-hero__text">${t('palabra.listo.otrosTexto')} <span data-reloj="${pub!.limite}"></span></p>
         </div>`;
     }
@@ -788,7 +799,7 @@ function mountPartida(root: HTMLElement, ctx: PartidaCtx) {
       <div class="imp-center imp-result">
         ${avatar(yo, nombre(yo), 'avatar--xl')}
         ${chipEquipo(pub!.equipo!)}
-        <h1 class="imp-result__name">${t('palabra.listo.titulo')}</h1>
+        <h1 class="imp-result__name">${t(c.azar ? 'palabra.listo.tituloAzar' : 'palabra.listo.titulo')}</h1>
         <p class="imp-hero__text">${t('palabra.listo.texto')}</p>
         <div class="pp-chips">
           <span class="chip">${c.tiempo} s</span>

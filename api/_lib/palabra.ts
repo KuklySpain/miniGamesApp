@@ -197,6 +197,8 @@ function entrarEleccion(j: Juego, enSala: readonly string[], ahora: number) {
   if (d.nuevoCiclo) p.jugaron = { ...(p.jugaron ?? {}), [equipo]: {} };
   p.candidatos = marcas(d.lista);
   if (d.lista.length === 1) return pasarAListo(j, d.lista[0], ahora);
+  // Al azar: sin votación, entre quienes aún no han jugado en este ciclo
+  if (p.config.azar) return pasarAListo(j, d.lista[Math.floor(rng() * d.lista.length)], ahora);
   p.fase = 'eleccion';
   p.limite = ahora + T_ELECCION * 1000;
 }

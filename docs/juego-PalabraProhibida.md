@@ -57,6 +57,7 @@ Se cambia en el lobby desde «Ajustes de la partida»: antes de la primera parti
 | Tiempo por turno | 30, 60 o 90 segundos | 60 s |
 | Dificultad | Fácil, media o difícil | Media |
 | Pases por turno | De 0 a 5 | 1 |
+| Elegir al azar quién describe | Activado o desactivado (se vota) | Activado |
 | Combinado | Activado o desactivado | Desactivado |
 | Tarjetas que entran en Combinado | Fácil, media, difícil y mímica (mínimo 2) | Las cuatro |
 | Solo mímica | Activado o desactivado | Desactivado |
@@ -117,7 +118,8 @@ Al arrastrar, la tarjeta se inclina y aparece el sello «Acierto» o «Pasar». 
 - Las rondas van de **1 a 10** y no dependen del tamaño de los equipos. Cuando todos los jugadores de un equipo han descrito, vuelven a estar todos disponibles.
 
 ### 6.2 Elección del descriptor
-- Antes de cada turno, el equipo que juega **vota** quién describe. Hay **20 segundos**.
+- Con **«Elegir al azar»** activado (por defecto), no hay votación: la app elige al azar entre los del equipo que **todavía no han jugado** en el ciclo, y pasa directamente al aviso (6.3). Nadie repite hasta que hayan jugado todos los de su equipo.
+- Si se desactiva, antes de cada turno el equipo que juega **vota** quién describe. Hay **20 segundos**.
 - Solo se puede elegir a quien **todavía no ha jugado** en el ciclo. Los que ya jugaron aparecen marcados como «Ya ha jugado» y bloqueados.
 - Se ven los votos de cada candidato, cuántos han votado y el tiempo que queda.
 - Gana el más votado. Si hay empate, o se acaba el tiempo, se elige al azar entre los más votados. Si nadie ha votado, se elige al azar entre todos los disponibles.
@@ -126,7 +128,7 @@ Al arrastrar, la tarjeta se inclina y aparece el sello «Acierto» o «Pasar». 
 
 ### 6.3 Aviso al jugador elegido
 1. En su móvil aparece **«Has sido elegido»**, con el tiempo, los pases y la dificultad o el modo de tarjetas.
-2. Tiene **15 segundos** para pulsar **«Listo»**. Si no responde, su equipo vuelve a votar sin él.
+2. Tiene **15 segundos** para pulsar **«Listo»**. Si no responde, su equipo vuelve a votar sin él (o, al azar, se elige a otro).
 3. Al pulsar «Listo» hay una **cuenta atrás de 3 segundos** en todos los móviles y después arranca el temporizador.
 
 ### 6.4 Durante el turno

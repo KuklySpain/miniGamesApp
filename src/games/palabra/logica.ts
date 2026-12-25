@@ -22,6 +22,8 @@ export interface ConfigPalabra {
   combinado: boolean;
   /** Tipos que entran en Combinado (mínimo MIN_MEZCLA). */
   mezcla: TipoCarta[];
+  /** El descriptor se elige al azar entre quienes aún no han jugado, en lugar de votarlo. */
+  azar: boolean;
   /** Solo tarjetas de mímica (1 punto). Desactiva la dificultad. Con combinado no se usa. */
   mimica: boolean;
 }
@@ -33,6 +35,7 @@ export const CONFIG_POR_DEFECTO: ConfigPalabra = {
   pasos: 1,
   combinado: false,
   mezcla: [...TIPOS],
+  azar: true,
   mimica: false,
 };
 
@@ -75,6 +78,7 @@ export function normalizarConfig(raw: unknown): ConfigPalabra {
     pasos: entre(c.pasos, 0, MAX_PASOS, d.pasos),
     combinado: c.combinado === true,
     mezcla: normalizarMezcla(c.mezcla),
+    azar: typeof c.azar === 'boolean' ? c.azar : d.azar,
     mimica: c.mimica === true,
   };
 }
