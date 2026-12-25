@@ -18,6 +18,7 @@ const JUEGOS: Record<string, ServidorJuego> = {
     acciones: {
       configurar: (c, u, b) => impostor.configurar(c, u, b.config),
       iniciar: (c, u) => impostor.iniciar(c, u),
+      reiniciar: (c, u) => impostor.reiniciar(c, u),
       ocultar: (c, u) => impostor.ocultarRol(c, u),
       siguiente: (c, u) => impostor.siguienteRonda(c, u),
       votar: (c, u, b) => impostor.votar(c, u, b.jugador),

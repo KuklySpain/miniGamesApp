@@ -155,7 +155,26 @@ export async function configurar(codigo: string, uid: string, config: unknown) {
   );
 }
 
-/** Empezar (desde el lobby) o reiniciar (tras revelar o terminar), con la misma configuración. */
+/**
+ * Tras revelar o terminar: vuelve a la sala de espera con la misma configuración.
+ * Allí el anfitrión puede cambiar los ajustes, esperar a que entren más jugadores y empezar otra.
+ */
+export async function reiniciar(codigo: string, uid: string) {
+  const sala = await leerSala(codigo);
+  soloAnfitrion(sala, uid);
+  await mutar(codigo, (j) => {
+    const p = j.publico;
+    if (!p || !['fin', 'revelado'].includes(p.fase)) throw new Fallo('fase-incorrecta', 409);
+    j.publico = { config: p.config, partida: p.partida, fase: 'lobby', ronda: 0 };
+    j.privado = null;
+    j.secreto = { usadas: j.secreto?.usadas ?? [] } as Secreto; // no repetir palabras en la misma sala
+    return j;
+  });
+  await db().ref(`salas/${codigo}/estado`).set('esperando');
+  await renovar(codigo, sala);
+}
+
+/** Empezar desde la sala de espera (también tras reiniciar), con la configuración guardada. */
 export async function iniciar(codigo: string, uid: string) {
   const sala = await leerSala(codigo);
   soloAnfitrion(sala, uid);

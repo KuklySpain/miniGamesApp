@@ -719,7 +719,7 @@ function mountPartida(root: HTMLElement, ctx: PartidaCtx) {
       }
     }
     if (act === 'reiniciar') {
-      if (await llamar('iniciar')) {
+      if (await llamar('reiniciar')) {
         controles = false;
         pintar();
       }

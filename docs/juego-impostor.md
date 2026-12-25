@@ -22,7 +22,7 @@ Juego social de deducción para grupos de **3 a 20 jugadores**. Todos se conecta
 10. **Los impostores ganan** cuando son mayoría **o empatan** en número con los jugadores que quedan, o cuando aciertan la palabra en su último intento.
 11. **Cada jugador ve su rol solo en su propio móvil y una sola vez**: al pulsar «Entendido, ocultar» ya no puede volver a verlo.
 12. **El último intento se dice en voz alta**, no se escribe, y **la app no marca si ha acertado**. Si acierta, el anfitrión decide desde sus controles si reinicia o finaliza la partida.
-13. **Reiniciar** vuelve a repartir roles y palabra en la misma sala, con los mismos jugadores y **la misma configuración**. Para cambiar la configuración hay que finalizar (cerrar) la sala y crear otra.
+13. **Reiniciar** lleva a todos de vuelta a la **sala de espera** (con el QR), con la configuración de la partida anterior. Allí el anfitrión puede **cambiar los ajustes**, esperar a que entren **más jugadores** y pulsar «Empezar» para una partida nueva. No se repiten palabras en la misma sala.
 14. **Al terminar la partida, los botones "Reiniciar partida" y "Finalizar partida" solo los ve el anfitrión.** Los demás ven el resultado.
 
 ## 3. Roles
@@ -34,7 +34,7 @@ Juego social de deducción para grupos de **3 a 20 jugadores**. Todos se conecta
 
 ## 4. Configuración de la partida (solo el anfitrión)
 
-Se define en el lobby, antes de empezar, desde el botón «Ajustes de la partida». No se puede cambiar durante la partida ni al reiniciar.
+Se define en el lobby, antes de empezar, desde el botón «Ajustes de la partida». No se puede cambiar durante la partida; sí al reiniciar, desde la sala de espera.
 
 ### 4.1 Pista
 - La pista indica la temática general de la palabra. Por ejemplo, si la palabra es *Papá Noel*, la pista es *Navidad*. Ayuda a los impostores a saber por dónde van los tiros, así que debe ser muy general.
@@ -116,7 +116,7 @@ Se comprueban tras cada eliminación.
 Se abren con el icono de corona de la barra superior, que **solo ve el anfitrión**.
 
 - **Revelar impostores:** en cualquier momento. Todos ven quiénes eran los impostores y la palabra. La partida se detiene.
-- **Reiniciar partida:** disponible al revelar o al terminar. Nuevo reparto de roles y palabra con la misma sala, jugadores y configuración.
+- **Reiniciar partida:** disponible al revelar o al terminar. Vuelve a la sala de espera para cambiar los ajustes o añadir jugadores; después, «Empezar».
 - **Finalizar partida:** cierra la sala y saca a todos los jugadores.
 - **Expulsar a un jugador:** en cualquier momento. Sirve también para desbloquear una votación si alguien no vota.
 - El anfitrión conserva estos poderes aunque haya sido eliminado de la ronda.
@@ -134,7 +134,7 @@ Se abren con el icono de corona de la barra superior, que **solo ve el anfitrió
 | Ver los roles de otros jugadores | Nadie (salvo impostores entre sí, si está activado) |
 | Votar | Jugadores vivos |
 | Revelar los impostores | Solo el anfitrión |
-| Reiniciar la partida (misma configuración) | Solo el anfitrión |
+| Reiniciar la partida (vuelve a la sala de espera) | Solo el anfitrión |
 | Finalizar la partida (cierra la sala y saca a todos) | Solo el anfitrión |
 | Expulsar a un jugador | Solo el anfitrión |
 
@@ -152,7 +152,7 @@ Se abren con el icono de corona de la barra superior, que **solo ve el anfitrió
 - **El anfitrión se desconecta:** tras 30 segundos sin conexión, el control pasa automáticamente al jugador conectado que lleva más tiempo en la sala.
 - **Un jugador pierde la conexión o recarga:** vuelve con el mismo nombre y estado mediante un identificador guardado en su navegador. Si ya había ocultado su rol, no puede volver a verlo.
 - **Un jugador vivo no vota por estar desconectado:** como el resultado espera a todos los votos, el anfitrión puede **expulsarlo** para desbloquear la votación.
-- **Entrada con la partida en curso:** el jugador queda en espera hasta la siguiente partida (reinicio).
+- **Entrada con la partida en curso:** el jugador queda en espera hasta que el anfitrión reinicia: entonces aparece en la sala y entra en la siguiente partida.
 - **Jugadores:** mínimo 3 para empezar, máximo 20 en la sala.
 - **Salida de jugadores en el lobby:** se recalcula el máximo de impostores.
 - **Salida o expulsión de un jugador durante la partida:** cuenta como eliminado a efectos de las condiciones de victoria.
