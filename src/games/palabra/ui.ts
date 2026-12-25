@@ -8,6 +8,7 @@ import { icons } from '../../components/icons';
 import { avatar } from '../../components/avatar';
 import { qrSvg } from '../../components/qr';
 import { feedback } from '../../state/feedback';
+import { entradaCarta, lanzarCarta, sacudida, saltoPuntos, volteoCarta, volverCarta } from './animaciones';
 import { accion } from '../../realtime/api';
 import { escuchar, ahoraServidor } from '../../realtime/juego';
 import type { Sala } from '../../realtime/salas';
@@ -688,6 +689,9 @@ function mountPartida(root: HTMLElement, ctx: PartidaCtx) {
   let enviando = false; // tarjeta enviada, esperando la siguiente
   let cartaEnviada = '';
   let deslizando = false;
+  let volando = false; // la tarjeta está saliendo: no se repinta encima de la animación
+  let ultimaCarta = ''; // para animar la entrada solo cuando cambia la tarjeta
+  let ultimosPuntos: { t: number; puntos: number } | null = null;
   let ultimoTick = 0;
   let destruido = false;
   const p = pintor(root);
@@ -820,8 +824,8 @@ function mountPartida(root: HTMLElement, ctx: PartidaCtx) {
     </div>
     <div class="imp-progress pp-barra" aria-hidden="true"><span data-barra="${tr.inicio},${tr.fin}"></span></div>`;
 
-  const cajaPuntos = (titulo: string, valor: number, clase = '') =>
-    `<div class="pp-caja ${clase}"><span>${titulo}</span><strong>${valor}</strong></div>`;
+  const cajaPuntos = (titulo: string, valor: number, clase = '', puntos = false) =>
+    `<div class="pp-caja ${clase}" ${puntos ? 'data-puntos' : ''}><span>${titulo}</span><strong>${valor}</strong></div>`;
 
   const htmlCarta = (c: Privado['carta'], cabeza: string, swipe: boolean) => `
     <div class="pp-carta pp-carta--${c.tipo}" ${swipe ? 'data-swipe' : ''}>
@@ -866,22 +870,22 @@ function mountPartida(root: HTMLElement, ctx: PartidaCtx) {
           ? `<div class="pp-carta pp-carta--vacia"><p class="imp-hero__text">${t('palabra.turno.siguiente')}</p></div>`
           : htmlCarta(carta, t('palabra.turno.hazQue'), true);
       return `
-        ${barraTiempo(tr, `${cajaPuntos(t('palabra.turno.pases'), tr.pasos)}${cajaPuntos(t('palabra.turno.puntos'), tr.puntos)}`)}
+        ${barraTiempo(tr, `${cajaPuntos(t('palabra.turno.pases'), tr.pasos)}${cajaPuntos(t('palabra.turno.puntos'), tr.puntos, '', true)}`)}
         ${sinPases && !acabado ? `<p class="pp-aviso pp-aviso--danger">${icons.minus}<span>${t('palabra.turno.sinPases')}</span></p>` : ''}
-        <div class="pp-mesa">${cuerpo}</div>
-        <div class="pp-pistas"><span>${icons.arrowLeft}${t('palabra.turno.acierto')}</span><span>${t('palabra.turno.pasar')}${icons.arrowRight}</span></div>
+        <div class="pp-mesa">${acabado ? cuerpo : `<div class="pp-pila">${cuerpo}</div>`}</div>
+        <div class="pp-pistas"><span>${icons.arrowLeft}${t('palabra.turno.pasar')}</span><span>${t('palabra.turno.acierto')}${icons.arrowRight}</span></div>
         ${alerta}
         <div class="sala__actions imp-actions pp-botones">
-          <button class="btn pp-btn-ok" data-carta="acierto" ${acabado ? 'disabled' : ''}>${icons.arrowLeft}${t('palabra.turno.aciertoBtn', { n: carta?.puntos ?? 1 })}</button>
-          <button class="btn btn--ghost ${sinPases ? 'btn--danger' : ''}" data-carta="pasar" ${acabado ? 'disabled' : ''}>${
+          <button class="btn btn--ghost ${sinPases ? 'btn--danger' : ''}" data-carta="pasar" ${acabado ? 'disabled' : ''}>${icons.arrowLeft}${
             sinPases ? t('palabra.turno.pasarMenos') : t('palabra.turno.pasar')
-          }${icons.arrowRight}</button>
+          }</button>
+          <button class="btn pp-btn-ok" data-carta="acierto" ${acabado ? 'disabled' : ''}>${t('palabra.turno.aciertoBtn', { n: carta?.puntos ?? 1 })}${icons.arrowRight}</button>
         </div>`;
     }
 
     if (miEquipo() && miEquipo() !== equipo && priv?.carta) {
       return `
-        ${barraTiempo(tr, cajaPuntos(nombreEquipo(equipo), tr.puntos, `pp-caja--${equipo}`))}
+        ${barraTiempo(tr, cajaPuntos(nombreEquipo(equipo), tr.puntos, `pp-caja--${equipo}`, true))}
         <div class="pp-mesa">${acabado
           ? `<div class="pp-carta pp-carta--vacia"><h2 class="imp-hero__title">${t('palabra.turno.tiempo')}</h2></div>`
           : htmlCarta(priv.carta, `${icons.eye} ${t('palabra.turno.enDirecto')}`, false)}</div>
@@ -889,7 +893,7 @@ function mountPartida(root: HTMLElement, ctx: PartidaCtx) {
     }
 
     return `
-      ${barraTiempo(tr, cajaPuntos(t('palabra.turno.puntos'), tr.puntos))}
+      ${barraTiempo(tr, cajaPuntos(t('palabra.turno.puntos'), tr.puntos, '', true))}
       <div class="pp-mesa"><div class="pp-carta pp-carta--oculta">
         <span class="imp-icon">${icons.eyeOff}</span>
         <h2 class="imp-hero__title">${acabado ? t('palabra.turno.tiempo') : t('palabra.turno.noVes')}</h2>
@@ -1029,7 +1033,7 @@ function mountPartida(root: HTMLElement, ctx: PartidaCtx) {
   };
 
   const pintar = () => {
-    if (destruido || deslizando || !ctx.sala()) return;
+    if (destruido || deslizando || volando || !ctx.sala()) return;
     const host = esAnfitrion();
     if (!host && vista !== 'juego') vista = 'juego';
     ctx.setHostButton(host && vista === 'juego' ? () => ((vista = 'controles'), pintar()) : null);
@@ -1052,7 +1056,36 @@ function mountPartida(root: HTMLElement, ctx: PartidaCtx) {
       else if (pub.fase === 'marcador') html = htmlMarcador();
       else html = `<p class="sala__loading" role="status">${t('sala.cargando')}</p>`;
     }
-    if (p.pintar(html, clave)) relojes();
+    if (p.pintar(html, clave)) {
+      relojes();
+      animarTurno();
+    }
+  };
+
+  /** Tras pintar el turno: entrada de la tarjeta nueva y salto o sacudida de los puntos. */
+  const animarTurno = () => {
+    if (pub?.fase !== 'turno' || !pub.turno) {
+      ultimaCarta = '';
+      ultimosPuntos = null;
+      return;
+    }
+    const carta = root.querySelector<HTMLElement>('.pp-carta');
+    const palabra = carta?.querySelector('.pp-carta__palabra')?.textContent ?? '';
+    const clave = palabra ? `${pub.t}-${palabra}` : '';
+    if (carta && clave && clave !== ultimaCarta) {
+      if (carta.hasAttribute('data-swipe')) entradaCarta(carta);
+      else volteoCarta(carta);
+    }
+    ultimaCarta = clave;
+    const puntos = pub.turno.puntos;
+    const caja = root.querySelector<HTMLElement>('[data-puntos]');
+    const turno = pub.t ?? 0;
+    const antes = ultimosPuntos;
+    if (caja && antes && antes.t === turno && puntos !== antes.puntos) {
+      if (puntos > antes.puntos) saltoPuntos(caja.querySelector('strong') ?? caja);
+      else sacudida(caja);
+    }
+    ultimosPuntos = { t: turno, puntos };
   };
 
   // ----- Relojes y plazos -----
@@ -1116,20 +1149,26 @@ function mountPartida(root: HTMLElement, ctx: PartidaCtx) {
 
   // ----- Tarjeta: deslizar o botones -----
 
-  const enviarCarta = async (resultado: 'acierto' | 'pasar', carta: HTMLElement | null) => {
+  const enviarCarta = async (resultado: 'acierto' | 'pasar', carta: HTMLElement | null, dx = 0, velocidad = 0) => {
     if (enviando || !priv?.carta) return;
     enviando = true;
     cartaEnviada = priv.carta.palabra;
     feedback('card');
+    // Derecha = acierto, izquierda = pasar. Se repinta al terminar el vuelo (o como mucho en 0,5 s).
+    const dir = resultado === 'acierto' ? 1 : -1;
     if (carta) {
-      carta.style.transition = 'transform 0.25s ease-in, opacity 0.25s';
-      carta.style.transform = `translateX(${resultado === 'acierto' ? -130 : 130}%) rotate(${resultado === 'acierto' ? -14 : 14}deg)`;
-      carta.style.opacity = '0';
-    }
-    window.setTimeout(() => {
+      const sello = carta.querySelector<HTMLElement>(resultado === 'acierto' ? '.pp-sello--ok' : '.pp-sello--pasar');
+      if (sello) sello.style.opacity = '1';
+      volando = true;
+      Promise.race([lanzarCarta(carta, dir, dx, velocidad), new Promise((r) => window.setTimeout(r, 500))]).then(() => {
+        volando = false;
+        p.olvidar();
+        pintar();
+      });
+    } else {
       p.olvidar();
       pintar();
-    }, 260);
+    }
     try {
       await accion('carta', { codigo, resultado });
     } catch (err) {
@@ -1149,38 +1188,53 @@ function mountPartida(root: HTMLElement, ctx: PartidaCtx) {
     }, 2500);
   };
 
-  let gesto: { x: number; y: number; el: HTMLElement } | null = null;
+  let gesto: { x: number; y: number; el: HTMLElement; muestras: { x: number; t: number }[] } | null = null;
   root.addEventListener('pointerdown', (e) => {
     const carta = (e.target as HTMLElement).closest<HTMLElement>('[data-swipe]');
-    if (!carta || enviando) return;
-    gesto = { x: e.clientX, y: e.clientY, el: carta };
+    if (!carta || enviando || volando) return;
+    gesto = { x: e.clientX, y: e.clientY, el: carta, muestras: [{ x: e.clientX, t: e.timeStamp }] };
     carta.setPointerCapture(e.pointerId);
     carta.style.transition = 'none';
+    // Si aún está entrando (o volviendo), el dedo manda: se corta la animación
+    carta.getAnimations().forEach((a) => a.cancel());
+    carta.style.opacity = '';
   });
+  /** Velocidad del dedo en px/s con las últimas muestras (para lanzar con fuerza). */
+  const velocidadGesto = (m: { x: number; t: number }[]) => {
+    const recientes = m.filter((s) => m[m.length - 1].t - s.t < 100);
+    const a = recientes[0];
+    const b = m[m.length - 1];
+    return b.t > a.t ? ((b.x - a.x) / (b.t - a.t)) * 1000 : 0;
+  };
   root.addEventListener('pointermove', (e) => {
     if (!gesto) return;
     const dx = e.clientX - gesto.x;
     if (!deslizando && Math.abs(dx) < 6) return;
     deslizando = true;
+    gesto.muestras.push({ x: e.clientX, t: e.timeStamp });
+    if (gesto.muestras.length > 8) gesto.muestras.shift();
     gesto.el.style.transform = `translateX(${dx}px) rotate(${dx / 22}deg)`;
     const ok = gesto.el.querySelector<HTMLElement>('.pp-sello--ok');
     const pasar = gesto.el.querySelector<HTMLElement>('.pp-sello--pasar');
-    if (ok) ok.style.opacity = String(Math.min(1, Math.max(0, -dx / 100)));
-    if (pasar) pasar.style.opacity = String(Math.min(1, Math.max(0, dx / 100)));
+    if (ok) ok.style.opacity = String(Math.min(1, Math.max(0, dx / 100)));
+    if (pasar) pasar.style.opacity = String(Math.min(1, Math.max(0, -dx / 100)));
   });
   const fin = (e: PointerEvent) => {
     if (!gesto) return;
-    const { el, x } = gesto;
+    const { el, x, muestras } = gesto;
     const dx = e.clientX - x;
+    muestras.push({ x: e.clientX, t: e.timeStamp });
+    const v = velocidadGesto(muestras);
     gesto = null;
     const estaba = deslizando;
     deslizando = false;
-    if (estaba && Math.abs(dx) > 90) {
-      enviarCarta(dx < 0 ? 'acierto' : 'pasar', el);
+    // Cuenta si la lleva lejos o si la lanza con fuerza en esa dirección
+    const lanzada = Math.abs(dx) > 90 || (Math.abs(dx) > 30 && Math.abs(v) > 700 && Math.sign(v) === Math.sign(dx));
+    if (estaba && lanzada) {
+      enviarCarta(dx > 0 ? 'acierto' : 'pasar', el, dx, v);
     } else {
-      el.style.transition = 'transform 0.2s ease-out';
-      el.style.transform = '';
       el.querySelectorAll<HTMLElement>('.pp-sello').forEach((s) => (s.style.opacity = '0'));
+      if (estaba) volverCarta(el, dx);
       pintar();
     }
   };

@@ -106,10 +106,10 @@ Se cambia en el lobby desde «Ajustes de la partida»: antes de la primera parti
 
 | Gesto o botón | Acción | Efecto |
 | --- | --- | --- |
-| Deslizar a la **izquierda** o «Acierto +N» | **Acierto** | Suma lo que vale la tarjeta (sección 7) |
-| Deslizar a la **derecha** o «Pasar» | **Pasar** | Gasta un pase o resta 1 punto (sección 7) |
+| Deslizar a la **derecha** o «Acierto +N» | **Acierto** | Suma lo que vale la tarjeta (sección 7) |
+| Deslizar a la **izquierda** o «Pasar» | **Pasar** | Gasta un pase o resta 1 punto (sección 7) |
 
-Al arrastrar, la tarjeta se inclina y aparece el sello «Acierto» o «Pasar». Tras cada gesto aparece la tarjeta siguiente. Cuando no quedan pases, el botón dice «Pasar −1» y se avisa encima de la tarjeta.
+Al arrastrar, la tarjeta sigue al dedo, se inclina y aparece el sello «Acierto» o «Pasar». Al soltarla sale volando hacia ese lado (también vale lanzarla rápido aunque no llegue lejos); si no llega, vuelve al centro con rebote. Detrás asoma el mazo y la tarjeta siguiente sube a su sitio. Los puntos dan un salto al sumar y tiemblan al restar. El equipo rival ve cada tarjeta nueva entrar con un volteo. Las animaciones usan la librería Motion (versión mini) y respetan «reducir movimiento» del sistema. Cuando no quedan pases, el botón dice «Pasar −1» y se avisa encima de la tarjeta.
 
 ## 6. Rondas y turnos
 

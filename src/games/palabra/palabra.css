@@ -305,6 +305,7 @@
   white-space: nowrap;
 }
 .pp-caja strong {
+  display: inline-block;
   font: 700 22px var(--font-display);
 }
 .pp-barra {
@@ -413,15 +414,16 @@
   opacity: 0;
   pointer-events: none;
 }
+/* Al llevarla a la derecha (acierto) el sello sale a la izquierda, y al revés */
 .pp-sello--ok {
-  right: 16px;
+  left: 16px;
   color: var(--verde);
-  transform: rotate(12deg);
+  transform: rotate(-12deg);
 }
 .pp-sello--pasar {
-  left: 16px;
+  right: 16px;
   color: var(--rojo);
-  transform: rotate(-12deg);
+  transform: rotate(12deg);
 }
 .pp-pistas {
   display: flex;
@@ -884,4 +886,35 @@
 }
 .pp-tipo:disabled {
   cursor: not-allowed;
+}
+
+/* Mazo: asoman dos tarjetas por debajo de la que se juega */
+.pp-pila {
+  position: relative;
+  margin-bottom: 20px;
+}
+.pp-pila > .pp-carta {
+  z-index: 2;
+}
+.pp-pila::before,
+.pp-pila::after {
+  content: '';
+  position: absolute;
+  border-radius: 22px;
+  background: var(--surface);
+  border: 3px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.pp-pila::before {
+  z-index: 1;
+  inset: 12px 14px -10px;
+}
+.pp-pila::after {
+  z-index: 0;
+  inset: 24px 28px -20px;
+  opacity: 0.75;
+}
+/* El rival ve la tarjeta voltearse: necesita perspectiva */
+.pp-mesa {
+  perspective: 900px;
 }
