@@ -509,6 +509,20 @@
   font-size: 14px;
   color: var(--text-2);
 }
+/* Palabra oculta para el impostor con último intento pendiente */
+.imp-palabra--oculta {
+  display: block;
+  width: 100%;
+  border: 2px dashed color-mix(in srgb, var(--text-2) 45%, transparent);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+.imp-palabra--oculta .imp-palabra__word svg {
+  width: 34px;
+  height: 34px;
+  color: var(--text-2);
+}
 .imp-label {
   margin-top: 4px;
 }

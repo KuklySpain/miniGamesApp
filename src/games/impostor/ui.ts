@@ -21,7 +21,7 @@ import {
 
 // ---------- Datos que publica el servidor (api/_lib/impostor.ts) ----------
 
-type Fase = 'lobby' | 'roles' | 'ronda' | 'resultado' | 'intento' | 'fin' | 'revelado';
+type Fase = 'lobby' | 'roles' | 'ronda' | 'resultado' | 'fin' | 'revelado';
 type Marcas = Record<string, true>;
 
 interface Resultado {
@@ -31,18 +31,11 @@ interface Resultado {
   empate: boolean;
   ultimoIntento: boolean;
   quedan: number;
-  intento?: 'acertado' | 'fallado';
-}
-
-interface Intento {
-  uid: string;
-  nombre: string;
-  siFalla: Ganador | null;
 }
 
 interface Final {
   ganador?: Ganador | null;
-  motivo: 'votacion' | 'revelado' | 'abandono' | 'intento';
+  motivo: 'votacion' | 'revelado' | 'abandono';
   palabra: string;
   pista: string;
   roles: Record<string, Rol>;
@@ -61,7 +54,6 @@ interface Publico {
   votaron?: Marcas;
   empieza?: string | null;
   resultado?: Resultado | null;
-  intento?: Intento | null;
   final?: Final | null;
 }
 
@@ -500,7 +492,6 @@ function mountPartida(root: HTMLElement, ctx: PartidaCtx) {
         <p class="imp-hero__text">${t('impostor.resultado.quedan', { n: r.quedan })}</p>
         ${r.empate ? `<p class="imp-note">${t('impostor.resultado.empate')}</p>` : ''}
       </div>
-      ${r.intento === 'fallado' ? `<p class="imp-aviso">${t('impostor.intento.haFallado', { nombre: esc(r.nombre) })}</p>` : ''}
       ${r.ultimoIntento ? `<p class="imp-aviso">${t('impostor.resultado.ultimo', { nombre: esc(r.nombre) })}</p>` : ''}
       ${alerta}
       ${
@@ -510,49 +501,28 @@ function mountPartida(root: HTMLElement, ctx: PartidaCtx) {
       }`;
   };
 
-  // Último intento: nadie ve la palabra hasta que el anfitrión dice si ha acertado
-  const pantallaIntento = () => {
-    const it = pub!.intento;
-    if (!it) return pantallaCarga();
-    const soyYo = it.uid === yo;
-    return `
-      <div class="imp-center imp-result">
-        <p class="imp-hero__small">${t('impostor.resultado.haSido')}</p>
-        ${avatar(it.uid, it.nombre, 'avatar--xl')}
-        <h1 class="imp-result__name">${esc(it.nombre)}</h1>
-        <span class="imp-badge imp-badge--ok">${icons.check}${t('impostor.resultado.eraImpostor')}</span>
-        <h2 class="imp-hero__title">${t('impostor.intento.titulo')}</h2>
-        <p class="imp-hero__text">${soyYo ? t('impostor.intento.tuTurno') : t('impostor.intento.texto', { nombre: esc(it.nombre) })}</p>
-      </div>
-      ${
-        !soyYo && priv?.palabra
-          ? `<div class="imp-card imp-palabra">
-               <p class="imp-palabra__label">${t('impostor.intento.paraComprobar')}</p>
-               <p class="imp-palabra__word">${esc(priv.palabra)}</p>
-             </div>`
-          : ''
-      }
-      ${alerta}
-      ${
-        esAnfitrion()
-          ? `<p class="imp-note">${t('impostor.intento.preguntaAnfitrion', { nombre: esc(it.nombre) })}</p>
-             <div class="sala__actions imp-actions">
-               <button class="btn" data-act="intento" data-acertado="1">${icons.check}${t('impostor.intento.acertado')}</button>
-               <button class="btn btn--ghost" data-act="intento" data-acertado="0">${icons.x}${t('impostor.intento.fallado')}</button>
-             </div>`
-          : `<p class="imp-wait">${t('impostor.intento.esperando')}</p>`
-      }`;
-  };
-
   const chipRol = (rol: Rol) =>
     `<span class="imp-rol imp-rol--${rol}">${rol === 'impostor' ? icons.mask : ''}${t(`impostor.fin.${rol}`)}</span>`;
 
-  const tarjetaPalabra = (f: Final) => `
+  const tarjetaPalabra = (f: Final) => {
+    // Con último intento pendiente la palabra no es pública: los jugadores la tienen en su privado
+    const palabra = f.palabra || priv?.palabra;
+    const pista = f.pista || priv?.pista || '';
+    if (!palabra) {
+      const impostor = f.roles?.[yo] === 'impostor';
+      return `<div class="imp-card imp-palabra imp-palabra--oculta">
+             <p class="imp-palabra__label">${t('impostor.fin.palabraOculta')}</p>
+             <p class="imp-palabra__word">${icons.eyeOff}</p>
+             ${impostor ? `<p class="imp-palabra__pista">${t('impostor.fin.palabraOcultaAyuda')}</p>` : ''}
+           </div>`;
+    }
+    return `
     <div class="imp-card imp-palabra">
       <p class="imp-palabra__label">${t('impostor.fin.palabraEra')}</p>
-      <p class="imp-palabra__word">${esc(f.palabra)}</p>
-      ${pub!.config.pista ? `<p class="imp-palabra__pista">${t('impostor.fin.pista', { pista: esc(f.pista) })}</p>` : ''}
+      <p class="imp-palabra__word">${esc(palabra)}</p>
+      ${pub!.config.pista ? `<p class="imp-palabra__pista">${t('impostor.fin.pista', { pista: esc(pista) })}</p>` : ''}
     </div>`;
+  };
 
   const pantallaFin = () => {
     const f = pub!.final;
@@ -573,13 +543,14 @@ function mountPartida(root: HTMLElement, ctx: PartidaCtx) {
         ${botonesFin()}`;
     }
     const ganaImp = f.ganador === 'impostores';
-    const motivo = f.motivo === 'abandono' ? 'porAbandono' : f.motivo === 'intento' ? 'porIntento' : 'porVotacion';
+    const motivo = f.motivo === 'abandono' ? 'porAbandono' : 'porVotacion';
     return `
       <div class="imp-status">
         <span class="imp-icon imp-icon--${ganaImp ? 'imp' : 'ok'}">${ganaImp ? icons.mask : icons.trophy}</span>
         <h1 class="imp-hero__title imp-hero__title--big">${t(ganaImp ? 'impostor.fin.ganaImpostores' : 'impostor.fin.ganaJugadores')}</h1>
         <p class="imp-hero__text">${t(`impostor.fin.${motivo}${ganaImp ? 'Impostores' : 'Jugadores'}`)}</p>
       </div>
+      ${f.pendienteIntento ? `<p class="imp-aviso imp-aviso--top">${t('impostor.fin.pendiente', { nombre: esc(nombre(f.pendienteIntento)) })}</p>` : ''}
       ${tarjetaPalabra(f)}
       <ul class="players imp-lista">${orden.map((u) => fila(u, chipRol(roles[u] ?? 'jugador'))).join('')}</ul>
       ${alerta}
@@ -588,7 +559,7 @@ function mountPartida(root: HTMLElement, ctx: PartidaCtx) {
 
   const pantallaControles = () => {
     const fase = pub?.fase;
-    const enCurso = fase === 'roles' || fase === 'ronda' || fase === 'resultado' || fase === 'intento';
+    const enCurso = fase === 'roles' || fase === 'ronda' || fase === 'resultado';
     const puedeReiniciar = fase === 'fin' || fase === 'revelado';
     const otros = Object.entries(sala().jugadores)
       .filter(([uid]) => uid !== yo)
@@ -645,7 +616,6 @@ function mountPartida(root: HTMLElement, ctx: PartidaCtx) {
     else if (pub.fase === 'roles') html = pantallaRoles();
     else if (pub.fase === 'ronda') html = pantallaRonda();
     else if (pub.fase === 'resultado') html = pantallaResultado();
-    else if (pub.fase === 'intento') html = pantallaIntento();
     else html = pantallaCarga();
 
     if (html === ultimoHtml) return; // evita parpadeos y no pierde el foco
@@ -740,7 +710,6 @@ function mountPartida(root: HTMLElement, ctx: PartidaCtx) {
       pintar();
     }
     if (act === 'siguiente') await llamar('siguiente');
-    if (act === 'intento') await llamar('intento', { acertado: btn.dataset.acertado === '1' });
     if (act === 'votar' && seleccion) await llamar('votar', { jugador: seleccion });
     if (act === 'revelar') {
       if (!confirm(t('impostor.controles.revelarConfirmar'))) return;

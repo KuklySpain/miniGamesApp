@@ -203,17 +203,6 @@
       "empate": "Hubo empate y se eligió al azar entre los más votados.",
       "ultimo": "{nombre} tiene un último intento para adivinar la palabra en voz alta."
     },
-    "intento": {
-      "titulo": "Último intento",
-      "texto": "{nombre} tiene que decir la palabra en voz alta. Si acierta, ganan los impostores.",
-      "tuTurno": "Di la palabra en voz alta. Si aciertas, ganan los impostores.",
-      "preguntaAnfitrion": "¿{nombre} ha acertado la palabra?",
-      "acertado": "Ha acertado",
-      "fallado": "Ha fallado",
-      "esperando": "El anfitrión dirá si ha acertado.",
-      "haFallado": "{nombre} no ha acertado la palabra.",
-      "paraComprobar": "La palabra es (no la digas)"
-    },
     "fin": {
       "ganaJugadores": "Ganan los jugadores",
       "ganaImpostores": "Ganan los impostores",
@@ -221,7 +210,9 @@
       "porVotacionImpostores": "Los impostores ya son tantos como los jugadores.",
       "porAbandonoJugadores": "No queda ningún impostor en la sala.",
       "porAbandonoImpostores": "Con las salidas, los impostores ya son tantos como los jugadores.",
-      "porIntentoImpostores": "El impostor ha acertado la palabra en su último intento.",
+      "pendiente": "Si {nombre} acierta la palabra en voz alta, ganan los impostores.",
+      "palabraOculta": "Palabra oculta",
+      "palabraOcultaAyuda": "Di tu último intento en voz alta: los demás te dirán si has acertado.",
       "palabraEra": "La palabra era",
       "pista": "Pista: {pista}",
       "jugador": "Jugador",
