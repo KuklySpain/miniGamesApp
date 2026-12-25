@@ -12,3 +12,6 @@ dev-dist/
 # Clave de servidor de Firebase (secreta)
 firebase-admin*.json
 service-account*.json
+
+# Originales del Camino del Borracho (pesados; el juego usa las copias de src/assets/camino)
+docs/referencia/CaminoBorracho/
