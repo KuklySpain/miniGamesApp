@@ -33,10 +33,27 @@ import {
   tirar,
   type ErrorJugador,
   type Fase,
-  type Partida,
-} from './logic.ts';
+  type Partida, cambiarReducir } from './logic.ts';
 import { crearMoneda3d, type Moneda3d } from './moneda3d.ts';
 import { crearSonidos, type Sonidos } from './sonidos.ts';
+
+/** Preferencia del botón «Animaciones» en este móvil: true, false o null (sin elegir: se sigue el sistema). */
+const CLAVE_ANIMAR = 'brindis:moneda:animar';
+function leerAnimar(): boolean | null {
+  try {
+    const v = localStorage.getItem(CLAVE_ANIMAR);
+    return v === '1' ? true : v === '0' ? false : null;
+  } catch {
+    return null;
+  }
+}
+function guardarAnimar(animar: boolean): void {
+  try {
+    localStorage.setItem(CLAVE_ANIMAR, animar ? '1' : '0');
+  } catch {
+    /* sin almacenamiento: vale solo para esta partida */
+  }
+}
 import { crearBancoPruebas } from './prueba.ts';
 import datosPreguntas from './preguntas.json';
 
@@ -168,6 +185,9 @@ const crearJuegoCompleto: CrearJuego = (): JuegoLocal => {
     const turno = q('.mon-barra__turno');
     turno.textContent = f === 'sorteo' ? 'Sorteo' : enPartida(f) && e.turno > 0 ? `Turno ${e.turno}` : '';
     q('[data-accion="sonido"]').setAttribute('aria-pressed', String(getSettings().sound));
+    const animarBtn = q<HTMLButtonElement>('[data-accion="animar"]');
+    animarBtn.setAttribute('aria-pressed', String(!e.reducirMovimiento));
+    animarBtn.disabled = f === 'sorteo' || f === 'tirando';
     q<HTMLButtonElement>('[data-accion="terminar"]').hidden = !enPartida(f) || f === 'tirando';
 
     const texto = q('.mon-texto');
@@ -489,6 +509,16 @@ const crearJuegoCompleto: CrearJuego = (): JuegoLocal => {
     if (!ctx) return;
     const id = Number(b.dataset.id);
     switch (b.dataset.accion) {
+      case 'animar': {
+        const siguiente = cambiarReducir(estado, !estado.reducirMovimiento);
+        if (siguiente === estado) return;
+        guardarAnimar(!siguiente.reducirMovimiento);
+        estado = siguiente;
+        el!.dataset.reducir = String(siguiente.reducirMovimiento);
+        moneda?.setReducir(siguiente.reducirMovimiento);
+        pintar();
+        return;
+      }
       case 'sonido':
         sonidos?.preparar();
         updateSettings({ sound: !getSettings().sound });
@@ -585,12 +615,16 @@ const crearJuegoCompleto: CrearJuego = (): JuegoLocal => {
   return {
     montar(raiz, contexto) {
       ctx = contexto;
-      estado = crearPartida({ totalPreguntas: PREGUNTAS.length, reducirMovimiento: contexto.reducirMovimiento });
+      // El botón «Animaciones» del juego manda sobre el ajuste del sistema; sin elegir nada, se sigue el sistema
+      const animarGuardado = leerAnimar();
+      const reducir = animarGuardado === null ? contexto.reducirMovimiento : !animarGuardado;
+      estado = crearPartida({ totalPreguntas: PREGUNTAS.length, reducirMovimiento: reducir });
       el = crearElemento('div', 'mon-juego');
-      el.dataset.reducir = String(contexto.reducirMovimiento);
+      el.dataset.reducir = String(reducir);
       el.innerHTML = `
         <div class="mon-barra">
           <span class="mon-barra__turno" aria-live="polite"></span>
+          <button type="button" class="mon-icono" data-accion="animar" aria-label="Animaciones" aria-pressed="true">${icons.sparkles}</button>
           <button type="button" class="mon-icono" data-accion="sonido" aria-label="Sonido" aria-pressed="true">${icons.sound}</button>
           <button type="button" class="mon-btn mon-btn--secundario mon-btn--chico" data-accion="terminar">Terminar</button>
         </div>
@@ -603,7 +637,7 @@ const crearJuegoCompleto: CrearJuego = (): JuegoLocal => {
         </div>`;
       raiz.append(el);
       sonidos = crearSonidos(() => getSettings().sound);
-      moneda = crearMoneda3d({ reducirMovimiento: contexto.reducirMovimiento, puedeTirar, alTirar, alPulsar: () => sonidos?.preparar() });
+      moneda = crearMoneda3d({ reducirMovimiento: reducir, puedeTirar, alTirar, alPulsar: () => sonidos?.preparar() });
       const pista = crearElemento('p', 'mon-pista', 'Toca la moneda');
       pista.hidden = true;
       moneda.el.prepend(pista);

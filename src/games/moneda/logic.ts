@@ -467,6 +467,15 @@ export const confirmarTerminar = (e: Partida): Partida =>
   e.confirmandoFin && !e.pausado ? { ...e, fase: 'fin', confirmandoFin: false, restanteMs: 0, idea: null } : e;
 
 /** Partida nueva con la misma lista de jugadores (mismos ids). El mazo de ideas conserva su posición. */
+/**
+ * Cambia «reducir movimiento» (botón «Animaciones» del juego, que manda sobre el ajuste del sistema).
+ * No cambia mientras corre el tiempo (sorteo o tirada): esas duraciones ya están decididas.
+ */
+export function cambiarReducir(e: Partida, reducirMovimiento: boolean): Partida {
+  if (e.fase === 'sorteo' || e.fase === 'tirando' || e.reducirMovimiento === reducirMovimiento) return e;
+  return { ...e, reducirMovimiento };
+}
+
 export function reiniciar(e: Partida): Partida {
   return {
     ...crearPartida({ totalPreguntas: e.totalPreguntas, reducirMovimiento: e.reducirMovimiento }),

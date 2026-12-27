@@ -428,6 +428,9 @@
   min-width: 0;
   font: 700 20px var(--font-display);
   color: var(--text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .mon-icono {
   display: grid;
@@ -443,6 +446,16 @@
 }
 .mon-icono[aria-pressed='false'] {
   opacity: 0.5;
+}
+.mon-icono:disabled {
+  opacity: 0.3;
+}
+/* Móviles estrechos: caben «Turno N», los dos iconos y «Terminar» sin taparse */
+@media (max-width: 374px) {
+  .mon-barra { gap: 4px; }
+  .mon-barra__turno { font-size: 17px; }
+  .mon-icono { width: 48px; height: 48px; }
+  .mon-barra .mon-btn--chico { padding: 8px 12px; }
 }
 
 .mon-texto {

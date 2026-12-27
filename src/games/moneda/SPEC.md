@@ -108,6 +108,7 @@ El eje vertical usa la misma unidad; altura positiva = hacia arriba.
 | Suspense | 400 ms quieta (de 1 800 a 2 200 ms) |
 | Total | 2 200 ms = duración de la fase `tirando` |
 | Reducir movimiento | Sin vuelo, rebotes ni balanceo: fundido de 300 ms de la moneda en reposo a la moneda mostrando la cara del resultado. Fase `tirando` de 300 ms |
+| Botón «Animaciones» | En la barra del juego, junto a «Sonido». Activado = con vuelo; desactivado = «reducir movimiento». Manda sobre el ajuste del sistema y se recuerda en el móvil (`brindis:moneda:animar`); sin elegir nada, se sigue el sistema. No cambia durante el sorteo ni la tirada (lógica: `cambiarReducir`) |
 
 Las vueltas y la altura no dependen del resultado: las dos caras tienen la misma distribución. La
 diferencia de 180° de la cruz es un 3–4 % más de velocidad de giro, imperceptible.

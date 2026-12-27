@@ -48,6 +48,8 @@
   position: relative;
   padding: 0;
   overflow: hidden;
+  /* La foto sigue por debajo del panel: así no asoma el color del juego junto a sus esquinas redondeadas */
+  margin-bottom: calc(-1 * var(--radius-panel));
 }
 .slide__art--foto img {
   position: absolute;
@@ -69,6 +71,7 @@
     calc(var(--safe-right) + 20px)
     calc(var(--safe-bottom) + 52px)
     calc(var(--safe-left) + 20px);
+  position: relative;
   margin-top: -4px;
   background: var(--surface);
   border-radius: var(--radius-panel) var(--radius-panel) 0 0;
