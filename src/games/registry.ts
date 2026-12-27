@@ -2,6 +2,7 @@ import type { GameId, GameMeta, JuegoMenu, MetaJuegoLocal } from './types';
 import impostor from '../assets/illustrations/impostor.svg?raw';
 import palabra from '../assets/illustrations/palabra.svg?raw';
 import caminoPortada from '../assets/camino/portada-camino.webp';
+import monedaPortada from '../assets/moneda/portada-moneda.webp';
 
 export const games: GameMeta[] = [
   {
@@ -43,6 +44,17 @@ export const games: GameMeta[] = [
  * entrada aquí y textos games.<id>.* en es.json. La plantilla _template no se registra.
  */
 export const juegosLocales: MetaJuegoLocal[] = [
+  {
+    id: 'moneda',
+    modo: 'local',
+    color: '#9A6B12',
+    portada: monedaPortada,
+    load: () =>
+      Promise.all([import('./moneda/view.ts'), import('./moneda/config.ts')]).then(([v, c]) => ({
+        crear: v.default,
+        config: c.config,
+      })),
+  },
   // {
   //   id: 'mi-juego',
   //   modo: 'local',

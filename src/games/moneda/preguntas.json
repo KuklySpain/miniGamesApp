@@ -1,0 +1,1005 @@
+{
+  "version": 1,
+  "preguntas": [
+    {
+      "id": "p001",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que se quede dormido en su propia fiesta de cumpleaños?"
+    },
+    {
+      "id": "p002",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que se tire en paracaídas sin pensárselo dos veces?"
+    },
+    {
+      "id": "p003",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que se líe con alguien del grupo esta misma noche?"
+    },
+    {
+      "id": "p004",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que se case antes que nadie del grupo?"
+    },
+    {
+      "id": "p005",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que pida perdón a un mueble después de chocarse con él?"
+    },
+    {
+      "id": "p006",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que se tatúe algo de lo que se arrepienta al día siguiente?"
+    },
+    {
+      "id": "p007",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que tenga una cita a ciegas cada semana?"
+    },
+    {
+      "id": "p008",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que llore a mares en su propia boda?"
+    },
+    {
+      "id": "p009",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que confunda la sal con el azúcar y diga que es una receta nueva?"
+    },
+    {
+      "id": "p010",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que deje el trabajo para dar la vuelta al mundo?"
+    },
+    {
+      "id": "p011",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que tenga más coincidencias que nadie en las aplicaciones de ligar?"
+    },
+    {
+      "id": "p012",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que escriba cartas de amor a mano?"
+    },
+    {
+      "id": "p013",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que mande un audio de diez minutos para decir que llega tarde?"
+    },
+    {
+      "id": "p014",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que se cuele en una fiesta a la que no le han invitado?"
+    },
+    {
+      "id": "p015",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que haya mandado una foto atrevida al chat equivocado?"
+    },
+    {
+      "id": "p016",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que se enamore a primera vista?"
+    },
+    {
+      "id": "p017",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que se ría de su propio chiste antes de terminar de contarlo?"
+    },
+    {
+      "id": "p018",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que se case en Las Vegas después de una noche de fiesta?"
+    },
+    {
+      "id": "p019",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que vuelva con su ex después de jurar que nunca lo haría?"
+    },
+    {
+      "id": "p020",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que recuerde todas las fechas importantes de su pareja?"
+    },
+    {
+      "id": "p021",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que se pierda en un centro comercial y llame para que le rescaten?"
+    },
+    {
+      "id": "p022",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que se apunte a un reality si se lo ofrecen mañana?"
+    },
+    {
+      "id": "p023",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que ligue en una boda con alguien de la otra familia?"
+    },
+    {
+      "id": "p024",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que prepare una cena sorpresa con velas?"
+    },
+    {
+      "id": "p025",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que ponga diez alarmas y no oiga ninguna?"
+    },
+    {
+      "id": "p026",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que diga la verdad aunque sepa que va a montar un lío?"
+    },
+    {
+      "id": "p027",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que tenga un amor secreto sentado en esta misma mesa?"
+    },
+    {
+      "id": "p028",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que guarde las entradas del primer concierto con su pareja?"
+    },
+    {
+      "id": "p029",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que salude a alguien que en realidad saludaba a otra persona?"
+    },
+    {
+      "id": "p030",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que coja un vuelo a otro país el mismo día que lo decide?"
+    },
+    {
+      "id": "p031",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que coquetee con el camarero para conseguir una ronda gratis?"
+    },
+    {
+      "id": "p032",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que diga «te quiero» antes de la tercera cita?"
+    },
+    {
+      "id": "p033",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que se apunte al gimnasio en enero y no vuelva en febrero?"
+    },
+    {
+      "id": "p034",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que se bañe desnudo en el mar a medianoche?"
+    },
+    {
+      "id": "p035",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que tenga un amor de verano que todavía recuerda?"
+    },
+    {
+      "id": "p036",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que tenga una lista de canciones para cada etapa de su relación?"
+    },
+    {
+      "id": "p037",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que hable con sus plantas como si fueran su psicólogo?"
+    },
+    {
+      "id": "p038",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que le cante una canción en público a alguien que le gusta?"
+    },
+    {
+      "id": "p039",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que se enamore de alguien del gimnasio solo de verle entrenar?"
+    },
+    {
+      "id": "p040",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que se mude a otro país por amor?"
+    },
+    {
+      "id": "p041",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que se quede encerrado en el baño de un bar?"
+    },
+    {
+      "id": "p042",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que suba al escenario en un concierto si le dan la oportunidad?"
+    },
+    {
+      "id": "p043",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que se derrita cuando le susurran al oído?"
+    },
+    {
+      "id": "p044",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que siga pensando en su primer amor?"
+    },
+    {
+      "id": "p045",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que llegue tarde incluso a una videollamada?"
+    },
+    {
+      "id": "p046",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que pruebe la salsa más picante de la carta solo por un reto?"
+    },
+    {
+      "id": "p047",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que tenga la agenda del móvil llena de ligues con nombres en clave?"
+    },
+    {
+      "id": "p048",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que haga una pedida de mano con baile sorpresa incluido?"
+    },
+    {
+      "id": "p049",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que se coma la comida de otro de la nevera y lo niegue?"
+    },
+    {
+      "id": "p050",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que se rape la cabeza por una apuesta?"
+    },
+    {
+      "id": "p051",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que haya besado a alguien solo por ganar una apuesta?"
+    },
+    {
+      "id": "p052",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que tenga el corazón más grande de esta mesa?"
+    },
+    {
+      "id": "p053",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que cante en la ducha tan alto que se entere todo el edificio?"
+    },
+    {
+      "id": "p054",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que le diga a su jefe exactamente lo que piensa de él?"
+    },
+    {
+      "id": "p055",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que tenga una canción preparada para los momentos románticos?"
+    },
+    {
+      "id": "p056",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que cuide de todos cuando alguien se pone malo?"
+    },
+    {
+      "id": "p057",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que busque las llaves teniéndolas en la mano?"
+    },
+    {
+      "id": "p058",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que se presente a un casting sin haber actuado nunca?"
+    },
+    {
+      "id": "p059",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que lleve ropa interior a juego por si acaso?"
+    },
+    {
+      "id": "p060",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que deje notitas cariñosas pegadas en la nevera?"
+    },
+    {
+      "id": "p061",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que pida una pizza a las cuatro de la mañana?"
+    },
+    {
+      "id": "p062",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que se apunte a hacer puenting en su próxima escapada?"
+    },
+    {
+      "id": "p063",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que haya ligado por mensajes sin haberse visto nunca en persona?"
+    },
+    {
+      "id": "p064",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que vea comedias románticas a escondidas?"
+    },
+    {
+      "id": "p065",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que mande un meme al grupo de la familia por error?"
+    },
+    {
+      "id": "p066",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que acepte cualquier reto que le pongan en una noche de fiesta?"
+    },
+    {
+      "id": "p067",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que sea quien mejor besa de toda esta mesa?"
+    },
+    {
+      "id": "p068",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que celebre hasta los meses de aniversario?"
+    },
+    {
+      "id": "p069",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que adopte un gato y acabe siendo el gato quien mande en casa?"
+    },
+    {
+      "id": "p070",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que escriba a su ex a las tres de la mañana?"
+    },
+    {
+      "id": "p071",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que haya dado un beso apasionado en un ascensor?"
+    },
+    {
+      "id": "p072",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que lo perdone todo por amor?"
+    },
+    {
+      "id": "p073",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que se disfrace de lo que sea con tal de ganar el concurso de carnaval?"
+    },
+    {
+      "id": "p074",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que pida un aumento de sueldo sin tener ningún argumento?"
+    },
+    {
+      "id": "p075",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que mire el perfil de su ex más de una vez por semana?"
+    },
+    {
+      "id": "p076",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que se ponga tierno después de dos copas?"
+    },
+    {
+      "id": "p077",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que monte un mueble sin leer las instrucciones y le sobren piezas?"
+    },
+    {
+      "id": "p078",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que se ponga a bailar en medio de la calle sin música?"
+    },
+    {
+      "id": "p079",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que se ponga colorado con un simple piropo?"
+    },
+    {
+      "id": "p080",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que guarde un álbum de fotos de cada viaje en pareja?"
+    },
+    {
+      "id": "p081",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que se apunte a un karaoke sin saberse ninguna letra?"
+    },
+    {
+      "id": "p082",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que se declare a alguien delante de todos sus amigos?"
+    },
+    {
+      "id": "p083",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que tenga un amor platónico famoso y lo confiese sin vergüenza?"
+    },
+    {
+      "id": "p084",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que regale flores sin ningún motivo?"
+    },
+    {
+      "id": "p085",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que confunda a dos gemelos durante toda una noche?"
+    },
+    {
+      "id": "p086",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que se vaya de viaje con alguien a quien acaba de conocer?"
+    },
+    {
+      "id": "p087",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que haya ligado en un viaje de trabajo?"
+    },
+    {
+      "id": "p088",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que encuentre al amor de su vida en el sitio más raro?"
+    },
+    {
+      "id": "p089",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que se haga cien selfis para subir solo uno?"
+    },
+    {
+      "id": "p090",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que monte un negocio de la nada y le salga bien?"
+    },
+    {
+      "id": "p091",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que haga un baile sensual si se lo pide el grupo?"
+    },
+    {
+      "id": "p092",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que llame a su pareja cada noche para darle las buenas noches?"
+    },
+    {
+      "id": "p093",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que discuta con el GPS como si le pudiera oír?"
+    },
+    {
+      "id": "p094",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que bucee con tiburones en sus próximas vacaciones?"
+    },
+    {
+      "id": "p095",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que tenga una historia de una noche que nunca ha contado?"
+    },
+    {
+      "id": "p096",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que se acuerde del nombre de su primer amor del colegio?"
+    },
+    {
+      "id": "p097",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que se quede viendo series hasta que salga el sol?"
+    },
+    {
+      "id": "p098",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que se gaste todos sus ahorros en un capricho?"
+    },
+    {
+      "id": "p099",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que flirtee con todo el mundo sin darse cuenta?"
+    },
+    {
+      "id": "p100",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que dé los abrazos más largos del mundo?"
+    },
+    {
+      "id": "p101",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que llore viendo una película de dibujos animados?"
+    },
+    {
+      "id": "p102",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que suba a la montaña rusa más alta sin cerrar los ojos?"
+    },
+    {
+      "id": "p103",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que haya escrito un mensaje picante y lo haya borrado antes de enviarlo?"
+    },
+    {
+      "id": "p104",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que planee la boda perfecta sin tener pareja?"
+    },
+    {
+      "id": "p105",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que se tropiece justo cuando intenta parecer interesante?"
+    },
+    {
+      "id": "p106",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que confiese un secreto en plena cena familiar?"
+    },
+    {
+      "id": "p107",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que tenga a alguien de esta mesa en su lista de pendientes?"
+    },
+    {
+      "id": "p108",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que se enamore de su mejor amigo o amiga?"
+    },
+    {
+      "id": "p109",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que acabe bailando encima de una silla en una boda?"
+    },
+    {
+      "id": "p110",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que se presente a alcalde de su pueblo?"
+    },
+    {
+      "id": "p111",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que se haya enamorado en un festival de música?"
+    },
+    {
+      "id": "p112",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que haga un viaje romántico a París?"
+    },
+    {
+      "id": "p113",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que se olvide de una lavadora puesta durante tres días?"
+    },
+    {
+      "id": "p114",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que cambie de look radicalmente de un día para otro?"
+    },
+    {
+      "id": "p115",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que sepa seducir solo con la mirada?"
+    },
+    {
+      "id": "p116",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que escriba un poema para alguien de esta mesa?"
+    },
+    {
+      "id": "p117",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que pida lo mismo que la mesa de al lado por no leer la carta?"
+    },
+    {
+      "id": "p118",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que se vaya a vivir un mes a una isla casi desierta?"
+    },
+    {
+      "id": "p119",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que tenga la noche más loca de todas las que se cuentan aquí?"
+    },
+    {
+      "id": "p120",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que se emocione con una canción de amor en la radio?"
+    },
+    {
+      "id": "p121",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que tenga más de mil pestañas abiertas en el móvil?"
+    },
+    {
+      "id": "p122",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que pida el teléfono a alguien en el metro?"
+    },
+    {
+      "id": "p123",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que haya pedido un número en una discoteca y no haya llamado nunca?"
+    },
+    {
+      "id": "p124",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que tenga más fotos con su pareja que a solas?"
+    },
+    {
+      "id": "p125",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que intente hacer un truco de magia y le salga fatal?"
+    },
+    {
+      "id": "p126",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que sea la última persona en irse de cualquier fiesta?"
+    },
+    {
+      "id": "p127",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que se haya escapado de una cita por la ventana del baño?"
+    },
+    {
+      "id": "p128",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que bese a alguien bajo la lluvia como en las películas?"
+    },
+    {
+      "id": "p129",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que use una aplicación de idiomas y solo aprenda a pedir cerveza?"
+    },
+    {
+      "id": "p130",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que cante en un karaoke delante de cien personas?"
+    },
+    {
+      "id": "p131",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que tenga ahora mismo una aplicación de ligar instalada?"
+    },
+    {
+      "id": "p132",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que adopte un perro con su pareja como prueba de amor?"
+    },
+    {
+      "id": "p133",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que lleve los calcetines desparejados y diga que es tendencia?"
+    },
+    {
+      "id": "p134",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que se apunte a clases de baile en barra por diversión?"
+    },
+    {
+      "id": "p135",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que haya fingido no ver a un ligue para no saludarle?"
+    },
+    {
+      "id": "p136",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que siga creyendo en el amor para toda la vida?"
+    },
+    {
+      "id": "p137",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que responda «vale» a un mensaje que no ha leído?"
+    },
+    {
+      "id": "p138",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que haga una locura por amor y la cuente con orgullo?"
+    },
+    {
+      "id": "p139",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que haya tenido un lío con alguien del trabajo?"
+    },
+    {
+      "id": "p140",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que tenga un mote cursi para su pareja?"
+    },
+    {
+      "id": "p141",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que se quede con el móvil al uno por ciento en el peor momento?"
+    },
+    {
+      "id": "p142",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que se suba a una silla a dar un discurso en una boda?"
+    },
+    {
+      "id": "p143",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que sea quien se lanza primero en una cita?"
+    },
+    {
+      "id": "p144",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que espere en el aeropuerto con un cartel para recibir a alguien?"
+    },
+    {
+      "id": "p145",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que mande a su madre un mensaje que era para su pareja?"
+    },
+    {
+      "id": "p146",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que acepte salir en directo en la tele sin preparar nada?"
+    },
+    {
+      "id": "p147",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que tenga un apodo cariñoso que le daría vergüenza contar?"
+    },
+    {
+      "id": "p148",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que recuerde qué ropa llevaba en su primera cita?"
+    },
+    {
+      "id": "p149",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que monte un drama porque se ha acabado el jamón?"
+    },
+    {
+      "id": "p150",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que se presente sin avisar en casa de alguien con una botella de vino?"
+    },
+    {
+      "id": "p151",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que haya mandado un audio romántico a la persona equivocada?"
+    },
+    {
+      "id": "p152",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que cocine el plato favorito de alguien para animarle?"
+    },
+    {
+      "id": "p153",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que se crea experto en vinos después de ver un vídeo?"
+    },
+    {
+      "id": "p154",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que se escape un fin de semana sin decírselo a nadie?"
+    },
+    {
+      "id": "p155",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que se desabroche un botón de más para llamar la atención?"
+    },
+    {
+      "id": "p156",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que mande un mensaje de buenos días todos los días?"
+    },
+    {
+      "id": "p157",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que dé consejos de cocina sin saber freír un huevo?"
+    },
+    {
+      "id": "p158",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que pruebe un deporte de riesgo cada año?"
+    },
+    {
+      "id": "p159",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que haya tenido más citas que nadie este año?"
+    },
+    {
+      "id": "p160",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que se case con su amor del instituto?"
+    },
+    {
+      "id": "p161",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que se duerma en el cine y ronque en la mejor escena?"
+    },
+    {
+      "id": "p162",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que se haga un piercing en un sitio inesperado?"
+    },
+    {
+      "id": "p163",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que haya repetido con un ligue al que juró no volver a ver?"
+    },
+    {
+      "id": "p164",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que haga un álbum con todos los recuerdos de su relación?"
+    },
+    {
+      "id": "p165",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que se haga amigo del camarero en menos de cinco minutos?"
+    },
+    {
+      "id": "p166",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que monte una fiesta en su casa avisando con una hora?"
+    },
+    {
+      "id": "p167",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que se ponga celoso por cualquier tontería?"
+    },
+    {
+      "id": "p168",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que pida perdón primero después de una discusión?"
+    },
+    {
+      "id": "p169",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que lleve un táper a una boda para llevarse lo que sobre?"
+    },
+    {
+      "id": "p170",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que llegue a primera fila en un concierto de cualquier manera?"
+    },
+    {
+      "id": "p171",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que sea quien da el primer beso?"
+    },
+    {
+      "id": "p172",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que tenga una canción que le recuerda a alguien de aquí?"
+    },
+    {
+      "id": "p173",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que diga que sí a todos los planes y luego no vaya a ninguno?"
+    },
+    {
+      "id": "p174",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que pida matrimonio a alguien en la primera cita?"
+    },
+    {
+      "id": "p175",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que haya bailado encima de la barra en una despedida de soltero?"
+    },
+    {
+      "id": "p176",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que cruce el país para dar una sorpresa a quien quiere?"
+    },
+    {
+      "id": "p177",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que cuente la misma anécdota tres veces en una noche?"
+    },
+    {
+      "id": "p178",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que lea en voz alta sus últimos mensajes si se lo pide el grupo?"
+    },
+    {
+      "id": "p179",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que tenga un ligue en cada ciudad que visita?"
+    },
+    {
+      "id": "p180",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que hable de su pareja en todas las conversaciones?"
+    },
+    {
+      "id": "p181",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que haga la compra con hambre y vuelva solo con dulces?"
+    },
+    {
+      "id": "p182",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que deje que el grupo elija su próximo corte de pelo?"
+    },
+    {
+      "id": "p183",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que haya conocido a un ligue en un bar a las tantas de la madrugada?"
+    },
+    {
+      "id": "p184",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que sueñe con una casita junto al mar para compartirla con alguien?"
+    },
+    {
+      "id": "p185",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que se equivoque de puerta y entre en casa del vecino?"
+    },
+    {
+      "id": "p186",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que improvise un discurso delante de un auditorio lleno?"
+    },
+    {
+      "id": "p187",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que se enamore de una voz antes de ver la cara?"
+    },
+    {
+      "id": "p188",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que recuerde la primera frase que le dijo su pareja?"
+    },
+    {
+      "id": "p189",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que tenga una conversación entera con un contestador automático?"
+    },
+    {
+      "id": "p190",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que diga que sí a un plan sin preguntar de qué se trata?"
+    },
+    {
+      "id": "p191",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que se eche perfume solo porque va a ver a alguien especial?"
+    },
+    {
+      "id": "p192",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que sea el mejor confidente en temas del corazón?"
+    },
+    {
+      "id": "p193",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que llame «mamá» a su profesor sin querer?"
+    },
+    {
+      "id": "p194",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que se apunte a un viaje sorpresa sin saber el destino?"
+    },
+    {
+      "id": "p195",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que haya ligado con alguien en la cola del supermercado?"
+    },
+    {
+      "id": "p196",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que organice una cita perfecta para dos amigos del grupo?"
+    },
+    {
+      "id": "p197",
+      "tono": "chistoso",
+      "texto": "¿Quién es más probable que se presente a un concurso de la tele solo por el bocadillo?"
+    },
+    {
+      "id": "p198",
+      "tono": "atrevido",
+      "texto": "¿Quién es más probable que hable con un desconocido y acabe siendo su mejor amigo?"
+    },
+    {
+      "id": "p199",
+      "tono": "picante",
+      "texto": "¿Quién es más probable que termine la noche bailando pegado con alguien de esta mesa?"
+    },
+    {
+      "id": "p200",
+      "tono": "amoroso",
+      "texto": "¿Quién es más probable que se enamore en un viaje y cambie todos sus planes?"
+    }
+  ]
+}

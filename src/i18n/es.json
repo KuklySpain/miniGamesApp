@@ -27,6 +27,7 @@
     "salir": "Salir al menú",
     "puntos": "Puntos",
     "fin": "¡Fin de la partida!",
+    "finSinPuntos": "Partida terminada",
     "resultado": "{puntos} puntos",
     "resultadoUno": "1 punto",
     "record": "Récord: {puntos}",
@@ -48,6 +49,11 @@
     "version": "Versión {v}"
   },
   "games": {
+    "moneda": {
+      "name": "La Moneda",
+      "category": "Para grupos · Atrevido",
+      "description": "Pregunta al oído, señala a alguien y que la moneda decida si se desvela la pregunta. De 4 a 12 jugadores con un solo móvil."
+    },
     "impostor": {
       "name": "El impostor",
       "category": "Deducción",

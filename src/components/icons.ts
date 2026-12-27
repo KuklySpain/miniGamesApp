@@ -14,6 +14,7 @@ export const icons = {
   mask: svg('<path d="M2 9c2.5-2 6-2 8 0h4c2-2 5.5-2 8 0-.3 4-2.8 6-5.5 6-1.8 0-3-1.2-4.5-3-1.5 1.8-2.7 3-4.5 3C4.8 15 2.3 13 2 9Z"/>'),
   refresh: svg('<path d="M21 12a9 9 0 0 1-15.5 6.2L3 16M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M3 21v-5h5"/>', 20),
   pause: svg('<path d="M9 5v14M15 5v14"/>', 22),
+  coin: svg('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/>', 22),
   stop: svg('<rect x="5" y="5" width="14" height="14" rx="2"/>', 20),
   trophy: svg('<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/>', 32),
   x: svg('<path d="M18 6 6 18M6 6l12 12"/>', 20),
