@@ -15,3 +15,6 @@ service-account*.json
 
 # Originales del Camino del Borracho (pesados; el juego usa las copias de src/assets/camino)
 docs/referencia/CaminoBorracho/
+
+# Ajustes personales de Claude Code (permisos de esta máquina)
+.claude/settings.local.json
