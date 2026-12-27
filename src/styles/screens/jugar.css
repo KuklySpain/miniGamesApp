@@ -1,0 +1,119 @@
+/* Pantalla de juego local: marcador, zona de juego y capa de pausa / fin. Desde 320 px. */
+.jugar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.jugar__hud {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+}
+.jugar__nombre {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font: 600 20px var(--font-display);
+}
+.jugar__puntos {
+  font: 700 28px var(--font-display);
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+.jugar__pausa {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
+  border: 1.5px solid var(--border);
+  box-shadow: var(--shadow);
+  transition: transform 0.12s ease;
+}
+.jugar__pausa:active {
+  transform: scale(0.92);
+}
+.jugar__pausa:disabled {
+  opacity: 0.4;
+}
+.jugar__controles {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  opacity: 0.75;
+  font-size: 15px;
+}
+.jugar__juego {
+  flex: 1;
+  width: 100%;
+}
+.jugar__error {
+  text-align: center;
+  padding: 32px 8px;
+}
+
+.jugar__capa {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  padding: 24px calc(var(--safe-right) + 16px) calc(var(--safe-bottom) + 24px) calc(var(--safe-left) + 16px);
+  background: rgba(0, 0, 0, 0.55);
+  animation: jugar-fundido 0.18s ease both;
+}
+.jugar__capa[hidden] {
+  display: none;
+}
+.jugar__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 360px;
+  padding: 24px 20px;
+  border-radius: var(--radius-panel);
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  text-align: center;
+  animation: jugar-entrada 0.22s ease both;
+}
+.jugar__panel [hidden] {
+  display: none;
+}
+.jugar__titulo {
+  font: 700 26px var(--font-display);
+}
+.jugar__resultado:empty {
+  display: none;
+}
+.jugar__resultado b {
+  font: 700 22px var(--font-display);
+  color: var(--accent);
+}
+
+@keyframes jugar-fundido {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes jugar-entrada {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jugar__capa,
+  .jugar__panel {
+    animation: none;
+  }
+}

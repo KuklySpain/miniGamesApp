@@ -2,10 +2,18 @@ import { t } from '../i18n';
 import { navigate, type Screen } from '../router';
 import { createTopbar } from '../components/topbar';
 import { icons } from '../components/icons';
-import { games } from '../games/registry';
+import { juegosMenu as games } from '../games/registry';
+import type { JuegoMenu } from '../games/types';
 import { feedback } from '../state/feedback';
 
 const KEY = 'brindis:menu-index';
+
+/** Jugadores (juegos de sala) o «1 móvil» (juegos locales). */
+const jugadores = (g: JuegoMenu) =>
+  g.modo === 'local' ? t('menu.unMovil') : t('menu.players', { min: g.minPlayers, max: g.maxPlayers });
+
+/** A dónde lleva «Jugar». */
+const destino = (g: JuegoMenu) => (g.modo === 'local' ? `/jugar/${g.id}` : `/crear/${g.id}`);
 
 export const menu: Screen = (root) => {
   const topbar = createTopbar();
@@ -27,11 +35,11 @@ export const menu: Screen = (root) => {
           <div class="slide__panel">
             <div class="slide__meta">
               <span class="chip">${t(`games.${g.id}.category`)}</span>
-              <span class="slide__players">${icons.users}${t('menu.players', { min: g.minPlayers, max: g.maxPlayers })}</span>
+              <span class="slide__players">${icons.users}${jugadores(g)}</span>
             </div>
             <h2 class="slide__name">${t(`games.${g.id}.name`)}</h2>
             <p class="slide__desc">${t(`games.${g.id}.description`)}</p>
-            <button class="btn" data-play="${g.id}">${t('menu.play')}</button>
+            <button class="btn" data-play="${i}">${t('menu.play')}</button>
           </div>
         </section>`,
         )
@@ -111,7 +119,7 @@ export const menu: Screen = (root) => {
     const play = target.closest<HTMLElement>('[data-play]')?.dataset.play;
     if (play) {
       feedback();
-      navigate(`/crear/${play}`);
+      navigate(destino(games[Number(play)]));
       return;
     }
     const dot = target.closest<HTMLElement>('[data-dot]')?.dataset.dot;

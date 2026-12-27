@@ -1,12 +1,13 @@
 import type { Cleanup } from '../router';
 import type { Sala } from '../realtime/salas';
+import type { ConfigJuegoLocal, CrearJuego } from './contrato';
 
 export type GameId = 'impostor' | 'palabra' | 'camino';
 
 export interface GameMeta {
   id: GameId;
-  /** multijugador: varios móviles en una sala (QR). local: un solo móvil (aún no hay ninguno). */
-  modo: 'multijugador' | 'local';
+  /** Varios móviles en una sala (QR). Los juegos de un solo móvil usan MetaJuegoLocal. */
+  modo: 'multijugador';
   color: string;
   minPlayers: number;
   maxPlayers: number;
@@ -21,6 +22,22 @@ export interface GameMeta {
   /** Carga perezosa de la interfaz del juego. */
   load: () => Promise<GameModule>;
 }
+
+/** Juego de un solo móvil (contrato en ./contrato.ts). Se abre en /jugar/:id, sin sala. */
+export interface MetaJuegoLocal {
+  /** El nombre de su carpeta. Nombre, categoría y descripción van en es.json: games.<id>.*. */
+  id: string;
+  modo: 'local';
+  color: string;
+  /** SVG en línea (390×480) o imagen de portada para el carrusel. */
+  illustration?: string;
+  portada?: string;
+  /** Carga perezosa del juego: su vista (fábrica) y su config. */
+  load: () => Promise<{ crear: CrearJuego; config: ConfigJuegoLocal }>;
+}
+
+/** Lo que muestra el carrusel del menú. */
+export type JuegoMenu = GameMeta | MetaJuegoLocal;
 
 /** Lo que la pantalla de sala le pasa al juego. */
 export interface PartidaCtx {

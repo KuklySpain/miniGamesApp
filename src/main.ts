@@ -13,6 +13,7 @@ import './styles/screens/portada.css';
 import './styles/screens/menu.css';
 import './styles/screens/ajustes.css';
 import './styles/screens/sala.css';
+import './styles/screens/jugar.css';
 
 import { registerSW } from 'virtual:pwa-register';
 import { route, notFound, startRouter, navigate } from './router';
@@ -22,6 +23,7 @@ import { menu } from './screens/menu';
 import { ajustes } from './screens/ajustes';
 import { crearSala } from './screens/crear-sala';
 import { sala } from './screens/sala';
+import { jugar } from './screens/jugar';
 
 applyTheme();
 
@@ -30,6 +32,7 @@ route('/juegos', menu);
 route('/ajustes', ajustes);
 route('/crear/:juego', crearSala);
 route('/sala/:codigo', sala);
+route('/jugar/:id', jugar);
 notFound(() => navigate('/', { replace: true }));
 
 startRouter(document.getElementById('app')!);

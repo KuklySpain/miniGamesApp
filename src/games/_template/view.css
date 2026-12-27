@@ -1,0 +1,45 @@
+/* «Toca el objetivo»: tablero cuadrado que cabe desde 320 px de ancho. */
+.tpl {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+}
+.tpl__tiempo {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--chip);
+  overflow: hidden;
+}
+.tpl__tiempo span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transform-origin: left center;
+}
+.tpl__tablero {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+/* Radio 10 de 100: en un tablero de 288 px (pantalla de 320) mide 57 px de diámetro (≥ 48) */
+.tpl__objetivo {
+  position: absolute;
+  width: 20%;
+  height: 20%;
+  min-width: 48px;
+  min-height: 48px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--accent) 45%, transparent);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
