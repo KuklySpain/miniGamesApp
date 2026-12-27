@@ -8,6 +8,9 @@ import { findJuegoLocal } from '../games/registry';
 import type { JuegoLocal } from '../games/contrato';
 import { feedback } from '../state/feedback';
 
+/** Tras abrir la capa, ignora los toques un momento: el mismo toque que la abrió no debe pulsar sus botones. */
+const BLOQUEO_CAPA_MS = 400;
+
 const claveRecord = (id: string) => `brindis:record:${id}`;
 
 function leerRecord(id: string): number {
@@ -56,6 +59,8 @@ export const jugar: Screen = (root, { id }) => {
   let juego: JuegoLocal | null = null;
   let vivo = true;
   let terminado = false;
+  let conPuntuacion = true;
+  let capaAbiertaEn = 0;
 
   const cerrarCapa = () => {
     capa.hidden = true;
@@ -69,9 +74,21 @@ export const jugar: Screen = (root, { id }) => {
     principal.dataset.modo = 'reanudar';
     reiniciarBtn.hidden = false;
     capa.hidden = false;
+    capaAbiertaEn = performance.now();
     principal.focus();
   };
-  const abrirFin = (puntos: number) => {
+  const abrirFin = (puntos: number, resumen?: string) => {
+    if (!conPuntuacion) {
+      titulo.textContent = t('jugar.finSinPuntos');
+      resultado.textContent = resumen ?? '';
+      principal.textContent = t('jugar.otraVez');
+      principal.dataset.modo = 'otra';
+      reiniciarBtn.hidden = true;
+      capa.hidden = false;
+      capaAbiertaEn = performance.now();
+      principal.focus();
+      return;
+    }
     const record = leerRecord(meta.id);
     const nuevo = puntos > record;
     if (nuevo) localStorage.setItem(claveRecord(meta.id), String(puntos));
@@ -83,6 +100,7 @@ export const jugar: Screen = (root, { id }) => {
     principal.dataset.modo = 'otra';
     reiniciarBtn.hidden = true;
     capa.hidden = false;
+    capaAbiertaEn = performance.now();
     principal.focus();
   };
   const empezarDeNuevo = () => {
@@ -95,6 +113,7 @@ export const jugar: Screen = (root, { id }) => {
   el.addEventListener('click', (e) => {
     const act = (e.target as HTMLElement).closest<HTMLElement>('[data-act]')?.dataset.act;
     if (!act || !juego) return;
+    if (act !== 'pausa' && !capa.hidden && performance.now() - capaAbiertaEn < BLOQUEO_CAPA_MS) return;
     feedback();
     if (act === 'pausa') abrirPausa();
     else if (act === 'reiniciar') empezarDeNuevo();
@@ -119,20 +138,22 @@ export const jugar: Screen = (root, { id }) => {
     .then(({ crear, config }) => {
       if (!vivo) return;
       q('[data-controles]').textContent = config.controles;
+      conPuntuacion = config.conPuntuacion !== false;
+      q('.jugar__puntos').hidden = !conPuntuacion;
       juego = crear();
       juego.montar(q('[data-juego]'), {
         ahora: () => performance.now(),
         azar: Math.random,
         reducirMovimiento: matchMedia('(prefers-reduced-motion: reduce)').matches,
         alPuntuar: (puntos) => {
-          puntosEl.textContent = String(puntos);
+          if (conPuntuacion) puntosEl.textContent = String(puntos);
         },
-        alTerminar: ({ puntos }) => {
+        alTerminar: ({ puntos, resumen }) => {
           if (terminado) return;
           terminado = true;
           pausaBtn.disabled = true;
           feedback('card');
-          abrirFin(puntos);
+          abrirFin(puntos, resumen);
         },
       });
       pausaBtn.disabled = false;

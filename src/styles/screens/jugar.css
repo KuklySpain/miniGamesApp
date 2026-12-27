@@ -25,6 +25,9 @@
   font-variant-numeric: tabular-nums;
   color: var(--accent);
 }
+.jugar__puntos[hidden] {
+  display: none;
+}
 .jugar__pausa {
   display: grid;
   place-items: center;

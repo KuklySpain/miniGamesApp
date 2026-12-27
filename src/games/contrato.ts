@@ -23,10 +23,14 @@ export interface ConfigJuegoLocal {
   /** Cómo se juega, en una frase (p. ej. «Toca los círculos antes de que desaparezcan»). */
   controles: string;
   orientacion: Orientacion;
+  /** false en juegos sin puntos: la pantalla anfitriona oculta marcador y récord. Por defecto true. */
+  conPuntuacion?: boolean;
 }
 
 export interface ResultadoPartida {
   puntos: number;
+  /** Texto para la pantalla de fin en lugar de los puntos (p. ej. «8 turnos · 5 caras · 3 cruces»). */
+  resumen?: string;
 }
 
 /** Lo que la pantalla que aloja el juego le da al montarlo. */
