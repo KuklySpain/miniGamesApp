@@ -421,7 +421,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 56px;
+  min-height: 32px;
 }
 .mon-barra__turno {
   flex: 1;
@@ -432,12 +432,17 @@
   overflow: hidden;
   text-overflow: ellipsis;
 }
+/* Van en la barra de la pantalla anfitriona, junto a la pausa, con su mismo tamaño */
+.mon-iconos {
+  display: flex;
+  gap: 12px;
+}
 .mon-icono {
   display: grid;
   place-items: center;
   flex: none;
-  width: 56px;
-  height: 56px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   border: 1.5px solid var(--border);
   background: var(--surface);
@@ -450,14 +455,6 @@
 .mon-icono:disabled {
   opacity: 0.3;
 }
-/* Móviles estrechos: caben «Turno N», los dos iconos y «Terminar» sin taparse */
-@media (max-width: 374px) {
-  .mon-barra { gap: 4px; }
-  .mon-barra__turno { font-size: 17px; }
-  .mon-icono { width: 48px; height: 48px; }
-  .mon-barra .mon-btn--chico { padding: 8px 12px; }
-}
-
 .mon-texto {
   margin: 0;
   font: 700 30px/1.15 var(--font-display);
@@ -718,33 +715,3 @@
   color: var(--text);
 }
 
-/* Capa propia: confirmación de «Terminar» (tapa lo de detrás) */
-.mon-capa {
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  display: grid;
-  place-items: center;
-  padding: calc(var(--safe-top, 0px) + 16px) 16px calc(var(--safe-bottom, 0px) + 16px);
-  background: rgba(0, 0, 0, 0.55);
-  overflow-y: auto;
-  touch-action: manipulation;
-}
-.mon-capa__caja {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  width: 100%;
-  max-width: 420px;
-  max-height: 100%;
-  overflow-y: auto;
-  padding: 22px 18px;
-  border-radius: var(--radius-panel, 32px);
-  background: var(--bg);
-  box-shadow: var(--shadow);
-}
-.mon-capa__titulo {
-  margin: 0;
-  font: 700 26px var(--font-display);
-  text-align: center;
-}

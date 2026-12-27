@@ -16,7 +16,7 @@ señala, fuera del móvil, a la persona de la mesa que más encaja con la pregun
 la moneda 3D: si sale **cara**, quien ha señalado dice la pregunta en voz alta; si sale **cruz**, se queda en
 secreto. El siguiente turno pregunta la persona señalada, sin poder preguntar a quien respondió la
 pregunta anterior (así cada turno entra alguien distinto). No hay
-puntos ni tiempo límite: la partida dura lo que quiera el grupo y se acaba con «Terminar».
+puntos ni tiempo límite: la partida dura lo que quiera el grupo y se sale con la pausa de la pantalla anfitriona («Reiniciar» o «Salir»).
 
 ## 2. Reglas
 
@@ -32,7 +32,7 @@ Los nombres solo sirven para el sorteo inicial (quién empieza). Después del so
 | Se guarda | El nombre limpio tal como lo escribieron (con tildes y mayúsculas) y un id numérico propio (1, 2, 3…, nunca reutilizado dentro de la misma montura del juego) |
 | Errores al añadir | `vacio` (0 caracteres tras limpiar), `largo` (más de 16), `repetido`, `lleno` (ya hay 12), `fase` (fuera de `configuracion`). Con error, la lista no cambia |
 | Quitar | Solo en `configuracion`, hasta dejar la lista vacía. En cualquier otra fase, error `fase` y la lista no cambia |
-| Editar durante la partida | No se puede: no hay panel «Jugadores». Si alguien se va o llega, el grupo sigue jugando igual (la app no usa los nombres tras el sorteo); para que entre en un sorteo nuevo, «Terminar» → «Jugar otra vez» |
+| Editar durante la partida | No se puede: no hay panel «Jugadores». Si alguien se va o llega, el grupo sigue jugando igual (la app no usa los nombres tras el sorteo); para que entre en un sorteo nuevo, pausa → «Reiniciar» |
 | Orden | El de alta |
 | Datos | Solo en memoria. Nada de los jugadores se guarda en `localStorage` ni sale del móvil |
 
@@ -108,7 +108,7 @@ El eje vertical usa la misma unidad; altura positiva = hacia arriba.
 | Suspense | 400 ms quieta (de 1 800 a 2 200 ms) |
 | Total | 2 200 ms = duración de la fase `tirando` |
 | Reducir movimiento | Sin vuelo, rebotes ni balanceo: fundido de 300 ms de la moneda en reposo a la moneda mostrando la cara del resultado. Fase `tirando` de 300 ms |
-| Botón «Animaciones» | En la barra del juego, junto a «Sonido». Activado = con vuelo; desactivado = «reducir movimiento». Manda sobre el ajuste del sistema y se recuerda en el móvil (`brindis:moneda:animar`); sin elegir nada, se sigue el sistema. No cambia durante el sorteo ni la tirada (lógica: `cambiarReducir`) |
+| Botón «Animaciones» | En la barra de la pantalla anfitriona (`ctx.hud`), junto a «Sonido» y a la pausa, del mismo tamaño (48 px). Activado = con vuelo; desactivado = «reducir movimiento». Manda sobre el ajuste del sistema y se recuerda en el móvil (`brindis:moneda:animar`); sin elegir nada, se sigue el sistema. No cambia durante el sorteo ni la tirada (lógica: `cambiarReducir`) |
 
 Las vueltas y la altura no dependen del resultado: las dos caras tienen la misma distribución. La
 diferencia de 180° de la cruz es un 3–4 % más de velocidad de giro, imperceptible.
@@ -118,9 +118,8 @@ diferencia de 180° de la cruz es un 3–4 % más de velocidad de giro, impercep
 | Regla | Valor |
 |---|---|
 | Puntuación | Ninguna. `alPuntuar` solo se llama con 0 al montar y al reiniciar |
-| Fin | Botón «Terminar» → confirmación «¿Terminar la partida?» con «Sí, terminar» y «Seguir jugando» |
-| Dónde está «Terminar» | En `sorteo`, `preguntar`, `moneda` y `resultado`. No en `configuracion` (ahí se sale con la flecha de la barra) ni en `tirando` |
-| Confirmación | Mientras está abierta, el resto de acciones del juego no hacen nada y el tiempo de `sorteo` no corre. «Seguir jugando» la cierra sin cambiar nada más |
+| Fin | La vista no tiene botón «Terminar»: basta la pausa de la pantalla anfitriona («Reanudar», «Reiniciar», «Salir»). La lógica conserva `pedirTerminar`/`confirmarTerminar` y la fase `fin` |
+| Confirmación (lógica) | Mientras está abierta, el resto de acciones del juego no hacen nada y el tiempo de `sorteo` no corre. «Seguir jugando» la cierra sin cambiar nada más |
 | Al confirmar | Fase `fin`. La vista llama a `alTerminar({ puntos: 0, resumen })` una sola vez |
 | Resumen | Turnos terminados (los que llegaron a `resultado`), caras y cruces. Ej.: «8 turnos · 5 caras · 3 cruces». Con 1, en singular: «1 turno · 1 cara · 0 cruces» |
 | Después del fin | Solo se sale con reiniciar (lo hace la pantalla anfitriona con «Jugar otra vez») o saliendo |
@@ -157,8 +156,8 @@ sin pausa ni confirmación. El mazo de ideas conserva su posición.
   turno 1, el nombre de quien empieza resaltado en otro color); botones con texto ≥ 20 px.
 - Todos los botones y zonas tocables miden al menos 56 px de alto y 48 px de ancho.
 - Los nombres se pintan con `textContent` (nunca `innerHTML`).
-- Zona superior del juego: indicador «Turno 3», botón de sonido (icono `sound`, `aria-pressed`) y botón
-  «Terminar». El texto principal tiene `aria-live="polite"`.
+- Zona superior del juego: indicador «Turno 3». Los botones «Animaciones» (icono `sparkles`) y «Sonido» (icono
+  `sound`), con `aria-pressed`, van en la barra de la pantalla anfitriona junto a la pausa. El texto principal tiene `aria-live="polite"`.
 - Toques con eventos pointer. `touch-action: manipulation` en los botones y `none` en la moneda.
 - No hay botón «Atrás» ni botón «Jugadores» en ningún paso.
 
@@ -346,7 +345,7 @@ Ya implementadas en las etapas 1 y 2; esta revisión no las cambia.
    `ResultadoPartida.resumen?: string`.
 2. **Pantalla anfitriona (`src/screens/jugar.ts`)**, con `conPuntuacion === false`: sin marcador ni récord;
    en el fin, «Partida terminada» y el `resumen`; «Jugar otra vez» llama a `reiniciar`. Pausa, reanudar y
-   reiniciar como siempre. «Terminar» y su confirmación los dibuja el juego.
+   reiniciar como siempre. `ContextoJuego.hud`: hueco junto a la pausa para los iconos del juego.
 3. **Registro (`src/games/registry.ts`):** entrada `moneda` en `juegosLocales`, `modo: 'local'`, color
    `#9A6B12`.
 4. **Textos (`src/i18n/es.json`):** `games.moneda.name` «La Moneda», `games.moneda.category` «Para grupos ·

@@ -13,8 +13,6 @@ import { JUGADORES, MONEDA, VISTA } from './config.ts';
 import {
   anadirJugador,
   avanzar,
-  cancelarTerminar,
-  confirmarTerminar,
   crearPartida,
   empezar,
   jugador,
@@ -23,7 +21,6 @@ import {
   pantallaPregunta,
   pausar,
   pedirIdea,
-  pedirTerminar,
   preguntaRealizada,
   quitarJugador,
   reanudar,
@@ -95,10 +92,7 @@ function boton(clase: string, accion: string, texto: string, id?: number): HTMLB
   return b;
 }
 
-let instancias = 0;
-
 const crearJuegoCompleto: CrearJuego = (): JuegoLocal => {
-  const idTitulo = `mon-capa-titulo-${++instancias}`;
   let ctx: ContextoJuego | null = null;
   let estado: Partida = crearPartida({ totalPreguntas: PREGUNTAS.length });
   let el: HTMLElement | null = null;
@@ -135,9 +129,9 @@ const crearJuegoCompleto: CrearJuego = (): JuegoLocal => {
     );
   };
   const nombreDe = (id: number | null): string => jugador(estado, id)?.nombre ?? '…';
-  /** Capa abierta ahora y foco que tenía el juego antes de abrirla. */
-  let capaAbierta = false;
-  let focoPrevio: HTMLElement | null = null;
+  /** Botones «Animaciones» y «Sonido»: van en la barra de la pantalla anfitriona, junto a la pausa. */
+  let iconos: HTMLElement | null = null;
+  const icono = <T extends HTMLElement>(accion: string): T => iconos!.querySelector<T>(`[data-accion="${accion}"]`)!;
   /** Al llegar al resultado, una vez, se asegura que «Siguiente turno» se vea. */
   let verPie = false;
 
@@ -184,11 +178,10 @@ const crearJuegoCompleto: CrearJuego = (): JuegoLocal => {
     // Barra superior
     const turno = q('.mon-barra__turno');
     turno.textContent = f === 'sorteo' ? 'Sorteo' : enPartida(f) && e.turno > 0 ? `Turno ${e.turno}` : '';
-    q('[data-accion="sonido"]').setAttribute('aria-pressed', String(getSettings().sound));
-    const animarBtn = q<HTMLButtonElement>('[data-accion="animar"]');
+    icono('sonido').setAttribute('aria-pressed', String(getSettings().sound));
+    const animarBtn = icono<HTMLButtonElement>('animar');
     animarBtn.setAttribute('aria-pressed', String(!e.reducirMovimiento));
     animarBtn.disabled = f === 'sorteo' || f === 'tirando';
-    q<HTMLButtonElement>('[data-accion="terminar"]').hidden = !enPartida(f) || f === 'tirando';
 
     const texto = q('.mon-texto');
     const cuerpo = q('.mon-cuerpo');
@@ -285,46 +278,11 @@ const crearJuegoCompleto: CrearJuego = (): JuegoLocal => {
     }
     if (f !== 'preguntar') ideaPintada = null;
     pie.replaceChildren(...pieNodos);
-    pintarCapa();
+    if (f === 'configuracion') pintarEditor();
     if (verPie && f === 'resultado') {
       verPie = false;
       pie.scrollIntoView({ block: 'nearest', behavior: e.reducirMovimiento ? 'auto' : 'smooth' });
     }
-  };
-
-  /** Capa por encima del juego: confirmación de «Terminar». */
-  const pintarCapa = () => {
-    if (!el) return;
-    const capa = q('.mon-capa');
-    const caja = q('.mon-capa__caja');
-    const abrir = estado.confirmandoFin;
-    const titulo = (texto: string) => {
-      const h = crearElemento('h2', 'mon-capa__titulo', texto);
-      h.id = idTitulo;
-      return h;
-    };
-    if (abrir !== capaAbierta) {
-      if (abrir && document.activeElement instanceof HTMLElement && el.contains(document.activeElement)) focoPrevio = document.activeElement;
-      if (abrir) {
-        caja.replaceChildren(
-          titulo('¿Terminar la partida?'),
-          boton('mon-btn mon-btn--principal mon-btn--ancho', 'si-terminar', 'Sí, terminar'),
-          boton('mon-btn mon-btn--secundario mon-btn--ancho', 'seguir', 'Seguir jugando'),
-        );
-      } else caja.replaceChildren();
-      capa.hidden = !abrir;
-      capaAbierta = abrir;
-      if (abrir) {
-        // En la confirmación, el foco va a «Seguir jugando»: un Intro de más no debe terminar la partida
-        caja.querySelector<HTMLButtonElement>('[data-accion="seguir"]')?.focus({ preventScroll: true });
-      } else {
-        // De vuelta al juego: el foco vuelve a donde estaba o, si ese botón ya no existe, al pie
-        const destino = focoPrevio?.isConnected ? focoPrevio : el.querySelector<HTMLElement>('.mon-pie button, .mon-cuerpo button');
-        destino?.focus({ preventScroll: true });
-        focoPrevio = null;
-      }
-    }
-    if (estado.fase === 'configuracion') pintarEditor();
   };
 
   // ---------------------------------------------------------------- sorteo
@@ -553,15 +511,6 @@ const crearJuegoCompleto: CrearJuego = (): JuegoLocal => {
         if (ctx.ahora() - pasoDesdeMs < VISTA.dobleToqueMs) return;
         aplicar(siguienteTurno(estado));
         return;
-      case 'terminar':
-        aplicar(pedirTerminar(estado));
-        return;
-      case 'seguir':
-        aplicar(cancelarTerminar(estado));
-        return;
-      case 'si-terminar':
-        aplicar(confirmarTerminar(estado));
-        return;
     }
   };
 
@@ -605,6 +554,13 @@ const crearJuegoCompleto: CrearJuego = (): JuegoLocal => {
     e.preventDefault();
     accion(b);
   };
+  const escuchasIconos = (): [string, (e: never) => void][] => [
+    ['pointerdown', alBajar],
+    ['pointerup', alSubir],
+    ['pointercancel', alCancelar],
+    ['lostpointercapture', alCancelar],
+    ['keydown', alTeclear],
+  ];
   const alEscribir = () => {
     if (errorEditor) {
       errorEditor = null;
@@ -624,18 +580,17 @@ const crearJuegoCompleto: CrearJuego = (): JuegoLocal => {
       el.innerHTML = `
         <div class="mon-barra">
           <span class="mon-barra__turno" aria-live="polite"></span>
-          <button type="button" class="mon-icono" data-accion="animar" aria-label="Animaciones" aria-pressed="true">${icons.sparkles}</button>
-          <button type="button" class="mon-icono" data-accion="sonido" aria-label="Sonido" aria-pressed="true">${icons.sound}</button>
-          <button type="button" class="mon-btn mon-btn--secundario mon-btn--chico" data-accion="terminar">Terminar</button>
         </div>
         <p class="mon-texto" aria-live="polite"></p>
         <div class="mon-cuerpo"></div>
         <div class="mon-mesa" hidden></div>
-        <div class="mon-pie"></div>
-        <div class="mon-capa" hidden>
-          <div class="mon-capa__caja" role="dialog" aria-modal="true" aria-labelledby="${idTitulo}"></div>
-        </div>`;
+        <div class="mon-pie"></div>`;
       raiz.append(el);
+      iconos = crearElemento('div', 'mon-iconos');
+      iconos.innerHTML = `
+        <button type="button" class="mon-icono" data-accion="animar" aria-label="Animaciones" aria-pressed="true">${icons.sparkles}</button>
+        <button type="button" class="mon-icono" data-accion="sonido" aria-label="Sonido" aria-pressed="true">${icons.sound}</button>`;
+      (contexto.hud ?? q('.mon-barra')).append(iconos);
       sonidos = crearSonidos(() => getSettings().sound);
       moneda = crearMoneda3d({ reducirMovimiento: reducir, puedeTirar, alTirar, alPulsar: () => sonidos?.preparar() });
       const pista = crearElemento('p', 'mon-pista', 'Toca la moneda');
@@ -648,6 +603,7 @@ const crearJuegoCompleto: CrearJuego = (): JuegoLocal => {
       el.addEventListener('pointercancel', alCancelar);
       el.addEventListener('lostpointercapture', alCancelar);
       el.addEventListener('keydown', alTeclear);
+      for (const [tipo, fn] of escuchasIconos()) iconos.addEventListener(tipo, fn as EventListener);
       input.addEventListener('input', alEscribir);
       ctx.alPuntuar(0);
       pintar();
@@ -694,6 +650,9 @@ const crearJuegoCompleto: CrearJuego = (): JuegoLocal => {
       el?.removeEventListener('pointercancel', alCancelar);
       el?.removeEventListener('lostpointercapture', alCancelar);
       el?.removeEventListener('keydown', alTeclear);
+      if (iconos) for (const [tipo, fn] of escuchasIconos()) iconos.removeEventListener(tipo, fn as EventListener);
+      iconos?.remove();
+      iconos = null;
       input.removeEventListener('input', alEscribir);
       quitarAjustes?.();
       moneda?.destruir();

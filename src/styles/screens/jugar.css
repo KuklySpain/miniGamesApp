@@ -28,6 +28,14 @@
 .jugar__puntos[hidden] {
   display: none;
 }
+.jugar__extra {
+  display: flex;
+  flex: none;
+  gap: 12px;
+}
+.jugar__extra:empty {
+  display: none;
+}
 .jugar__pausa {
   display: grid;
   place-items: center;

@@ -45,6 +45,11 @@ export interface ContextoJuego {
   alPuntuar: (puntos: number) => void;
   /** Avisar una sola vez cuando termina la partida (hasta el siguiente reiniciar). */
   alTerminar: (resultado: ResultadoPartida) => void;
+  /**
+   * Hueco en la barra de la pantalla anfitriona, junto a la pausa, para botones propios del juego
+   * (iconos redondos de 48 px, como el de pausa). El juego quita lo que ponga al destruirse.
+   */
+  hud?: HTMLElement;
 }
 
 /**

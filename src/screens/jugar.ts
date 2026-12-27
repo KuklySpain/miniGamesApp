@@ -32,6 +32,7 @@ export const jugar: Screen = (root, { id }) => {
     <div class="jugar__hud">
       <h1 class="jugar__nombre">${t(`games.${meta.id}.name`)}</h1>
       <p class="jugar__puntos" aria-live="polite"><span class="sr-only">${t('jugar.puntos')}: </span><b data-puntos>0</b></p>
+      <div class="jugar__extra" data-hud></div>
       <button class="jugar__pausa" data-act="pausa" aria-label="${t('jugar.pausa')}" disabled>${icons.pause}</button>
     </div>
     <p class="jugar__controles" data-controles></p>
@@ -145,6 +146,7 @@ export const jugar: Screen = (root, { id }) => {
         ahora: () => performance.now(),
         azar: Math.random,
         reducirMovimiento: matchMedia('(prefers-reduced-motion: reduce)').matches,
+        hud: q('[data-hud]'),
         alPuntuar: (puntos) => {
           if (conPuntuacion) puntosEl.textContent = String(puntos);
         },
