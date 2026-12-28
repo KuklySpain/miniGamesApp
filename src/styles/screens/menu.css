@@ -85,8 +85,14 @@
 }
 .slide__meta {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 14px;
+  gap: 8px 14px;
+}
+/* En pantallas estrechas, etiqueta y jugadores bajan de línea enteros: el texto nunca se sale del fondo */
+.slide__meta .chip,
+.slide__players {
+  white-space: nowrap;
 }
 .slide__players {
   display: inline-flex;
